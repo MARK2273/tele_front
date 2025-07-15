@@ -54,8 +54,8 @@ export interface Appointment {
   title: string;
   client: string;
   type: 'individual' | 'group';
-  startTime: string;
-  endTime: string;
+  startTime: string | Date | Moment;
+  endTime: string | Date | Moment;
   color: string;
   [key: string]: any; // Allow additional properties
 }

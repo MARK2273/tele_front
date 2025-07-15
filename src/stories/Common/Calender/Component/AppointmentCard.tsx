@@ -1,6 +1,7 @@
+import { memo } from "react";
 import type { AppointmentCardProps } from "../types";
 
-export const AppointmentCard: React.FC<AppointmentCardProps> = ({
+export const AppointmentCard: React.FC<AppointmentCardProps> = memo(({
     appointment,
     index,
     onClick,
@@ -54,4 +55,4 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
             <div className="opacity-80">{timeRange}</div>
         </div>
     );
-};
+});

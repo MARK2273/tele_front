@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   MODECONSTANT,
   type ActiveMonthData,
@@ -106,7 +106,7 @@ const CustomCalendar = ({
   const start: WeekDayData | undefined = weekday[0];
   const end: WeekDayData | undefined = weekday[weekday.length - 1];
 
-  const handleTabChange = (tab: string) => {
+  const handleTabChange = useCallback((tab: string) => {
     setView(tab as ViewMode);
     setCurrentCalenderConfig({
       activeDate: '',
@@ -116,13 +116,13 @@ const CustomCalendar = ({
       activeWeekDay: '',
       Offset: 0,
     });
-  };
+  }, [])
 
-  const handleAppointmentClick = (appointment: Appointment) => {
+  const handleAppointmentClick = useCallback((appointment: Appointment) => {
     if (onAppointmentClick) {
       onAppointmentClick(appointment);
     }
-  };
+  }, [])
 
   // const handleSlotSelection = (
   //   dayIndex: number,
@@ -154,15 +154,13 @@ const CustomCalendar = ({
   //   }
   // };
 
-  const handleConfirmSelection = () => {
+  const handleConfirmSelection = useCallback(() => {
     if (
       selection.startIndex === null ||
       selection.endIndex === null ||
       selection.dayIndex.length === 0
     )
       return;
-
-
     const minIndex = Math.min(selection.startIndex, selection.endIndex);
     const maxIndex = Math.max(selection.startIndex, selection.endIndex);
     const selectedDate = weekday[selection.dayIndex[0]]?.date;
@@ -221,7 +219,20 @@ const CustomCalendar = ({
       startIndex: null,
       endIndex: null,
     });
-  };
+  }, [])
+
+  const appoint = useCallback((time, data) => appointments.find((appointment) => {
+    const appointmentDate = moment.tz(appointment.startTime, timeZone);
+    let appointmentEndTime = moment.tz(appointment.endTime, timeZone);
+    if (appointmentDate.format("hh:mm A").split(" ")[1] == "PM" && appointmentEndTime.format("hh:mm A").split(" ")[1] == "AM") {
+      console.log(1)
+    }
+    return (
+      isSameTimeSlot(appointmentDate, time.value) &&
+      isSameDay(appointmentDate, data.date)
+    );
+
+  }), [appointments,])
 
   return (
     <div className="w-full min-h-[80vh] border border-gray-200 rounded-md">
@@ -274,14 +285,7 @@ const CustomCalendar = ({
                 className="border-r flex flex-col border-gray-200"
               >
                 {timeLine.map((time, slotIndex) => {
-                  const appointstartTime = appointments.find((appointment) => {
-                    const appointmentDate = moment.tz(appointment.startTime, timeZone);
-                    return (
-                      isSameTimeSlot(appointmentDate, time.value) &&
-                      isSameDay(appointmentDate, data.date)
-                    );
-                  });
-
+                  const appointstartTime: any = appoint(time, data)
                   let result = 0;
                   let isValidDateSync = false;
 
@@ -289,15 +293,21 @@ const CustomCalendar = ({
                     const appointmentDate = moment.tz(appointstartTime.startTime, timeZone)
                     isValidDateSync = isSameDay(appointmentDate, data.date);
 
-                    if (isValidDateSync) {
-                      const start = moment.tz(appointstartTime.startTime, timeZone);
-                      const end = moment.tz(appointstartTime.endTime, timeZone);
+                    if (isValidDateSync || true) {
+                      let start = moment.tz(appointstartTime.startTime, timeZone);
+                      let end = moment.tz(appointstartTime.endTime, timeZone);
+
+                      // if (start.format("hh:mm A").split(" ")[1] == "PM" && end.format("hh:mm A").split(" ")[1] == "AM") {
+                      //   end = moment.tz(appointstartTime.startTime, timeZone).endOf('day');
+                      // }
                       const diffInSeconds = (end.valueOf() - start.valueOf()) / 1000;
+
                       result = diffInSeconds / (30 * 60);
 
                     }
+
                   }
-                  console.log(result, appointstartTime?.title)
+
                   const isSelected =
                     selection.dayIndex.includes(dayIndex) &&
                     selection.startIndex !== null &&
