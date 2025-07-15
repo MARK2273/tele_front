@@ -72,7 +72,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
     if (
       currentNewFiles + fileArray.length + existingFilesCount >
-        NumberOfFileAllowed &&
+      NumberOfFileAllowed &&
       !noLimit
     ) {
       setError(`You can only upload ${NumberOfFileAllowed} files total.`);
@@ -255,14 +255,12 @@ const FileUpload: React.FC<FileUploadProps> = ({
                 {/* Action Buttons */}
                 {!fileItem.isExisting && (
                   <div className="absolute top-2 right-2 flex gap-1">
-                    <button
-                      type="button"
+                    <Button
+                      variant="none"
+                      icon={<X size={12} />}
                       onClick={() => handleRemove(fileItem.id)}
-                      className="bg-red-500 text-white rounded-full p-1 shadow hover:bg-red-600 transition-colors"
-                      title="Remove file"
-                    >
-                      <X size={12} />
-                    </button>
+                      className="bg-red-500 text-white rounded-full !p-1 shadow hover:bg-red-600 transition-colors"
+                    />
                   </div>
                 )}
               </div>

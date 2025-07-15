@@ -6,3 +6,28 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none; /* Chrome, Safari and Opera */
 }
+
+.month-card-appoinment-cell {
+  scrollbar-width: thin; /* Firefox: thin scrollbar */
+  -ms-overflow-style: none; /* IE/Edge */
+  overflow-x: hidden;
+}
+
+.month-card-appoinment-cell::-webkit-scrollbar {
+  width: 1px; /* Chrome/Safari/Edge: 1px wide */
+  height: 1px;
+  background: transparent; /* Transparent background */
+}
+
+.month-card-appoinment-cell::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2); /* Optional: subtle thumb */
+  border-radius: 5px;
+}
+
+.month-card-appoinment-cell::-webkit-scrollbar-track {
+  background: transparent; /* Transparent track */
+}
+
+.month-card-appoinment-cell::-webkit-scrollbar-button {
+  display: none; /* Hides the scrollbar arrows */
+}
