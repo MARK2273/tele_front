@@ -1,0 +1,28 @@
+.react-tel-input {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 6px;
+}
+.react-tel-input .flag-dropdown {
+  background-color: transparent;
+  border-radius: 10px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border: 1px solid #BABA9E;
+  position: relative;
+}
+.react-tel-input .flag-dropdown.open {
+  border: 1px solid #BABA9E;
+  border-radius: 10px;
+}
+.react-tel-input .flag-dropdown:focus , .react-tel-input .flag-dropdown.open {
+  outline: 1px solid #43573C !important;
+}
+
+.phonefield_input {
+  padding-left: 14px !important;
+  border: 1px solid #BABA9E !important;
+}
+.phonefield_input:focus {
+  outline: 1px solid #43573C !important;
+}
