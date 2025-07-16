@@ -75,6 +75,8 @@ export const getCurrentWeekDates = (
     diff = startFromMonday ? (day === 0 ? -6 : 1 - day) : -day;
   }
 
+
+
   const startOfWeek = today.clone().add(diff + Offset * mode[view], 'days');
 
   const weekdays: WeekDayData[] = [];
@@ -106,7 +108,7 @@ export const generateTimeSlots = (
   startHour: number = 0,
   endHour: number = 24,
   format: TimeSlotFormat = '24hr',
-  stepMinutes: number = 30,
+  stepMinutes: number = 60,
   timezone: string = moment.tz.guess(),
 ): TimeSlot[] => {
   const baseMoment = date

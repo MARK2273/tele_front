@@ -1,4 +1,5 @@
 import type { Moment } from "moment";
+import type { ReactElement } from "react";
 
 export type TimeSlotFormat = '12hr' | '24hr';
 
@@ -42,6 +43,11 @@ export interface CalendarConfig {
   activeWeekDay: string;
   Offset: number;
 }
+export interface MonthCellInterface {
+  cell: CalendarCell;
+  appointments: Appointment[];
+  handleAppointmentClick: (e: React.SyntheticEvent<EventTarget>, appointment: Appointment) => void;
+}
 
 export interface ActiveMonthData {
   month: string;
@@ -54,8 +60,8 @@ export interface Appointment {
   title: string;
   client: string;
   type: 'individual' | 'group';
-  startTime: string | Date | Moment;
-  endTime: string | Date | Moment;
+  startTime: string;
+  endTime: string;
   color: string;
   [key: string]: any; // Allow additional properties
 }
@@ -95,6 +101,9 @@ export interface CalendarProps {
     end: number;
   };
   timeZone?: string;
+  timeInterval?: number;
+  timeSlotSize?: number;
+  displayHourOnly?: boolean;
 }
 
 export interface CalendarTopBarProps {
@@ -111,10 +120,11 @@ export interface CalendarTopBarProps {
 export interface AppointmentCardProps {
   appointment: Appointment;
   index?: number;
-  onClick: (data: Appointment) => void;
+  onClick: (e: React.SyntheticEvent<EventTarget>, data: Appointment) => void;
   resultHeight?: number; // dynamic height in px
   isAbsolute?: boolean; // for absolute positioning like in calendar
   isDayView?: boolean; // for day view mode
+  timeZone?: string;
 }
 
 export interface CalendarHeaderProps {
@@ -136,8 +146,56 @@ export interface AvileablSlotBookingButtonInterface {
 export interface MonthViewComponentInterface {
   month: CalendarCell[][];
   appointments?: Appointment[];
-  handleAppointmentClick: (data: Appointment) => void;
+  handleAppointmentClick: (e: React.SyntheticEvent<EventTarget>, data: Appointment) => void;
+  timeZone?: string;
 }
+
+export interface DayColumnInterface {
+  data: WeekDayData;
+  dayIndex: number;
+  timeLine: TimeSlot[];
+  appointmentLookup: Map<string, Appointment>;
+  availableSlotsLookup: Set<string>;
+  selection: SelectionState;
+  view: ViewMode;
+  timeZone: string;
+  slotSize?: number;
+  onAppointmentClick: (e: React.SyntheticEvent<EventTarget>, appointment: Appointment) => void;
+  onMouseDown: (dayIndex: number, slotIndex: number, hasAppointment: boolean) => (e: React.MouseEvent) => void;
+  onMouseEnter: (dayIndex: number, slotIndex: number) => (e: React.MouseEvent) => void;
+  onMouseOver: (dayIndex: number) => (e: React.MouseEvent) => void;
+  onConfirmSelection: () => void;
+  setSelection: React.Dispatch<React.SetStateAction<SelectionState>>;
+}
+export interface TimeSlotCellInterface {
+  slotIndex: number;
+  dayIndex: number;
+  time: TimeSlot;
+  data: WeekDayData;
+  appointstartTime?: Appointment;
+  isValidDateSync: boolean;
+  result: number;
+  isSelected: boolean;
+  isMarkedAvailableSlot: boolean;
+  selection: SelectionState;
+  view: ViewMode;
+  timeLine: TimeSlot[];
+  slotSize?: number;
+  onAppointmentClick: (e: React.SyntheticEvent<EventTarget>, appointment: Appointment) => void;
+  onMouseDown: (dayIndex: number, slotIndex: number, hasAppointment: boolean) => (e: React.MouseEvent) => void;
+  onMouseEnter: (dayIndex: number, slotIndex: number) => (e: React.MouseEvent) => void;
+  onMouseOver: (dayIndex: number) => (e: React.MouseEvent) => void;
+  onConfirmSelection: () => void;
+  setSelection: React.Dispatch<React.SetStateAction<SelectionState>>;
+}
+
+export type AppointmentDetailsPopupProps = {
+  appointment: Appointment;
+  onClose: () => void;
+  position: { top: number, left: number }
+  timeZone?: string;
+};
+
 
 export const MONTHDAYWEEKTOGGLE: ViewMode[] = ['Day', 'Week', 'Month'];
 export const MODECONSTANT: Record<string, ViewMode> = {

@@ -3,7 +3,7 @@ import CustomCalendar from '@/stories/Common/Calender/CustomCalender';
 const Calendar = () => {
   return (
     <CustomCalendar
-      appointments={dummyAppointments}
+      appointments={normalizedAppointments}
       availableSlots={dummyAvailableSlots}
       onAppointmentClick={(appt) => console.log('Appointment clicked:', appt)}
       onSlotSelect={(slot) => console.log('Slot selected:', slot)}
@@ -11,6 +11,9 @@ const Calendar = () => {
       startFromMonday={true}
       timeFormat="24hr"
       workHours={{ start: 1, end: 24 }}
+      timeInterval={30}
+      timeSlotSize={30}
+      displayHourOnly={true}
     />
   );
 };
@@ -18,14 +21,25 @@ const Calendar = () => {
 export default Calendar;
 
 
-const dummyAppointments: any[] = [
+const normalizedAppointments: any[] = [
   {
     id: 'appt-1',
     title: 'Team Standup',
     client: 'Engineering Team',
     type: 'group',
-    startTime: '2025-07-15T09:00:00-04:00', // New York (EDT)
-    endTime: '2025-07-15T09:30:00-04:00',
+    startTime: '2025-07-15T09:00:00Z',
+    endTime: '2025-07-15T09:30:00Z',
+    color: 'bg-blue-500',
+    description: 'Daily standup meeting',
+    location: 'Conference Room A',
+  },
+  {
+    id: 'appt-1',
+    title: 'Team Standup',
+    client: 'Engineering Team',
+    type: 'group',
+    startTime: '2025-07-15T09:00:00Z',
+    endTime: '2025-07-15T09:30:00Z',
     color: 'bg-blue-500',
     description: 'Daily standup meeting',
     location: 'Conference Room A',
@@ -35,8 +49,8 @@ const dummyAppointments: any[] = [
     title: 'Client Call',
     client: 'Acme Corp',
     type: 'individual',
-    startTime: '2025-07-15T07:00:00+01:00', // London (BST)
-    endTime: '2025-07-15T08:00:00+01:00',
+    startTime: '2025-07-15T11:00:00Z',
+    endTime: '2025-07-15T12:00:00Z',
     color: 'bg-green-500',
     description: 'Quarterly review',
     location: 'Zoom',
@@ -46,8 +60,8 @@ const dummyAppointments: any[] = [
     title: 'Lunch Break',
     client: 'Personal',
     type: 'individual',
-    startTime: '2025-07-15T12:30:00+05:30', // India (IST)
-    endTime: '2025-07-15T13:30:00+05:30',
+    startTime: '2025-07-15T09:00:00Z',
+    endTime: '2025-07-15T09:30:00Z',
     color: 'bg-yellow-500',
     description: '',
     location: 'Cafeteria',
@@ -57,8 +71,8 @@ const dummyAppointments: any[] = [
     title: 'Product Demo',
     client: 'Beta Testers',
     type: 'group',
-    startTime: '2025-07-16T14:00:00+09:00', // Tokyo (JST)
-    endTime: '2025-07-16T15:30:00+09:00',
+    startTime: '2025-07-16T09:00:00Z',
+    endTime: '2025-07-16T10:00:00Z',
     color: 'bg-purple-500',
     description: 'New feature showcase',
     location: 'Demo Room',
@@ -68,8 +82,8 @@ const dummyAppointments: any[] = [
     title: '1:1 Meeting',
     client: 'Sarah Johnson',
     type: 'individual',
-    startTime: '2025-07-17T10:00:00-07:00', // Los Angeles (PDT)
-    endTime: '2025-07-17T10:45:00-07:00',
+    startTime: '2025-07-17T13:00:00Z',
+    endTime: '2025-07-17T14:00:00Z',
     color: 'bg-red-500',
     description: 'Performance review',
     location: 'Office 302',
@@ -79,8 +93,8 @@ const dummyAppointments: any[] = [
     title: 'Workshop',
     client: 'Design Team',
     type: 'group',
-    startTime: '2025-07-20T13:00:00+02:00', // Berlin (CEST)
-    endTime: '2025-07-20T17:00:00+02:00',
+    startTime: '2025-07-20T13:00:00Z',
+    endTime: '2025-07-20T14:00:00Z',
     color: 'bg-orange-500',
     description: 'UI/UX best practices',
     location: 'Training Room',
@@ -90,8 +104,19 @@ const dummyAppointments: any[] = [
     title: 'Sales Review',
     client: 'Sales Team',
     type: 'group',
-    startTime: '2025-07-18T11:00:00+03:00', // Nairobi (EAT)
-    endTime: '2025-07-18T12:30:00+03:00',
+    startTime: '2025-07-15T09:00:00Z',
+    endTime: '2025-07-15T10:00:00Z',
+    color: 'bg-pink-500',
+    description: 'Monthly target review',
+    location: 'Meeting Room B',
+  },
+  {
+    id: 'appt-3',
+    title: 'Sales Review',
+    client: 'Sales Team',
+    type: 'group',
+    startTime: '2025-07-15T09:00:00Z',
+    endTime: '2025-07-15T10:00:00Z',
     color: 'bg-pink-500',
     description: 'Monthly target review',
     location: 'Meeting Room B',
@@ -101,13 +126,14 @@ const dummyAppointments: any[] = [
     title: 'Board Meeting',
     client: 'Board Members',
     type: 'group',
-    startTime: '2025-07-19T15:00:00+08:00', // Singapore (SGT)
-    endTime: '2025-07-19T16:30:00+08:00',
+    startTime: '2025-07-19T15:00:00Z',
+    endTime: '2025-07-19T16:00:00Z',
     color: 'bg-cyan-500',
     description: 'Strategic planning',
     location: 'HQ Main Hall',
   },
 ];
+
 
 
 const dummyAvailableSlots: any[] = [
