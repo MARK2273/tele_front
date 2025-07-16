@@ -74,13 +74,13 @@ export const Table = <TData,>({
       </div> */}
       <div className={clsx("w-full bg-white overflow-x-auto", className)}>
         <table className={clsx("w-full", tableClassName)}>
-          <thead className={clsx("", theadClassName)}>
+          <thead className={clsx("rounded-10px bg-Gray outline outline-solid outline-surface -outline-offset-1", theadClassName)}>
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className=' border border-solid border-surface bg-Gray rounded-10px'>
+              <tr key={headerGroup.id} className=''>
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
-                    className={clsx("px-2.5 py-2.5 text-base font-bold leading-22px text-blackdark text-left cursor-pointer whitespace-nowrap",
+                    className={clsx("px-2.5 py-2.5 text-base font-bold leading-22px text-blackdark text-left cursor-pointer whitespace-nowrap first:rounded-l-10px last:rounded-r-10px ",
                       thClassName,
                       header.column.columnDef.meta?.headerClassName || ''
                     )}
