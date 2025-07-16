@@ -68,7 +68,8 @@ export default {
         '270px': '270px',
         '30px': '30px',
         '1px': '1px',
-        '423px': '423px'
+        '423px': '423px',
+        '360px': '360px'
       },
       height: {
         '617px': '617px',

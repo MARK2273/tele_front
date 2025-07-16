@@ -11,26 +11,38 @@ import {
   type ColumnFiltersState,
 } from '@tanstack/react-table';
 import { Pagination } from '@/stories/Common/Pagination';
+import clsx from 'clsx';
+import Icon from '../Icon';
 
 interface TableProps<TData> {
   data: TData[];
   columns: ColumnDef<TData>[];
-  searchPlaceholder?: string;
+  // searchPlaceholder?: string;
   searchableColumns?: string[];
+  parentClassName?: string;
   className?: string;
+  tableClassName?: string;
+  theadClassName?: string;
+  thClassName?: string;
+  tdClassName?: string;
   pagination?: boolean;
 }
 
 export const Table = <TData,>({
   data,
   columns,
-  searchPlaceholder = 'Search...',
-  className = '',
+  // searchPlaceholder = 'Search...',
+  parentClassName,
+  className,
+  tableClassName,
+  theadClassName,
+  thClassName,
+  tdClassName,
   pagination = true,
 }: TableProps<TData>) => {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-  const [globalFilter, setGlobalFilter] = useState('');
+  // const [globalFilter, setGlobalFilter] = useState('');
 
   const table = useReactTable({
     data,
@@ -41,17 +53,17 @@ export const Table = <TData,>({
     getPaginationRowModel: getPaginationRowModel(),
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
-    onGlobalFilterChange: setGlobalFilter,
+    // onGlobalFilterChange: setGlobalFilter,
     state: {
       sorting,
       columnFilters,
-      globalFilter,
+      // globalFilter,
     },
   });
 
   return (
-    <div className={`w-full ${className}`}>
-      <div className={`mb-4`}>
+    <div className={clsx('w-full ${className}', parentClassName)}>
+      {/* <div className={`mb-4`}>
         <input
           type="text"
           value={globalFilter ?? ''}
@@ -59,44 +71,52 @@ export const Table = <TData,>({
           placeholder={searchPlaceholder}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
         />
-      </div>
-      <div className="overflow-x-auto">
-        <table className="min-w-full bg-white border border-gray-200 rounded-lg overflow-hidden">
-          <thead className="bg-gray-50">
+      </div> */}
+      <div className={clsx("w-full bg-white overflow-x-auto", className)}>
+        <table className={clsx("w-full", tableClassName)}>
+          <thead className={clsx("", theadClassName)}>
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id}>
+              <tr key={headerGroup.id} className=' border border-solid border-surface bg-Gray rounded-10px'>
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
-                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                    className={clsx("px-2.5 py-2.5 text-base font-bold leading-22px text-blackdark text-left cursor-pointer whitespace-nowrap",
+                      thClassName,
+                      header.column.columnDef.meta?.headerClassName || ''
+                    )}
                     onClick={header.column.getToggleSortingHandler()}
                   >
-                    <div className="flex items-center space-x-1">
+                    <div className={clsx("flex items-center gap-2",
+                      header.column.columnDef.meta?.sortingThClassName || ''
+                    )}>
                       {flexRender(
                         header.column.columnDef.header,
                         header.getContext()
                       )}
-                      {header.column.getCanSort() && (
-                        <span className="ml-1">
-                          {{
-                            asc: '↑',
-                            desc: '↓',
-                          }[header.column.getIsSorted() as string] ?? '↕'}
-                        </span>
-                      )}
+                      {header.column.getCanSort()
+                        ? {
+                          asc: <Icon name="ascSorting" />,
+                          desc: <Icon name="descSorting" />,
+                          default: <Icon name="sorting" />
+                        }[header.column.getIsSorted() || 'default'] ||
+                        null
+                        : null}
                     </div>
                   </th>
                 ))}
               </tr>
             ))}
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody>
             {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="hover:bg-gray-50">
+              <tr key={row.id} className="even:bg-surfacelight hover:bg-surface">
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                    className={clsx("px-2.5 py-3.5 text-sm font-normal leading-18px text-blackdark whitespace-nowrap",
+                      tdClassName,
+                      cell.column.columnDef.meta?.cellClassName || ''
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
@@ -109,10 +129,9 @@ export const Table = <TData,>({
       {/* Pagination */}
       {pagination && data.length > 0 && (
         <>
-          <Pagination table={table} />
-          <div className={`mt-2 text-sm text-gray-500 ${className}`}>
-            Showing {table.getRowModel().rows.length} of{' '}
-            {table.getPreFilteredRowModel().rows.length} total rows
+          <div className='flex items-center gap-2 mt-4'>
+            <span className='text-sm font-normal leading-18px text-blackdark'>Total {table.getPreFilteredRowModel().rows.length} items </span>
+            <Pagination table={table} />
           </div>
         </>
       )}

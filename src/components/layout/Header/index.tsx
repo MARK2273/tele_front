@@ -144,10 +144,10 @@ const Header: React.FC<PropsWithChildren> = () => {
               />
             </div>
             <div className="flex flex-col items-start text-white">
-              <span className="text-base font-bold leading-22px text-blackdark">
+              <span className="text-base font-bold leading-5 text-blackdark">
                 {(user?.first_name || user?.last_name) ? <>{user?.first_name} {user?.last_name}</> : <>Full Name</>}
               </span>
-              <span className="text-sm leading-18px font-normal text-primarygray">
+              <span className="text-sm leading-4 font-normal text-primarygray">
                 {user?.email ? <>{user?.email}</> : <>Email</>}
               </span>
             </div>
