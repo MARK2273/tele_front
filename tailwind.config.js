@@ -30,7 +30,7 @@ export default {
         '38px': '38px',
         '60px': '60px',
         '5px': '5px',
-        '17px': '17px'
+        '17px': '17px',
       },
       margin: {
         '120px': '120px',
@@ -46,13 +46,13 @@ export default {
       fontSize: {
         '64px': '64px',
         '32px': '32px',
-        '22px': '22px'
+        '22px': '22px',
       },
       lineHeight: {
         '18px': '18px',
         '21px': '21px',
         '29px': '29px',
-        '22px': '22px'
+        '22px': '22px',
       },
       fontFamily: {
         Nunito: ['Nunito'],
@@ -68,14 +68,15 @@ export default {
         '270px': '270px',
         '30px': '30px',
         '1px': '1px',
-        '423px': '423px'
+        '423px': '423px',
+        '360px': '360px'
       },
       height: {
         '617px': '617px',
         '55px': '55px',
         '1px': '1px',
         '18px': '18px',
-        '30px': '30px'
+        '30px': '30px',
       },
       maxWidth: {
         '438px': '438px',
@@ -86,8 +87,8 @@ export default {
       boxShadow: {
         content: '0px 10px 30px 0px #0000004D',
         surfaceshadow: '0px 3px 35px 0px #00000033',
-        dropdown: '0px 3px 25px 0px #0000001A'
-      }
+        dropdown: '0px 3px 25px 0px #0000001A',
+      },
     },
   },
   plugins: [],

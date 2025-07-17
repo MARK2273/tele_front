@@ -72,7 +72,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
     if (
       currentNewFiles + fileArray.length + existingFilesCount >
-      NumberOfFileAllowed &&
+        NumberOfFileAllowed &&
       !noLimit
     ) {
       setError(`You can only upload ${NumberOfFileAllowed} files total.`);

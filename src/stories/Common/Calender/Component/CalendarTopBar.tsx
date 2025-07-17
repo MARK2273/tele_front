@@ -6,8 +6,9 @@ import {
   type CalendarTopBarProps,
 } from '../types';
 import TabNavigation from '../../TabNavigation/TabNavigation';
+import { memo } from 'react';
 
-export const CalendarTopBar: React.FC<CalendarTopBarProps> = ({
+export const CalendarTopBarComponent: React.FC<CalendarTopBarProps> = ({
   view,
   activeMonth,
   start,
@@ -27,9 +28,8 @@ export const CalendarTopBar: React.FC<CalendarTopBarProps> = ({
     }
 
     if (view === MODECONSTANT.WEEK && start && end) {
-      return `${start.month} ${start.dateNum}${
-        start.year !== end.year ? ` ${start.year}` : ''
-      } - ${end.month !== start.month ? `${end.month} ` : ''}${end.dateNum}, ${end.year}`;
+      return `${start.month} ${start.dateNum}${start.year !== end.year ? ` ${start.year}` : ''
+        } - ${end.month !== start.month ? `${end.month} ` : ''}${end.dateNum}, ${end.year}`;
     }
 
     return '';
@@ -78,3 +78,45 @@ export const CalendarTopBar: React.FC<CalendarTopBarProps> = ({
     </div>
   );
 };
+
+export const CalendarTopBar = memo(
+  CalendarTopBarComponent,
+  (prevProps, nextProps) => {
+    const prevView = prevProps.view;
+    const nextView = nextProps.view;
+
+    // Check view change
+    if (prevView !== nextView) return false;
+
+    // Check activeMonth for MONTH view
+    if (prevView === MODECONSTANT.MONTH) {
+      return (
+        prevProps.activeMonth?.month === nextProps.activeMonth?.month &&
+        prevProps.activeMonth?.year === nextProps.activeMonth?.year
+      );
+    }
+
+    // Check start for DAY view
+    if (prevView === MODECONSTANT.DAY) {
+      return (
+        prevProps.start?.month === nextProps.start?.month &&
+        prevProps.start?.dateNum === nextProps.start?.dateNum &&
+        prevProps.start?.year === nextProps.start?.year
+      );
+    }
+
+    // Check start and end for WEEK view
+    if (prevView === MODECONSTANT.WEEK) {
+      return (
+        prevProps.start?.month === nextProps.start?.month &&
+        prevProps.start?.dateNum === nextProps.start?.dateNum &&
+        prevProps.start?.year === nextProps.start?.year &&
+        prevProps.end?.month === nextProps.end?.month &&
+        prevProps.end?.dateNum === nextProps.end?.dateNum &&
+        prevProps.end?.year === nextProps.end?.year
+      );
+    }
+
+    return false;
+  }
+);

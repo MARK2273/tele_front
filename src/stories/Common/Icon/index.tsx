@@ -45,6 +45,11 @@ import DropdownArrow from "@/assets/svg/DropdownArrow.svg?react";
 import SettingsBlank from "@/assets/svg/SettingsBlank.svg?react";
 import Reminder from "@/assets/svg/Reminder.svg?react";
 import MeetingLink from "@/assets/svg/MeetingLink.svg?react";
+import AscSorting from "@/assets/svg/AscSorting.svg?react";
+import DescSorting from "@/assets/svg/DescSorting.svg?react";
+import Sorting from "@/assets/svg/Sorting.svg?react";
+import PreviousArrow from "@/assets/svg/PreviousArrow.svg?react";
+import NextArrow from "@/assets/svg/NextArrow.svg?react";
 
 export type IconNameType =
   | "notification"
@@ -90,7 +95,12 @@ export type IconNameType =
   | "dropdownArrow"
   | "settingsBlank"
   | "reminder"
-  | "meetingLink";
+  | "meetingLink"
+  | "ascSorting"
+  | "descSorting"
+  | "sorting"
+  | "previousArrow"
+  | "nextArrow";
 
 type IconProps = {
   name: IconNameType;
@@ -188,32 +198,42 @@ export const Icon = ({
         return <ValidCheck {...iconProps} />;
       case 'tickcircle':
         return <TickCircle {...iconProps} />;
-      case "linear":
+      case 'linear':
         return <Linear {...iconProps} />;
-      case "bghighlight":
+      case 'bghighlight':
         return <BgHighlight {...iconProps} />;
-      case "loadinglogin":
+      case 'loadinglogin':
         return <LoadingLogin {...iconProps} />;
-      case "loadingloginbigger":
+      case 'loadingloginbigger':
         return <LoadingLoginBigger {...iconProps} />;
-      case "loginstar":
+      case 'loginstar':
         return <LoginStar {...iconProps} />;
-      case "statistics":
+      case 'statistics':
         return <Statistics {...iconProps} />;
-      case "toggleArrow":
+      case 'toggleArrow':
         return <ToggleArrow {...iconProps} />;
-      case "logout":
+      case 'logout':
         return <LogOut {...iconProps} />;
-      case "helpsupport":
+      case 'helpsupport':
         return <HelpSupport {...iconProps} />;
-      case "dropdownArrow":
+      case 'dropdownArrow':
         return <DropdownArrow {...iconProps} />;
-      case "settingsBlank":
+      case 'settingsBlank':
         return <SettingsBlank {...iconProps} />;
-      case "reminder":
+      case 'reminder':
         return <Reminder {...iconProps} />;
-      case "meetingLink":
+      case 'meetingLink':
         return <MeetingLink {...iconProps} />;
+      case "ascSorting":
+        return <AscSorting {...iconProps} />;
+      case "descSorting":
+        return <DescSorting {...iconProps} />;
+      case "sorting":
+        return <Sorting {...iconProps} />;
+      case "previousArrow":
+        return <PreviousArrow {...iconProps} />;
+      case "nextArrow":
+        return <NextArrow {...iconProps} />;
       default:
         return null;
     }

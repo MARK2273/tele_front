@@ -33,9 +33,9 @@ const SwiperComponent: React.FC<SwiperComponentProps> = ({
       autoplay={
         autoplayDelay
           ? {
-            delay: autoplayDelay,
-            disableOnInteraction: false,
-          }
+              delay: autoplayDelay,
+              disableOnInteraction: false,
+            }
           : undefined
       }
     >

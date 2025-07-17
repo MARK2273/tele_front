@@ -1,2 +1,2 @@
-export { LeftContent } from "./Login/LeftContent";
-export { RightContent } from "./Login/RightContent";
+export { LeftContent } from './Login/LeftContent';
+export { RightContent } from './Login/RightContent';

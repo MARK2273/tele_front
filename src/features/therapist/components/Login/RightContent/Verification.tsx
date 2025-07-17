@@ -1,7 +1,7 @@
-import { ROUTES } from "@/constants/routePath";
-import { Button, Icon } from "@/stories/Common";
-import {InputField} from "@/stories/Common/Input";
-import { useNavigate } from "react-router-dom";
+import { ROUTES } from '@/constants/routePath';
+import { Button, Icon } from '@/stories/Common';
+import { InputField } from '@/stories/Common/Input';
+import { useNavigate } from 'react-router-dom';
 
 const Verification = () => {
   const navigate = useNavigate();
@@ -54,7 +54,7 @@ const Verification = () => {
         </div>
       </div>
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
-        Didn’t get the code?{" "}
+        Didn’t get the code?{' '}
         <span className="font-bold cursor-pointer">Resend Code</span>
       </p>
     </>

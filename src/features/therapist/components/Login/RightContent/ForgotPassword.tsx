@@ -1,7 +1,7 @@
-import { ROUTES } from "@/constants/routePath";
-import { Button, Icon } from "@/stories/Common";
-import {InputField} from "@/stories/Common/Input";
-import { useNavigate } from "react-router-dom";
+import { ROUTES } from '@/constants/routePath';
+import { Button, Icon } from '@/stories/Common';
+import { InputField } from '@/stories/Common/Input';
+import { useNavigate } from 'react-router-dom';
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
@@ -35,7 +35,7 @@ const ForgotPassword = () => {
         </div>
       </div>
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
-        Back to{" "}
+        Back to{' '}
         <span
           className="font-bold cursor-pointer"
           onClick={() => navigate(ROUTES.THERAPISTLOGIN.path)}

@@ -1,7 +1,7 @@
-import { ROUTES } from "@/constants/routePath";
-import { Button, Icon } from "@/stories/Common";
-import PasswordField from "@/stories/Common/PasswordField";
-import { useNavigate } from "react-router-dom";
+import { ROUTES } from '@/constants/routePath';
+import { Button, Icon } from '@/stories/Common';
+import PasswordField from '@/stories/Common/PasswordField';
+import { useNavigate } from 'react-router-dom';
 
 const ResetPassword = () => {
   const navigate = useNavigate();
