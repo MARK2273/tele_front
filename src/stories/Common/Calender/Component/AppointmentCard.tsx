@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useMemo } from "react";
-import type { Appointment, } from "../types";
+import type { Appointment, AppointmentCardProps, } from "../types";
 import moment from 'moment-timezone'
 
 const AppointmentCardComponent: React.FC<AppointmentCardProps> = memo(({
@@ -141,15 +141,3 @@ export const AppointmentCard = AppointmentCardComponent;
 AppointmentCard.displayName = "AppointmentCard";
 
 // Updated types - add these to your types file
-interface AppointmentCardProps {
-  appointment: Appointment;
-  index: number;
-  onClick: (e: React.MouseEvent, appointment: Appointment) => void;
-  resultHeight?: number;
-  isAbsolute?: boolean;
-  isDayView?: boolean;
-  timeZone?: string;
-  timeInterval?: number; // Add this
-  slotSize?: number; // Add this
-  currentSlotTime?: string; // Add this - format: "HH:mm" or moment-compatible time
-}

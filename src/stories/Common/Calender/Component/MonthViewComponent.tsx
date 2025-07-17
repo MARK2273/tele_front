@@ -6,7 +6,6 @@ import type {
 } from '../types';
 import { AppointmentCard } from './AppointmentCard';
 import moment from 'moment-timezone';
-import { useRenderInfo } from '@uidotdev/usehooks';
 
 const MonthView = ({
   month,

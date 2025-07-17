@@ -122,18 +122,17 @@ export interface CalendarTopBarProps {
   onNextClick: () => void;
   onTabChange: (tab: string) => void;
 }
-
 export interface AppointmentCardProps {
   appointment: Appointment;
-  index?: number;
-  onClick: (e: React.SyntheticEvent<EventTarget>, data: Appointment) => void;
-  resultHeight?: number; // dynamic height in px
-  isAbsolute?: boolean; // for absolute positioning like in calendar
-  isDayView?: boolean; // for day view mode
+  index: number;
+  onClick: (e: React.MouseEvent, appointment: Appointment) => void;
+  resultHeight?: number;
+  isAbsolute?: boolean;
+  isDayView?: boolean;
   timeZone?: string;
-  timeInterval?: number; // ADD this
-  slotSize?: number; // ADD this
-  currentSlotTime?: string; // ADD this
+  timeInterval?: number;
+  slotSize?: number;
+  currentSlotTime?: string;
 }
 
 export interface CalendarHeaderProps {
