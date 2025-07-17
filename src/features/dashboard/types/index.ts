@@ -47,11 +47,6 @@ export interface DashboardCardProps {
   className?: string;
 }
 
-export interface UserCardProps {
-  user: DashboardUser;
-  onUserClick?: (user: DashboardUser) => void;
-}
-
 export interface DashboardHeaderProps {
   stats: DashboardStats;
 }

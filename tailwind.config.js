@@ -15,12 +15,16 @@ export default {
         surfacelight: '#F8FBFF',
         blackdark: '#2E3139',
         Gray: '#F6F5F4',
-        Greenlight: '#08A045',
+        Greenlight: '#EFFFF0',
         Red: '#FF513F',
         Green: '#08A045',
+        blue: '#4C40F7',
         bluelight: '#4C40F70F',
         red: '#FF513F',
         redlight: '#FF513F0F',
+        yellow: '#FFC030',
+        yellowlight: '#FEF6E9',
+        purplelight: '#F6EFFF'
       },
       padding: {
         '120px': '120px',
@@ -77,6 +81,9 @@ export default {
         '1px': '1px',
         '18px': '18px',
         '30px': '30px',
+      },
+      minHeight: {
+        '50px': '50px'
       },
       maxWidth: {
         '438px': '438px',

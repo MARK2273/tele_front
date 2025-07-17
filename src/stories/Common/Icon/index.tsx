@@ -50,6 +50,13 @@ import DescSorting from "@/assets/svg/DescSorting.svg?react";
 import Sorting from "@/assets/svg/Sorting.svg?react";
 import PreviousArrow from "@/assets/svg/PreviousArrow.svg?react";
 import NextArrow from "@/assets/svg/NextArrow.svg?react";
+import Plus from "@/assets/svg/Plus.svg?react";
+import Warning from "@/assets/svg/Warning.svg?react";
+import Eye from "@/assets/svg/Eye.svg?react";
+import Reschedule from "@/assets/svg/Reschedule.svg?react";
+import TodoTimer from "@/assets/svg/TodoTimer.svg?react";
+import TodoList from "@/assets/svg/TodoList.svg?react";
+import Heart from "@/assets/svg/Heart.svg?react";
 
 export type IconNameType =
   | "notification"
@@ -100,7 +107,14 @@ export type IconNameType =
   | "descSorting"
   | "sorting"
   | "previousArrow"
-  | "nextArrow";
+  | "nextArrow"
+  | "plus"
+  | "warning"
+  | "eye"
+  | "reschedule"
+  | "todotimer"
+  | "todolist"
+  | "heart";
 
 type IconProps = {
   name: IconNameType;
@@ -234,6 +248,20 @@ export const Icon = ({
         return <PreviousArrow {...iconProps} />;
       case "nextArrow":
         return <NextArrow {...iconProps} />;
+      case "plus":
+        return <Plus {...iconProps} />;
+      case "warning":
+        return <Warning {...iconProps} />;
+      case "eye":
+        return <Eye {...iconProps} />;
+      case "reschedule":
+        return <Reschedule {...iconProps} />;
+      case "todotimer":
+        return <TodoTimer {...iconProps} />;
+      case "todolist":
+        return <TodoList {...iconProps} />;
+      case "heart":
+        return <Heart {...iconProps} />;
       default:
         return null;
     }
