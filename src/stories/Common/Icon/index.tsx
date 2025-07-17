@@ -1,96 +1,106 @@
-import type { SVGAttributes } from 'react';
-import Notification from '@/assets/svg/Notification.svg?react';
-import BlackDropdown from '@/assets/svg/DropDown.svg?react';
-import Profile from '@/assets/svg/DropDown.svg?react';
-import LeftArrow from '@/assets/svg/LeftArrow.svg?react';
-import Dashboard from '@/assets/svg/Dashboard.svg?react';
-import Appointment from '@/assets/svg/Appointment.svg?react';
-import Client from '@/assets/svg/Client.svg?react';
-import Calendar from '@/assets/svg/Calendar.svg?react';
-import Chat from '@/assets/svg/Chat.svg?react';
-import Settings from '@/assets/svg/Settings.svg?react';
-import Logo from '@/assets/svg/Logo.svg?react';
-import Phone from '@/assets/svg/Phone.svg?react';
-import Close from '@/assets/svg/Close.svg?react';
-import Search from '@/assets/svg/Search.svg?react';
-import Loading from '@/assets/svg/Loading.svg?react';
-import Mail from '@/assets/svg/Mail.svg?react';
-import Website from '@/assets/svg/Website.svg?react';
-import Facebook from '@/assets/svg/Facebook.svg?react';
-import Instagram from '@/assets/svg/Instagram.svg?react';
-import Arrow from '@/assets/svg/Arrow.svg?react';
-import PasswordEye from '@/assets/svg/PasswordEye.svg?react';
-import PasswordVisible from '@/assets/svg/PasswordVisible.svg?react';
-import Spinner from '@/stories/Common/Loader/Spinner';
-import { Image } from '@/stories/Common';
-import LogoSecondary from '@/assets/svg/LogoSecondary.svg?react';
-import Email from '@/assets/svg/Email.svg?react';
-import Lock from '@/assets/svg/Lock.svg?react';
-import Google from '@/assets/svg/Google.svg?react';
-import FacebookLogo from '@/assets/svg/FacebookLogo.svg?react';
-import User from '@/assets/svg/User.svg?react';
-import InvalidCross from '@/assets/svg/InvalidCross.svg?react';
-import ValidCheck from '@/assets/svg/ValidCheck.svg?react';
-import TickCircle from '@/assets/svg/TickCircle.svg?react';
-import Linear from '@/assets/svg/Linear.svg?react';
-import BgHighlight from '@/assets/svg/BgHighlight.svg?react';
-import LoadingLogin from '@/assets/svg/LoadingLogin.svg?react';
-import LoadingLoginBigger from '@/assets/svg/LoadingLoginBigger.svg?react';
-import LoginStar from '@/assets/svg/LoginStar.svg?react';
-import Statistics from '@/assets/svg/Statistics.svg?react';
-import ToggleArrow from '@/assets/svg/ToggleArrow.svg?react';
-import LogOut from '@/assets/svg/Logout.svg?react';
-import HelpSupport from '@/assets/svg/Help&Support.svg?react';
-import DropdownArrow from '@/assets/svg/DropdownArrow.svg?react';
-import SettingsBlank from '@/assets/svg/SettingsBlank.svg?react';
-import Reminder from '@/assets/svg/Reminder.svg?react';
-import MeetingLink from '@/assets/svg/MeetingLink.svg?react';
+import type { SVGAttributes } from "react";
+import Notification from "@/assets/svg/Notification.svg?react";
+import BlackDropdown from "@/assets/svg/DropDown.svg?react";
+import Profile from "@/assets/svg/DropDown.svg?react";
+import LeftArrow from "@/assets/svg/LeftArrow.svg?react";
+import Dashboard from "@/assets/svg/Dashboard.svg?react";
+import Appointment from "@/assets/svg/Appointment.svg?react";
+import Client from "@/assets/svg/Client.svg?react";
+import Calendar from "@/assets/svg/Calendar.svg?react";
+import Chat from "@/assets/svg/Chat.svg?react";
+import Settings from "@/assets/svg/Settings.svg?react";
+import Logo from "@/assets/svg/Logo.svg?react";
+import Phone from "@/assets/svg/Phone.svg?react";
+import Close from "@/assets/svg/Close.svg?react";
+import Search from "@/assets/svg/Search.svg?react";
+import Loading from "@/assets/svg/Loading.svg?react";
+import Mail from "@/assets/svg/Mail.svg?react";
+import Website from "@/assets/svg/Website.svg?react";
+import Facebook from "@/assets/svg/Facebook.svg?react";
+import Instagram from "@/assets/svg/Instagram.svg?react";
+import Arrow from "@/assets/svg/Arrow.svg?react";
+import PasswordEye from "@/assets/svg/PasswordEye.svg?react";
+import PasswordVisible from "@/assets/svg/PasswordVisible.svg?react";
+import Spinner from "@/stories/Common/Loader/Spinner";
+import { Image } from "@/stories/Common";
+import LogoSecondary from "@/assets/svg/LogoSecondary.svg?react";
+import Email from "@/assets/svg/Email.svg?react";
+import Lock from "@/assets/svg/Lock.svg?react";
+import Google from "@/assets/svg/Google.svg?react";
+import FacebookLogo from "@/assets/svg/FacebookLogo.svg?react";
+import User from "@/assets/svg/User.svg?react";
+import InvalidCross from "@/assets/svg/InvalidCross.svg?react";
+import ValidCheck from "@/assets/svg/ValidCheck.svg?react";
+import TickCircle from "@/assets/svg/TickCircle.svg?react";
+import Linear from "@/assets/svg/Linear.svg?react";
+import BgHighlight from "@/assets/svg/BgHighlight.svg?react";
+import LoadingLogin from "@/assets/svg/LoadingLogin.svg?react";
+import LoadingLoginBigger from "@/assets/svg/LoadingLoginBigger.svg?react";
+import LoginStar from "@/assets/svg/LoginStar.svg?react";
+import Statistics from "@/assets/svg/Statistics.svg?react";
+import ToggleArrow from "@/assets/svg/ToggleArrow.svg?react";
+import LogOut from "@/assets/svg/Logout.svg?react";
+import HelpSupport from "@/assets/svg/Help&Support.svg?react";
+import DropdownArrow from "@/assets/svg/DropdownArrow.svg?react";
+import SettingsBlank from "@/assets/svg/SettingsBlank.svg?react";
+import Reminder from "@/assets/svg/Reminder.svg?react";
+import MeetingLink from "@/assets/svg/MeetingLink.svg?react";
+import AscSorting from "@/assets/svg/AscSorting.svg?react";
+import DescSorting from "@/assets/svg/DescSorting.svg?react";
+import Sorting from "@/assets/svg/Sorting.svg?react";
+import PreviousArrow from "@/assets/svg/PreviousArrow.svg?react";
+import NextArrow from "@/assets/svg/NextArrow.svg?react";
 
 export type IconNameType =
-  | 'notification'
-  | 'dropDown'
-  | 'profile'
-  | 'leftarrow'
-  | 'dashboard'
-  | 'appointment'
-  | 'client'
-  | 'calendar'
-  | 'chat'
-  | 'settings'
-  | 'logo'
-  | 'phone'
-  | 'close'
-  | 'search'
-  | 'loading'
-  | 'mail'
-  | 'website'
-  | 'facebook'
-  | 'instagram'
-  | 'arrow'
-  | 'logosecondary'
-  | 'passwordEye'
-  | 'passwordVisible'
-  | 'email'
-  | 'lock'
-  | 'google'
-  | 'facebooklogo'
-  | 'user'
-  | 'invalidcross'
-  | 'validcheck'
-  | 'tickcircle'
-  | 'linear'
-  | 'bghighlight'
-  | 'loadinglogin'
-  | 'loadingloginbigger'
-  | 'loginstar'
-  | 'statistics'
-  | 'toggleArrow'
-  | 'logout'
-  | 'helpsupport'
-  | 'dropdownArrow'
-  | 'settingsBlank'
-  | 'reminder'
-  | 'meetingLink';
+  | "notification"
+  | "dropDown"
+  | "profile"
+  | "leftarrow"
+  | "dashboard"
+  | "appointment"
+  | "client"
+  | "calendar"
+  | "chat"
+  | "settings"
+  | "logo"
+  | "phone"
+  | "close"
+  | "search"
+  | "loading"
+  | "mail"
+  | "website"
+  | "facebook"
+  | "instagram"
+  | "arrow"
+  | "logosecondary"
+  | "passwordEye"
+  | "passwordVisible"
+  | "email"
+  | "lock"
+  | "google"
+  | "facebooklogo"
+  | "user"
+  | "invalidcross"
+  | "validcheck"
+  | "tickcircle"
+  | "linear"
+  | "bghighlight"
+  | "loadinglogin"
+  | "loadingloginbigger"
+  | "loginstar"
+  | "statistics"
+  | "toggleArrow"
+  | "logout"
+  | "helpsupport"
+  | "dropdownArrow"
+  | "settingsBlank"
+  | "reminder"
+  | "meetingLink"
+  | "ascSorting"
+  | "descSorting"
+  | "sorting"
+  | "previousArrow"
+  | "nextArrow";
 
 type IconProps = {
   name: IconNameType;
@@ -214,6 +224,16 @@ export const Icon = ({
         return <Reminder {...iconProps} />;
       case 'meetingLink':
         return <MeetingLink {...iconProps} />;
+      case "ascSorting":
+        return <AscSorting {...iconProps} />;
+      case "descSorting":
+        return <DescSorting {...iconProps} />;
+      case "sorting":
+        return <Sorting {...iconProps} />;
+      case "previousArrow":
+        return <PreviousArrow {...iconProps} />;
+      case "nextArrow":
+        return <NextArrow {...iconProps} />;
       default:
         return null;
     }

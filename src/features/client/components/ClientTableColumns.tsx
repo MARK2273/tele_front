@@ -8,21 +8,21 @@ export const clientColumns: ColumnDef<Client>[] = [
     accessorKey: 'name',
     header: 'Name',
     cell: ({ row }) => (
-      <div className="font-medium text-gray-900">{row.getValue('name')}</div>
+      <div className="">{row.getValue('name')}</div>
     ),
   },
   {
     accessorKey: 'email',
     header: 'Email',
     cell: ({ row }) => (
-      <div className="text-gray-600">{row.getValue('email')}</div>
+      <div className="">{row.getValue('email')}</div>
     ),
   },
   {
     accessorKey: 'phone',
     header: 'Phone',
     cell: ({ row }) => (
-      <div className="text-gray-600">{row.getValue('phone')}</div>
+      <div className="">{row.getValue('phone')}</div>
     ),
   },
   {
@@ -34,7 +34,7 @@ export const clientColumns: ColumnDef<Client>[] = [
     accessorKey: 'joinDate',
     header: 'Join Date',
     cell: ({ row }) => (
-      <div className="text-gray-600">
+      <div className="">
         {formatDate(row.getValue('joinDate'))}
       </div>
     ),
@@ -43,7 +43,7 @@ export const clientColumns: ColumnDef<Client>[] = [
     accessorKey: 'lastVisit',
     header: 'Last Visit',
     cell: ({ row }) => (
-      <div className="text-gray-600">
+      <div className="">
         {formatDate(row.getValue('lastVisit'))}
       </div>
     ),
@@ -52,18 +52,16 @@ export const clientColumns: ColumnDef<Client>[] = [
     accessorKey: 'totalSessions',
     header: 'Sessions',
     cell: ({ row }) => (
-      <div className="text-center">
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-          {row.getValue('totalSessions')}
-        </span>
-      </div>
+      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+        {row.getValue('totalSessions')}
+      </span>
     ),
   },
   {
     accessorKey: 'therapist',
     header: 'Therapist',
     cell: ({ row }) => (
-      <div className="text-gray-600">{row.getValue('therapist')}</div>
+      <div className="">{row.getValue('therapist')}</div>
     ),
   },
 ];
