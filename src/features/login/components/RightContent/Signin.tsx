@@ -1,7 +1,7 @@
 import { ROUTES } from '@/constants/routePath';
 import { Button, Icon } from '@/stories/Common';
 import CheckboxField from '@/stories/Common/CheckBox';
-import {InputField} from '@/stories/Common/Input';
+import { InputField } from '@/stories/Common/Input';
 import PasswordField from '@/stories/Common/PasswordField';
 import { useNavigate } from 'react-router-dom';
 

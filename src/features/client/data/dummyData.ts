@@ -33,7 +33,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -65,7 +66,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -97,7 +99,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -129,7 +132,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -161,7 +165,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -193,7 +198,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -225,7 +231,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -257,7 +264,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -289,7 +297,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -321,7 +330,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -353,7 +363,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -385,7 +396,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -417,7 +429,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -449,7 +462,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -481,7 +495,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -513,7 +528,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -545,7 +561,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -577,7 +594,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -609,7 +627,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -641,7 +660,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -673,7 +693,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -705,7 +726,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -737,7 +759,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -769,7 +792,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -801,7 +825,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -833,7 +858,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -865,7 +891,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -897,7 +924,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -929,7 +957,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -961,7 +990,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -993,7 +1023,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1025,7 +1056,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1057,7 +1089,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1089,7 +1122,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1121,7 +1155,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1153,7 +1188,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1185,7 +1221,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1217,7 +1254,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1249,7 +1287,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1281,7 +1320,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1313,7 +1353,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1345,7 +1386,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1377,7 +1419,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1409,7 +1452,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1441,7 +1485,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1473,7 +1518,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1505,7 +1551,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1537,7 +1584,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1569,7 +1617,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1601,7 +1650,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1633,7 +1683,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1665,7 +1716,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1697,7 +1749,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1729,7 +1782,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1761,7 +1815,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1793,7 +1848,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1825,7 +1881,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1857,7 +1914,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1889,7 +1947,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1921,7 +1980,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1953,7 +2013,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -1985,7 +2046,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -2017,7 +2079,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -2049,7 +2112,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -2081,7 +2145,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -2113,7 +2178,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',
@@ -2145,7 +2211,8 @@ export const dummyClients: Client[] = [
     lastVisit: '2024-02-15',
     totalSessions: 6,
     therapist: 'Dr. Sarah Johnson',
-  },{
+  },
+  {
     id: '1',
     name: 'John Doe',
     email: 'john.doe@email.com',

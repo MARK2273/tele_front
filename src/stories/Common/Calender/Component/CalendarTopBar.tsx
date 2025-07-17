@@ -6,8 +6,7 @@ import {
   type CalendarTopBarProps,
 } from '../types';
 import TabNavigation from '../../TabNavigation/TabNavigation';
-import { memo, useEffect } from 'react';
-import { useRenderInfo } from '@uidotdev/usehooks';
+import { memo } from 'react';
 
 export const CalendarTopBarComponent: React.FC<CalendarTopBarProps> = ({
   view,
@@ -19,14 +18,6 @@ export const CalendarTopBarComponent: React.FC<CalendarTopBarProps> = ({
   onNextClick,
   onTabChange,
 }) => {
-  const info: any = useRenderInfo("CalendarTopBarComponent");
-
-  useEffect(() => {
-    if (info.renderCount > 10) {
-      console.warn("App is rendering too many times!");
-    }
-  }, [info.renderCount]);
-
   const renderTitle = () => {
     if (view === MODECONSTANT.MONTH) {
       return `${activeMonth.month} ${activeMonth.year}`;

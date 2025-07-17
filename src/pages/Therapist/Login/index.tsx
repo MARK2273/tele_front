@@ -1,4 +1,4 @@
-import { LeftContent, RightContent } from "@/features/therapist/components";
+import { LeftContent, RightContent } from '@/features/therapist/components';
 
 const Login = () => {
   return (

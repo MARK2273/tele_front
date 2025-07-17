@@ -24,8 +24,8 @@ import { CalendarHeader } from './Component/CalendarHeader';
 import './calender.css';
 import moment from 'moment';
 import DayColumn from './Component/DayColumnComponent';
-import { useRenderInfo } from '@uidotdev/usehooks';
 import { AppointmentDetailsPopup } from './Component/AppointmentPopUp';
+
 
 const CustomCalendar = ({
   appointments = [],
@@ -40,19 +40,23 @@ const CustomCalendar = ({
   timeInterval = 60,
   timeSlotSize = 30,
   timeZone = moment.tz.guess(),
-  displayHourOnly = true
+  displayHourOnly = true,
 }: CalendarProps) => {
-  const [currentCalenderConfig, setCurrentCalenderConfig] = useState<CalendarConfig>({
-    activeDate: '',
-    activeMonth: '',
-    activeYear: '',
-    activeDay: '',
-    activeWeekDay: '',
-    Offset: 0,
-  });
+  const [currentCalenderConfig, setCurrentCalenderConfig] =
+    useState<CalendarConfig>({
+      activeDate: '',
+      activeMonth: '',
+      activeYear: '',
+      activeDay: '',
+      activeWeekDay: '',
+      Offset: 0,
+    });
 
   const [view, setView] = useState<ViewMode>(initialView);
-  const [popupPos, setPopupPos] = useState<{ top: number; left: number } | null>(null);
+  const [popupPos, setPopupPos] = useState<{
+    top: number;
+    left: number;
+  } | null>(null);
   const [weekday, setWeekdays] = useState<WeekDayData[]>([]);
   const [activeMonth, setActiveMonth] = useState<ActiveMonthData>({
     month: '',
@@ -69,33 +73,120 @@ const CustomCalendar = ({
 
   // Memoize timeline generation to avoid recalculating on every render
   const timeLine = useMemo(() => {
-    return generateTimeSlots(null, workHours.start, workHours.end, timeFormat, timeInterval, timeZone);
+    return generateTimeSlots(
+      null,
+      workHours.start,
+      workHours.end,
+      timeFormat,
+      timeInterval,
+      timeZone
+    );
   }, [workHours.start, workHours.end, timeFormat, timeZone]);
 
   // Memoize appointment lookup for better performance
   const appointmentLookup = useMemo(() => {
-    const lookup = new Map<string, Appointment>();
-    appointments.forEach((appointment) => {
+    const lookup = new Map<string, Appointment[]>();
 
-      const appointmentDate = moment.tz(appointment.startTime, timeZone);
-      const key = `${appointmentDate.format('YYYY-MM-DD')}-${appointmentDate.format('HH:mm')}`;
-      lookup.set(key, appointment);
+    appointments.forEach((appointment) => {
+      const appointmentStart = moment.tz(appointment.startTime, timeZone);
+      const appointmentEnd = moment.tz(appointment.endTime, timeZone);
+      const dateKey = appointmentStart.format('YYYY-MM-DD');
+
+      if (!lookup.has(dateKey)) {
+        lookup.set(dateKey, []);
+      }
+
+      lookup.get(dateKey)!.push({
+        ...appointment,
+        _startMoment: appointmentStart,
+        _endMoment: appointmentEnd,
+      });
     });
 
     return lookup;
   }, [appointments, timeZone]);
 
-
   // Memoize available slots lookup
   const availableSlotsLookup = useMemo(() => {
-    const lookup = new Set<string>();
+    const lookup = new Map<string, moment.Moment[]>();
+
     availableSlots.forEach((slot) => {
-      const slotDate = moment.tz(slot.slottime, timeZone);
-      const key = `${slotDate.format('YYYY-MM-DD')}-${slotDate.format('HH:mm')}`;
-      lookup.add(key);
+      const slotMoment = moment.tz(slot.slottime, timeZone);
+      const dateKey = slotMoment.format('YYYY-MM-DD');
+
+      if (!lookup.has(dateKey)) {
+        lookup.set(dateKey, []);
+      }
+
+      lookup.get(dateKey)!.push(slotMoment);
     });
+
     return lookup;
   }, [availableSlots, timeZone]);
+
+  // Helper function to find appointments that overlap with a time slot
+  const findAppointmentForSlot = useCallback(
+    (date: string, slotTime: moment.Moment) => {
+      const dateAppointments = appointmentLookup.get(date);
+      if (!dateAppointments) return null;
+
+      const slotStart = slotTime.clone();
+      const slotEnd = slotTime.clone().add(timeInterval, 'minutes');
+
+      return (
+        dateAppointments.find((appointment) => {
+          const appStart = appointment._startMoment;
+          const appEnd = appointment._endMoment;
+
+          // Check if appointment overlaps with this slot
+          return appStart?.isBefore(slotEnd) && appEnd?.isAfter(slotStart);
+        }) || null
+      );
+    },
+    [appointmentLookup, timeInterval]
+  );
+
+  // Helper function to check if a slot is marked as available
+  const isSlotAvailable = useCallback(
+    (date: string, slotTime: moment.Moment) => {
+      const dateSlots = availableSlotsLookup.get(date);
+      if (!dateSlots) return false;
+
+      const slotStart = slotTime.clone();
+      const slotEnd = slotTime.clone().add(timeInterval, 'minutes');
+
+      return dateSlots.some((availableSlot) => {
+        // Check if available slot falls within this time slot
+        return (
+          availableSlot.isSameOrAfter(slotStart) &&
+          availableSlot.isBefore(slotEnd)
+        );
+      });
+    },
+    [availableSlotsLookup, timeInterval]
+  );
+
+  // Helper function to find the actual available slot time that falls within a timeline slot
+  const findAvailableSlotForTimeSlot = useCallback(
+    (date: string, slotTime: moment.Moment) => {
+      const dateSlots = availableSlotsLookup.get(date);
+      if (!dateSlots) return undefined;
+
+      const slotStart = slotTime.clone();
+      const slotEnd = slotTime.clone().add(timeInterval, 'minutes');
+
+      const foundSlot = dateSlots.find((availableSlot) => {
+        // Find available slot that falls within this time slot
+        return (
+          availableSlot.isSameOrAfter(slotStart) &&
+          availableSlot.isBefore(slotEnd)
+        );
+      });
+
+      return foundSlot ? foundSlot.format() : undefined;
+    },
+    [availableSlotsLookup, timeInterval]
+  );
 
   // Optimize weekday updates
   useEffect(() => {
@@ -111,7 +202,9 @@ const CustomCalendar = ({
   // Optimize month view updates
   useEffect(() => {
     const base = moment.tz(timeZone);
-    const updatedDate = base.clone().add(currentCalenderConfig.Offset, 'months');
+    const updatedDate = base
+      .clone()
+      .add(currentCalenderConfig.Offset, 'months');
 
     const targetMonth = updatedDate.month();
     const targetYear = updatedDate.year();
@@ -149,30 +242,29 @@ const CustomCalendar = ({
     });
   }, []);
 
-  const handleAppointmentClick = useCallback((e: any, appointment: Appointment) => {
-    const rect = e.currentTarget.getBoundingClientRect();
+  const handleAppointmentClick = useCallback(
+    (e: any, appointment: Appointment) => {
+      const rect = e.currentTarget.getBoundingClientRect();
 
-    const popupWidth = 260; // or whatever your popup width is
-    const popupHeight = 180; // approximate popup height
-    const margin = 10; // space from screen edge
+      const popupWidth = 260; // or whatever your popup width is
+      const popupHeight = 180; // approximate popup height
+      const margin = 10; // space from screen edge
 
-    let top = rect.bottom + window.scrollY;
-    let left = rect.left + window.scrollX;
+      let top = rect.bottom + window.scrollY;
+      let left = rect.left + window.scrollX;
 
+      if (left + popupWidth + margin > window.innerWidth) {
+        left = window.innerWidth - popupWidth - margin;
+      }
 
-    if (left + popupWidth + margin > window.innerWidth) {
-      left = window.innerWidth - popupWidth - margin;
-    }
+      if (top + popupHeight + margin > window.innerHeight + window.scrollY) {
+        top = rect.top + window.scrollY - popupHeight - margin;
+      }
 
-
-    if (top + popupHeight + margin > window.innerHeight + window.scrollY) {
-      top = rect.top + window.scrollY - popupHeight - margin;
-    }
-
-    setPopupPos({ top, left });
-
-
-  }, [onAppointmentClick]);
+      setPopupPos({ top, left });
+    },
+    [onAppointmentClick]
+  );
 
   const handleConfirmSelection = useCallback(() => {
     if (
@@ -185,7 +277,8 @@ const CustomCalendar = ({
     const minIndex = Math.min(selection.startIndex, selection.endIndex);
     const maxIndex = Math.max(selection.startIndex, selection.endIndex);
     const selectedDate = weekday[selection.dayIndex[0]]?.date;
-    const endSelectedDate = weekday[selection.dayIndex[selection.dayIndex.length - 1]].date;
+    const endSelectedDate =
+      weekday[selection.dayIndex[selection.dayIndex.length - 1]].date;
 
     if (!selectedDate) return;
 
@@ -264,30 +357,36 @@ const CustomCalendar = ({
   }, []);
 
   // Optimized mouse event handlers
-  const handleMouseDown = useCallback((dayIndex: number, slotIndex: number, hasAppointment: boolean) => {
-    return (e: React.MouseEvent) => {
-      if (e.buttons !== 1 || hasAppointment) return;
+  const handleMouseDown = useCallback(
+    (dayIndex: number, slotIndex: number, hasAppointment: boolean) => {
+      return (e: React.MouseEvent) => {
+        if (e.buttons !== 1 || hasAppointment) return;
 
-      setSelection({
-        isSelecting: true,
-        dayIndex: [dayIndex],
-        startIndex: slotIndex,
-        endIndex: slotIndex,
-      });
-    };
-  }, []);
-
-  const handleMouseEnter = useCallback((dayIndex: number, slotIndex: number) => {
-    return (e: React.MouseEvent) => {
-      if (e.buttons !== 1) return;
-      if (selection.isSelecting && selection.dayIndex?.includes(dayIndex)) {
-        setSelection((prev) => ({
-          ...prev,
+        setSelection({
+          isSelecting: true,
+          dayIndex: [dayIndex],
+          startIndex: slotIndex,
           endIndex: slotIndex,
-        }));
-      }
-    };
-  }, [selection.isSelecting, selection.dayIndex]);
+        });
+      };
+    },
+    []
+  );
+
+  const handleMouseEnter = useCallback(
+    (dayIndex: number, slotIndex: number) => {
+      return (e: React.MouseEvent) => {
+        if (e.buttons !== 1) return;
+        if (selection.isSelecting && selection.dayIndex?.includes(dayIndex)) {
+          setSelection((prev) => ({
+            ...prev,
+            endIndex: slotIndex,
+          }));
+        }
+      };
+    },
+    [selection.isSelecting, selection.dayIndex]
+  );
 
   const handleMouseOver = useCallback((dayIndex: number) => {
     return (e: React.MouseEvent) => {
@@ -307,92 +406,107 @@ const CustomCalendar = ({
     };
   }, []);
 
-  const info: any = useRenderInfo("main");
+  // Handler for available slot clicks
+  const handleAvailableSlotClick = useCallback(
+    (slotTime: string) => {
+      console.log('Available slot clicked:', slotTime);
+      // You can add your custom logic here
+      // For example, trigger a booking flow or show a booking modal
+      if (onAvailableSlotSet) {
+        onAvailableSlotSet(slotTime);
+      }
+    },
+    [onAvailableSlotSet]
+  );
 
-  useEffect(() => {
-    if (info.renderCount > 10) {
-      console.warn("App is rendering too many times!");
-    }
-  }, [info.renderCount]);
 
-
-  return (<>
-    <div className="w-full  border border-gray-200 rounded-md">
-      <CalendarTopBar
-        view={view}
-        activeMonth={activeMonth}
-        start={start}
-        end={end}
-        onTodayClick={handleTodayClick}
-        onPrevClick={handlePrevClick}
-        onNextClick={handleNextClick}
-        onTabChange={handleTabChange}
-
-      />
-      <div className="body flex flex-col overflow-y-scroll scrollbar-hide">
-        <CalendarHeader view={view} weekday={weekday} />
-        <div
-          className={`calendar-body grid ${view === MODECONSTANT.DAY
-            ? '[grid-template-columns:100px_93.5%]'
-            : view === MODECONSTANT.MONTH
-              ? 'grid-cols-7'
-              : '[grid-template-columns:100px_repeat(7,_1fr)]'
-            }  overflow-y-scroll scrollbar-hide [&&::-webkit-scrollbar]-none`}
-        >
-          {view !== MODECONSTANT.MONTH && (
-            <TimeLineComponent displayHourOnly={displayHourOnly} slotSize={timeSlotSize} timeLine={timeLine} />
-          )}
-
-          {view !== MODECONSTANT.MONTH &&
-            weekday.map((data, dayIndex) => (
-              <DayColumn
-                key={`${dayIndex}-${data.date}`}
-                data={data}
+  // useRenderInfoLog()
+  return (
+    <>
+      <div className="w-full  border border-gray-200 rounded-md">
+        <CalendarTopBar
+          view={view}
+          activeMonth={activeMonth}
+          start={start}
+          end={end}
+          onTodayClick={handleTodayClick}
+          onPrevClick={handlePrevClick}
+          onNextClick={handleNextClick}
+          onTabChange={handleTabChange}
+        />
+        <div className="body flex flex-col overflow-y-scroll scrollbar-hide bg-scroll">
+          <CalendarHeader view={view} weekday={weekday} />
+          <div
+            className={`calendar-body grid ${view === MODECONSTANT.DAY
+              ? '[grid-template-columns:100px_93.5%]'
+              : view === MODECONSTANT.MONTH
+                ? 'grid-cols-7'
+                : '[grid-template-columns:100px_repeat(7,_1fr)]'
+              }  overflow-y-scroll scrollbar-hide [&&::-webkit-scrollbar]-none`}
+          >
+            {view !== MODECONSTANT.MONTH && (
+              <TimeLineComponent
+                displayHourOnly={displayHourOnly}
                 slotSize={timeSlotSize}
-                dayIndex={dayIndex}
                 timeLine={timeLine}
-                appointmentLookup={appointmentLookup}
-                availableSlotsLookup={availableSlotsLookup}
-                selection={selection}
-                view={view}
-                timeZone={timeZone}
-                onAppointmentClick={handleAppointmentClick}
-                onMouseDown={handleMouseDown}
-                onMouseEnter={handleMouseEnter}
-                onMouseOver={handleMouseOver}
-                onConfirmSelection={handleConfirmSelection}
-                setSelection={setSelection}
-
               />
-            ))}
+            )}
 
-          {view === MODECONSTANT.MONTH && (
-            <MonthViewComponent
-              timeZone={timeZone}
-              month={month}
-              appointments={appointments}
-              handleAppointmentClick={handleAppointmentClick}
-            />
-          )}
+            {view !== MODECONSTANT.MONTH &&
+              weekday.map((data, dayIndex) => (
+                <DayColumn
+                  key={`${dayIndex}-${data.date}`}
+                  data={data}
+                  slotSize={timeSlotSize}
+                  dayIndex={dayIndex}
+                  timeLine={timeLine}
+                  findAppointmentForSlot={findAppointmentForSlot}
+                  findAvailableSlotForTimeSlot={findAvailableSlotForTimeSlot}
+                  isSlotAvailable={isSlotAvailable}
+                  selection={selection}
+                  view={view}
+                  timeInterval={timeInterval}
+                  timeZone={timeZone}
+                  onAppointmentClick={handleAppointmentClick}
+                  onMouseDown={handleMouseDown}
+                  onMouseEnter={handleMouseEnter}
+                  onMouseOver={handleMouseOver}
+                  onConfirmSelection={handleConfirmSelection}
+                  setSelection={setSelection}
+                  onAvailableSlotClick={handleAvailableSlotClick}
+                />
+              ))}
+
+            {view === MODECONSTANT.MONTH && (
+              <MonthViewComponent
+                timeZone={timeZone}
+                month={month}
+                appointments={appointments}
+                handleAppointmentClick={handleAppointmentClick}
+              />
+            )}
+          </div>
         </div>
       </div>
-    </div>
-    {popupPos?.left && <AppointmentDetailsPopup appointment={{
-      id: 'appt-1',
-      title: 'Team Standup',
-      client: 'Engineering Team',
-      type: 'group',
-      startTime: '2025-07-15T09:00:00Z',
-      endTime: '2025-07-15T09:30:00Z',
-      color: 'bg-blue-500',
-      description: 'Daily standup meeting',
-      location: 'Conference Room A',
-    }}
-      position={popupPos}
-      onClose={() => setPopupPos(null)} />}
-  </>
+      {popupPos?.left && (
+        <AppointmentDetailsPopup
+          appointment={{
+            id: 'appt-1',
+            title: 'Team Standup',
+            client: 'Engineering Team',
+            type: 'group',
+            startTime: '2025-07-15T09:00:00Z',
+            endTime: '2025-07-15T09:30:00Z',
+            color: 'bg-blue-500',
+            description: 'Daily standup meeting',
+            location: 'Conference Room A',
+          }}
+          position={popupPos}
+          onClose={() => setPopupPos(null)}
+        />
+      )}
+    </>
   );
 };
-
 
 export default CustomCalendar;

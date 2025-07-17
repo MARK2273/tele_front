@@ -1,15 +1,15 @@
-import { Icon, Image } from "@/stories/Common";
-import SwiperComponent from "@/stories/Common/Swiper";
-import TherapistSlider1 from "@/assets/images/TherapistSlider1.png";
-import TherapistSlider2 from "@/assets/images/TherapistSlider2.png";
-import TherapistSlider3 from "@/assets/images/TherapistSlider3.png";
-import TherapistSlider4 from "@/assets/images/TherapistSlider4.png";
-import TherapistSlider5 from "@/assets/images/TherapistSlider5.png";
-import TherapistSlider6 from "@/assets/images/TherapistSlider6.png";
-import TherapistSlider7 from "@/assets/images/TherapistSlider7.png";
-import TherapistSlider8 from "@/assets/images/TherapistSlider8.png";
-import { useLocation } from "react-router-dom";
-import { ROUTES } from "@/constants/routePath";
+import { Icon, Image } from '@/stories/Common';
+import SwiperComponent from '@/stories/Common/Swiper';
+import TherapistSlider1 from '@/assets/images/TherapistSlider1.png';
+import TherapistSlider2 from '@/assets/images/TherapistSlider2.png';
+import TherapistSlider3 from '@/assets/images/TherapistSlider3.png';
+import TherapistSlider4 from '@/assets/images/TherapistSlider4.png';
+import TherapistSlider5 from '@/assets/images/TherapistSlider5.png';
+import TherapistSlider6 from '@/assets/images/TherapistSlider6.png';
+import TherapistSlider7 from '@/assets/images/TherapistSlider7.png';
+import TherapistSlider8 from '@/assets/images/TherapistSlider8.png';
+import { useLocation } from 'react-router-dom';
+import { ROUTES } from '@/constants/routePath';
 
 export const LeftContent = () => {
   const location = useLocation();

@@ -1,4 +1,4 @@
-import {InputField,type InputFieldProps } from '@/stories/Common/Input';
+import { InputField, type InputFieldProps } from '@/stories/Common/Input';
 import clsx from 'clsx';
 import { useState, type ChangeEventHandler } from 'react';
 import Icon from '../Icon';

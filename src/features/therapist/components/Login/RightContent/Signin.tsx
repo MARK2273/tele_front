@@ -1,9 +1,9 @@
-import { ROUTES } from "@/constants/routePath";
-import { Button, Icon } from "@/stories/Common";
-import CheckboxField from "@/stories/Common/CheckBox";
-import {InputField} from "@/stories/Common/Input";
-import PasswordField from "@/stories/Common/PasswordField";
-import { useNavigate } from "react-router-dom";
+import { ROUTES } from '@/constants/routePath';
+import { Button, Icon } from '@/stories/Common';
+import CheckboxField from '@/stories/Common/CheckBox';
+import { InputField } from '@/stories/Common/Input';
+import PasswordField from '@/stories/Common/PasswordField';
+import { useNavigate } from 'react-router-dom';
 
 const SignIn = () => {
   const Navigate = useNavigate();
@@ -56,7 +56,7 @@ const SignIn = () => {
         </div>
       </div>
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
-        Don’t have an Account?{" "}
+        Don’t have an Account?{' '}
         <span
           className="font-bold cursor-pointer"
           onClick={() => Navigate(ROUTES.THERAPISTREGISTER.path)}

@@ -1,6 +1,6 @@
 import { ROUTES } from '@/constants/routePath';
 import { Button, Icon } from '@/stories/Common';
-import {InputField} from '@/stories/Common/Input';
+import { InputField } from '@/stories/Common/Input';
 import { useNavigate } from 'react-router-dom';
 
 const Verification = () => {

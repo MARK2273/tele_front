@@ -1,6 +1,6 @@
-import { ROUTES } from "@/constants/routePath";
-import { Button, Icon } from "@/stories/Common";
-import { useNavigate } from "react-router-dom";
+import { ROUTES } from '@/constants/routePath';
+import { Button, Icon } from '@/stories/Common';
+import { useNavigate } from 'react-router-dom';
 
 const PasswordChanged = () => {
   const navigate = useNavigate();

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import {InputField} from './index';
+import { InputField } from './index';
 
 const meta: Meta<typeof InputField> = {
   title: 'Common/InputField',

@@ -2,52 +2,52 @@ import Calendar from '@/pages/Calender';
 import React from 'react';
 import type { RouteObject } from 'react-router-dom';
 
-const Landing = React.lazy(() => import("@/pages/Landing"));
-const Dashboard = React.lazy(() => import("@/pages/Dashboard"));
-const Profile = React.lazy(() => import("@/pages/Profile"));
-const Client = React.lazy(() => import("@/pages/Client"));
-const Appointment = React.lazy(() => import("@/pages/Appointment"));
-const Login = React.lazy(() => import("@/pages/Login"));
-const Register = React.lazy(() => import("@/pages/Login"));
-const Forgot = React.lazy(() => import("@/pages/Login"));
-const ResetPassword = React.lazy(() => import("@/pages/Login"));
-const PasswordChanged = React.lazy(() => import("@/pages/Login"));
-const Verification = React.lazy(() => import("@/pages/Login"));
-const TherapistLogin = React.lazy(() => import("@/pages/Therapist/Login"));
-const TherapistRegister = React.lazy(() => import("@/pages/Therapist/Login"));
-const TherapistForgot = React.lazy(() => import("@/pages/Therapist/Login"));
+const Landing = React.lazy(() => import('@/pages/Landing'));
+const Dashboard = React.lazy(() => import('@/pages/Dashboard'));
+const Profile = React.lazy(() => import('@/pages/Profile'));
+const Client = React.lazy(() => import('@/pages/Client'));
+const Appointment = React.lazy(() => import('@/pages/Appointment'));
+const Login = React.lazy(() => import('@/pages/Login'));
+const Register = React.lazy(() => import('@/pages/Login'));
+const Forgot = React.lazy(() => import('@/pages/Login'));
+const ResetPassword = React.lazy(() => import('@/pages/Login'));
+const PasswordChanged = React.lazy(() => import('@/pages/Login'));
+const Verification = React.lazy(() => import('@/pages/Login'));
+const TherapistLogin = React.lazy(() => import('@/pages/Therapist/Login'));
+const TherapistRegister = React.lazy(() => import('@/pages/Therapist/Login'));
+const TherapistForgot = React.lazy(() => import('@/pages/Therapist/Login'));
 const TherapistResetPassword = React.lazy(
-  () => import("@/pages/Therapist/Login")
+  () => import('@/pages/Therapist/Login')
 );
 const TherapistPasswordChanged = React.lazy(
-  () => import("@/pages/Therapist/Login")
+  () => import('@/pages/Therapist/Login')
 );
 const TherapistVerification = React.lazy(
-  () => import("@/pages/Therapist/Login")
+  () => import('@/pages/Therapist/Login')
 );
 export type RoutesType = {
   [key in
-    | "DEFAULT"
-    | "DASHBOARD"
-    | "PROFILE"
-    | "APPOINTMENT"
-    | "CLIENT"
-    | "CALENDAR"
-    | "CHAT"
-    | "SETTINGS"
-    | "LOGIN"
-    | "REGISTER"
-    | "FORGOT"
-    | "RESETPASSWORD"
-    | "PASSWORDCHANGED"
-    | "VERIFICATION"
-    | "THERAPISTLOGIN"
-    | "THERAPISTREGISTER"
-    | "THERAPISTFORGOT"
-    | "THERAPISTRESETPASSWORD"
-    | "THERAPISTPASSWORDCHANGED"
-    | "THERAPISTVERIFICATION"
-    | "NOT_FOUND"]: {
+    | 'DEFAULT'
+    | 'DASHBOARD'
+    | 'PROFILE'
+    | 'APPOINTMENT'
+    | 'CLIENT'
+    | 'CALENDAR'
+    | 'CHAT'
+    | 'SETTINGS'
+    | 'LOGIN'
+    | 'REGISTER'
+    | 'FORGOT'
+    | 'RESETPASSWORD'
+    | 'PASSWORDCHANGED'
+    | 'VERIFICATION'
+    | 'THERAPISTLOGIN'
+    | 'THERAPISTREGISTER'
+    | 'THERAPISTFORGOT'
+    | 'THERAPISTRESETPASSWORD'
+    | 'THERAPISTPASSWORDCHANGED'
+    | 'THERAPISTVERIFICATION'
+    | 'NOT_FOUND']: {
     path: string;
     headerName?: string;
     routeType: 'public' | 'un-authenticate' | 'authenticate';
@@ -102,33 +102,33 @@ export const ROUTES: RoutesType = {
     element: <Verification />,
   },
   THERAPISTLOGIN: {
-    path: "/Therapist/Login",
-    routeType: "public",
+    path: '/Therapist/Login',
+    routeType: 'public',
     element: <TherapistLogin />,
   },
   THERAPISTREGISTER: {
-    path: "/Therapist/Register",
-    routeType: "public",
+    path: '/Therapist/Register',
+    routeType: 'public',
     element: <TherapistRegister />,
   },
   THERAPISTFORGOT: {
-    path: "/Therapist/Forgot",
-    routeType: "public",
+    path: '/Therapist/Forgot',
+    routeType: 'public',
     element: <TherapistForgot />,
   },
   THERAPISTRESETPASSWORD: {
-    path: "/Therapist/Reset-Password",
-    routeType: "public",
+    path: '/Therapist/Reset-Password',
+    routeType: 'public',
     element: <TherapistResetPassword />,
   },
   THERAPISTPASSWORDCHANGED: {
-    path: "/Therapist/Password-Changed",
-    routeType: "public",
+    path: '/Therapist/Password-Changed',
+    routeType: 'public',
     element: <TherapistPasswordChanged />,
   },
   THERAPISTVERIFICATION: {
-    path: "/Therapist/Verification",
-    routeType: "public",
+    path: '/Therapist/Verification',
+    routeType: 'public',
     element: <TherapistVerification />,
   },
   PROFILE: {

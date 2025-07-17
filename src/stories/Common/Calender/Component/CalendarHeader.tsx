@@ -2,18 +2,12 @@ import React, { memo, useEffect } from 'react';
 import { isSameDay } from '../commanFunction';
 import { MODECONSTANT, type CalendarHeaderProps } from '../types';
 import moment from 'moment';
-import { useRenderInfo } from '@uidotdev/usehooks';
-
-const CalendarHeaderComponent: React.FC<CalendarHeaderProps> = ({ view, weekday }) => {
 
 
-  const info: any = useRenderInfo("CalendarHeaderComponent");
-
-  useEffect(() => {
-    if (info.renderCount > 10) {
-      console.warn("App is rendering too many times!");
-    }
-  }, [info.renderCount]);
+const CalendarHeaderComponent: React.FC<CalendarHeaderProps> = ({
+  view,
+  weekday,
+}) => {
 
   const gridClass = (() => {
     if (view === MODECONSTANT.DAY) return '[grid-template-columns:100px_85%]';
@@ -48,7 +42,16 @@ const CalendarHeaderComponent: React.FC<CalendarHeaderProps> = ({ view, weekday 
   );
 };
 
-export const CalendarHeader = memo(CalendarHeaderComponent, ((prevProps, nextProps) => {
-  return prevProps.view === nextProps.view && prevProps.weekday.length === nextProps.weekday.length && prevProps.weekday.every((day, index) => day.date === nextProps.weekday[index].date)
-}));
+export const CalendarHeader = memo(
+  CalendarHeaderComponent,
+  (prevProps, nextProps) => {
+    return (
+      prevProps.view === nextProps.view &&
+      prevProps.weekday.length === nextProps.weekday.length &&
+      prevProps.weekday.every(
+        (day, index) => day.date === nextProps.weekday[index].date
+      )
+    );
+  }
+);
 CalendarHeader.displayName = 'CalendarHeader';

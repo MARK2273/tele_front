@@ -1,8 +1,11 @@
 import React, { useEffect, useMemo } from 'react';
 import Button from '../../Button';
-import type { Appointment, MonthCellInterface, MonthViewComponentInterface } from '../types';
+import type {
+  MonthCellInterface,
+  MonthViewComponentInterface,
+} from '../types';
 import { AppointmentCard } from './AppointmentCard';
-import moment, { type Moment } from 'moment-timezone'
+import moment from 'moment-timezone';
 import { useRenderInfo } from '@uidotdev/usehooks';
 
 const MonthView = ({
@@ -11,13 +14,6 @@ const MonthView = ({
   handleAppointmentClick,
   timeZone = moment.tz.guess(),
 }: MonthViewComponentInterface) => {
-  const info: any = useRenderInfo("MonthView");
-
-  useEffect(() => {
-    if (info.renderCount > 10) {
-      console.warn("App is rendering too many times!");
-    }
-  }, [info.renderCount]);
 
   // Create a lookup map for appointments by date for O(1) access
   const appointmentsByDate = useMemo(() => {
@@ -45,15 +41,17 @@ const MonthView = ({
         <MonthCell
           key={`${cell.date}-${idx}`} // Better key using date + index
           cell={cell}
-          appointments={appointmentsByDate.get(
-            `${moment.tz(cell.date, timeZone).year()}-${moment.tz(cell.date, timeZone).month()}-${moment.tz(cell.date, timeZone).date()}`
-          ) || []}
+          appointments={
+            appointmentsByDate.get(
+              `${moment.tz(cell.date, timeZone).year()}-${moment.tz(cell.date, timeZone).month()}-${moment.tz(cell.date, timeZone).date()}`
+            ) || []
+          }
           handleAppointmentClick={handleAppointmentClick}
         />
       ))}
     </>
   );
-}
+};
 
 // Separate memoized component for each month cell
 const MonthCellComponent = ({
@@ -83,6 +81,7 @@ const MonthCellComponent = ({
             onClick={handleAppointmentClick}
             index={index}
             appointment={appointment}
+            isDayView={false}
           />
         ))}
         {totalCount > 2 && (
@@ -97,13 +96,7 @@ const MonthCellComponent = ({
   );
 };
 
-
-export const MonthViewComponent = React.memo(MonthView)
-
+export const MonthViewComponent = React.memo(MonthView);
 const MonthCell = React.memo(MonthCellComponent);
-
-
-MonthViewComponent.displayName = 'MonthViewComponent';
-MonthCell.displayName = 'MonthCell';
 
 

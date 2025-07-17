@@ -1,5 +1,4 @@
-
-import moment, { type Moment } from 'moment-timezone'
+import moment, { type Moment } from 'moment-timezone';
 import type {
   CalendarCell,
   TimeSlot,
@@ -15,7 +14,6 @@ export const createLocalDate = (dateString: string): Date => {
   return moment.utc(dateString).local().toDate();
 };
 
-
 /**
  * Formats a Date or ISO string into "HH:MM" format (24-hour).
  * @example "09:30"
@@ -29,7 +27,7 @@ export const formatToHourMinute = (dateStr: string | Date | Moment): string => {
  * This is used for comparison and data-binding purposes.
  */
 export const getLocalDateString = (date: Date | Moment): string => {
-  return moment(date).format('YYYY-MM-DD')
+  return moment(date).format('YYYY-MM-DD');
 };
 
 /**
@@ -49,14 +47,13 @@ export const createAppointmentDate = (
  * Supports `Day`, `Week`, and `Month` views, and optional week start preference (Monday/Sunday).
  */
 
-
 export const getCurrentWeekDates = (
   startFromMonday: boolean = true,
   setWeekDays?: (days: WeekDayData[]) => void,
   Offset: number = 0,
   view: ViewMode = 'Day',
   timezone: string = moment.tz.guess(), // Optional timezone support
-  baseDate: Date = new Date(),
+  baseDate: Date = new Date()
 ): WeekDayData[] => {
   const today = moment.tz(baseDate, timezone); // use moment for base date
   const day = today.day(); // 0 (Sun) to 6 (Sat)
@@ -74,8 +71,6 @@ export const getCurrentWeekDates = (
   } else {
     diff = startFromMonday ? (day === 0 ? -6 : 1 - day) : -day;
   }
-
-
 
   const startOfWeek = today.clone().add(diff + Offset * mode[view], 'days');
 
@@ -109,30 +104,47 @@ export const generateTimeSlots = (
   endHour: number = 24,
   format: TimeSlotFormat = '24hr',
   stepMinutes: number = 60,
-  timezone: string = moment.tz.guess(),
+  timezone: string = moment.tz.guess()
 ): TimeSlot[] => {
   const baseMoment = date
     ? moment.tz(`${date}T00:00:00`, timezone)
     : moment.tz(timezone).startOf('day');
-
   const slots: TimeSlot[] = [];
 
-  for (let hour = startHour; hour < endHour; hour++) {
-    for (let min = 0; min < 60; min += stepMinutes) {
-      const slotMoment = baseMoment.clone().hour(hour).minute(min).second(0).millisecond(0);
+  // Calculate total minutes in the time range
+  const totalMinutes = (endHour - startHour) * 60;
 
-      const displayHour = format === '12hr'
+  // Generate slots based on step size
+  for (
+    let minuteOffset = 0;
+    minuteOffset < totalMinutes;
+    minuteOffset += stepMinutes
+  ) {
+    const slotMoment = baseMoment
+      .clone()
+      .hour(startHour)
+      .minute(0)
+      .second(0)
+      .millisecond(0)
+      .add(minuteOffset, 'minutes');
+
+    // Skip if we've gone past the end hour
+    if (slotMoment.hour() >= endHour) {
+      break;
+    }
+
+    const displayTime =
+      format === '12hr'
         ? slotMoment.format('h:mm A')
         : slotMoment.format('HH:mm');
 
-      slots.push({
-        label: displayHour,
-        hour,
-        minute: min,
-        value: slotMoment.toDate(), // native Date object
-        timeString: slotMoment.format('HH:mm'),
-      });
-    }
+    slots.push({
+      label: displayTime,
+      hour: slotMoment.hour(),
+      minute: slotMoment.minute(),
+      value: slotMoment.toDate(),
+      timeString: slotMoment.format('HH:mm'),
+    });
   }
 
   return slots;
@@ -182,13 +194,12 @@ export const getCalendarMonthGrid = (
 
 export const isSameDay = (
   date1: string | Date | Moment,
-  date2: string | Date | Moment,
+  date2: string | Date | Moment
 ): boolean => {
   const d1 = typeof date1 === 'string' ? date1 : getLocalDateString(date1);
   const d2 = typeof date2 === 'string' ? date2 : getLocalDateString(date2);
   return d1 === d2;
 };
-
 
 /**
  * Compares two time values (string or Date) and returns true if they represent the same hour and minute.
@@ -198,7 +209,6 @@ export const isSameDay = (
  * @param time2 - A Date object or string representing a time
  * @returns True if both times are equal in "HH:MM" format
  */
-
 
 export const isSameTimeSlot = (
   time1: string | Date | Moment,

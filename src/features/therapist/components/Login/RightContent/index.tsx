@@ -1,11 +1,11 @@
-import { useLocation } from "react-router-dom";
-import Signin from "./Signin";
-import { ROUTES } from "@/constants/routePath";
-import Register from "./Register";
-import ForgotPassword from "./ForgotPassword";
-import ResetPassword from "./ResetPassword";
-import PasswordChanged from "./PasswordChanged";
-import Verification from "./Verification";
+import { useLocation } from 'react-router-dom';
+import Signin from './Signin';
+import { ROUTES } from '@/constants/routePath';
+import Register from './Register';
+import ForgotPassword from './ForgotPassword';
+import ResetPassword from './ResetPassword';
+import PasswordChanged from './PasswordChanged';
+import Verification from './Verification';
 
 export const RightContent = () => {
   const location = useLocation();

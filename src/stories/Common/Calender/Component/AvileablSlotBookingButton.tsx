@@ -3,10 +3,9 @@ import { CheckIcon, X } from 'lucide-react';
 import type { AvileablSlotBookingButtonInterface } from '../types';
 import Button from '../../Button';
 
-const AvileablSlotBookingButtonComponent: React.FC<AvileablSlotBookingButtonInterface> = ({
-  handleConfirmSelection,
-  setSelection,
-}) => {
+const AvileablSlotBookingButtonComponent: React.FC<
+  AvileablSlotBookingButtonInterface
+> = ({ handleConfirmSelection, setSelection }) => {
   const stopEventPropagation = useCallback((e: React.SyntheticEvent) => {
     e.stopPropagation();
   }, []);
@@ -37,7 +36,7 @@ const AvileablSlotBookingButtonComponent: React.FC<AvileablSlotBookingButtonInte
       onMouseDown={stopEventPropagation}
       onMouseUp={stopEventPropagation}
       onClick={stopEventPropagation}
-      className="absolute z-50 right-2 bottom-1 flex gap-1"
+      className="absolute z-50 right-2  bottom-[0px] flex gap-1"
     >
       <Button
         variant="none"
@@ -56,5 +55,7 @@ const AvileablSlotBookingButtonComponent: React.FC<AvileablSlotBookingButtonInte
   );
 };
 
-export const AvileablSlotBookingButton = memo(AvileablSlotBookingButtonComponent);
+export const AvileablSlotBookingButton = memo(
+  AvileablSlotBookingButtonComponent
+);
 AvileablSlotBookingButton.displayName = 'AvileablSlotBookingButton';
