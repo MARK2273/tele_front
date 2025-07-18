@@ -2,6 +2,8 @@ import { Button, Icon } from '@/stories/Common';
 import {
   useDashboard,
   DashboardCard,
+  TodoList,
+  WellnessHub,
 } from '../../features/dashboard';
 import { SectionLoader } from '@/stories/Common/Loader/Spinner';
 
@@ -70,30 +72,14 @@ const Dashboard = () => {
         <DashboardCard title={''} value={''} />
       </div>
       <div className='bg-white border border-solid border-surface rounded-20px p-5'>
-        <div className='flex flex-col gap-5'>
-          <div className='flex items-center gap-2.5'>
-            <Icon name='todotimer' className='text-yellow' />
-            <h5 className='text-lg font-bold text-blackdark leading-6'>To Do List</h5>
-          </div>
-          <div className='flex flex-col gap-2.5 items-center'>
-            <Icon name='todolist' className='text-primarygray' />
-            <span className='text-base font-normal text-primarygray leading-22px'>You don’t have any to do task.</span>
-          </div>
-        </div>
+        <TodoList />
       </div>
       <div className='bg-white border border-solid border-surface rounded-20px p-5'>
         <div className='flex items-center gap-2.5 mb-5'>
           <Icon name='heart' className='text-blue' />
           <h5 className='text-lg font-bold text-blackdark leading-6'>My Mental Wellness Hub</h5>
         </div>
-        <div className='flex gap-5'>
-          <div className='w-2/4 bg-purplelight px-3.5 py-5 rounded-10px'>
-
-          </div>
-          <div className='w-2/4 bg-Greenlight px-3.5 py-5 rounded-10px'>
-
-          </div>
-        </div>
+        <WellnessHub />
       </div>
     </div>
   );

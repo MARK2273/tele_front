@@ -57,6 +57,13 @@ import Reschedule from "@/assets/svg/Reschedule.svg?react";
 import TodoTimer from "@/assets/svg/TodoTimer.svg?react";
 import TodoList from "@/assets/svg/TodoList.svg?react";
 import Heart from "@/assets/svg/Heart.svg?react";
+import TickCircleBlank from "@/assets/svg/TickCircleBlank.svg?react";
+import Note from "@/assets/svg/Note.svg?react";
+import Upload from "@/assets/svg/Upload.svg?react";
+import Message from "@/assets/svg/Message.svg?react";
+import Leaf from "@/assets/svg/Leaf.svg?react";
+import HappyEmoji from "@/assets/svg/HappyEmoji.svg?react";
+import LinearDailyMood from "@/assets/svg/LinearDailyMood.svg?react";
 
 export type IconNameType =
   | "notification"
@@ -114,7 +121,14 @@ export type IconNameType =
   | "reschedule"
   | "todotimer"
   | "todolist"
-  | "heart";
+  | "heart"
+  | "tickcircleblank"
+  | "note"
+  | "upload"
+  | "message"
+  | "leaf"
+  | "happyemoji"
+  | "lineardailymood";
 
 type IconProps = {
   name: IconNameType;
@@ -262,6 +276,20 @@ export const Icon = ({
         return <TodoList {...iconProps} />;
       case "heart":
         return <Heart {...iconProps} />;
+      case "tickcircleblank":
+        return <TickCircleBlank {...iconProps} />;
+      case "note":
+        return <Note {...iconProps} />;
+      case "upload":
+        return <Upload {...iconProps} />;
+      case "message":
+        return <Message {...iconProps} />;
+      case "leaf":
+        return <Leaf {...iconProps} />;
+      case "happyemoji":
+        return <HappyEmoji {...iconProps} />;
+      case "lineardailymood":
+        return <LinearDailyMood {...iconProps} />;
       default:
         return null;
     }

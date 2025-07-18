@@ -24,7 +24,10 @@ export default {
         redlight: '#FF513F0F',
         yellow: '#FFC030',
         yellowlight: '#FEF6E9',
-        purplelight: '#F6EFFF'
+        purplelight: '#F6EFFF',
+        purple: '#8E4FFA',
+        lightblue: '#4F85FA',
+        lightgreen: '#32AF79',
       },
       padding: {
         '120px': '120px',
@@ -90,6 +93,10 @@ export default {
       },
       gap: {
         '30px': '30px',
+      },
+      opacity: {
+        '12': '0.12',
+        '14': '0.14'
       },
       boxShadow: {
         content: '0px 10px 30px 0px #0000004D',

@@ -66,7 +66,7 @@ export const DashboardCard: React.FC<DashboardCardProps> = ({
       <div className='mt-3.5'>
         <Button
           variant='none'
-          title='Cancel'
+          title='reschedule'
           parentClassName='w-full'
           className='w-full border border-solid border-surface text-blackdark rounded-lg !font-bold'
           icon={
