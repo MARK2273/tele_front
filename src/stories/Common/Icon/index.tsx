@@ -50,6 +50,20 @@ import DescSorting from "@/assets/svg/DescSorting.svg?react";
 import Sorting from "@/assets/svg/Sorting.svg?react";
 import PreviousArrow from "@/assets/svg/PreviousArrow.svg?react";
 import NextArrow from "@/assets/svg/NextArrow.svg?react";
+import Plus from "@/assets/svg/Plus.svg?react";
+import Warning from "@/assets/svg/Warning.svg?react";
+import Eye from "@/assets/svg/Eye.svg?react";
+import Reschedule from "@/assets/svg/Reschedule.svg?react";
+import TodoTimer from "@/assets/svg/TodoTimer.svg?react";
+import TodoList from "@/assets/svg/TodoList.svg?react";
+import Heart from "@/assets/svg/Heart.svg?react";
+import TickCircleBlank from "@/assets/svg/TickCircleBlank.svg?react";
+import Note from "@/assets/svg/Note.svg?react";
+import Upload from "@/assets/svg/Upload.svg?react";
+import Message from "@/assets/svg/Message.svg?react";
+import Leaf from "@/assets/svg/Leaf.svg?react";
+import HappyEmoji from "@/assets/svg/HappyEmoji.svg?react";
+import LinearDailyMood from "@/assets/svg/LinearDailyMood.svg?react";
 
 export type IconNameType =
   | "notification"
@@ -100,7 +114,21 @@ export type IconNameType =
   | "descSorting"
   | "sorting"
   | "previousArrow"
-  | "nextArrow";
+  | "nextArrow"
+  | "plus"
+  | "warning"
+  | "eye"
+  | "reschedule"
+  | "todotimer"
+  | "todolist"
+  | "heart"
+  | "tickcircleblank"
+  | "note"
+  | "upload"
+  | "message"
+  | "leaf"
+  | "happyemoji"
+  | "lineardailymood";
 
 type IconProps = {
   name: IconNameType;
@@ -234,6 +262,34 @@ export const Icon = ({
         return <PreviousArrow {...iconProps} />;
       case "nextArrow":
         return <NextArrow {...iconProps} />;
+      case "plus":
+        return <Plus {...iconProps} />;
+      case "warning":
+        return <Warning {...iconProps} />;
+      case "eye":
+        return <Eye {...iconProps} />;
+      case "reschedule":
+        return <Reschedule {...iconProps} />;
+      case "todotimer":
+        return <TodoTimer {...iconProps} />;
+      case "todolist":
+        return <TodoList {...iconProps} />;
+      case "heart":
+        return <Heart {...iconProps} />;
+      case "tickcircleblank":
+        return <TickCircleBlank {...iconProps} />;
+      case "note":
+        return <Note {...iconProps} />;
+      case "upload":
+        return <Upload {...iconProps} />;
+      case "message":
+        return <Message {...iconProps} />;
+      case "leaf":
+        return <Leaf {...iconProps} />;
+      case "happyemoji":
+        return <HappyEmoji {...iconProps} />;
+      case "lineardailymood":
+        return <LinearDailyMood {...iconProps} />;
       default:
         return null;
     }

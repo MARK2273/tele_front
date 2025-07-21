@@ -28,3 +28,18 @@ body {
   background-repeat: no-repeat;
   background-position: center;
 }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; /* Chrome/Safari ke default knob ko hata do */
+  appearance: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+  border: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 0;
+  height: 0;
+  background: transparent;
+  border: none;
+}
