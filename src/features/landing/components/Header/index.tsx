@@ -24,7 +24,7 @@ export const Header = () => {
             </button>
             <button
               type="button"
-              onClick={() => navigate(ROUTES.DASHBOARD.path)}
+              onClick={() => navigate(ROUTES.REGISTER.path)}
               className="flex items-center gap-2.5 px-6 py-3.5 border border-solid border-primary rounded-10px cursor-pointer bg-primary text-white"
             >
               <span>Create Account</span>

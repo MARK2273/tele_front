@@ -12,6 +12,7 @@ import {
 } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 
+
 export type UseQueryResult<
   TData = unknown,
   TError = AxiosError | DefaultError,
@@ -60,3 +61,5 @@ export const useQuery = <
     }),
   });
 };
+
+

@@ -2,14 +2,56 @@ import { ROUTES } from '@/constants/routePath';
 import { Button, Icon } from '@/stories/Common';
 import CheckboxField from '@/stories/Common/CheckBox';
 import { InputField } from '@/stories/Common/Input';
+import PasswordChecker from '@/stories/Common/PasswordChecker/PaswordChecker';
 import PasswordField from '@/stories/Common/PasswordField';
+import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import { yupResolver } from '@hookform/resolvers/yup/src/yup.js';
+import { registrationSchema } from '../../validationSchema';
+import type { regirationfromInterface } from '../../types';
+
+
+
 
 const Register = () => {
+
   const navigate = useNavigate();
+  const {
+    watch,
+    register,
+    handleSubmit,
+    formState: { touchedFields, errors }
+
+  } = useForm<regirationfromInterface>({
+    mode: 'onChange',
+    resolver: yupResolver(registrationSchema),
+    defaultValues: {
+      firstName: '',
+      lastName: '',
+      createPassword: '',
+      confirmPassword: '',
+      remember: false,
+    },
+  });
+
+  const handleFormSubmit = (data: regirationfromInterface) => {
+
+  };
+
+
+  const handleGoogleRegister = (): void => {
+    console.log('Google login clicked');
+  };
+
+  const handleFacebookRegister = (): void => {
+    console.log('Facebook login clicked');
+  };
+
+  const createPassword = watch('createPassword')
+
   return (
     <>
-      <div className="flex flex-col gap-30px">
+      <form onSubmit={handleSubmit(handleFormSubmit)} className="flex flex-col gap-30px">
         <Icon name="logosecondary" />
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">Get Started Now</h4>
@@ -20,79 +62,66 @@ const Register = () => {
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-4">
             <InputField
+              {...register('firstName')}
               type="text"
               label="First Name"
               icon="user"
               iconFirst
               placeholder="First Name"
               parentClassName="w-2/4"
+              error={errors.firstName?.message}
             />
             <InputField
+              {...register('lastName')}
               type="text"
               label="Last Name"
               icon="user"
               iconFirst
               placeholder="Last Name"
               parentClassName="w-2/4"
+              error={errors.lastName?.message}
             />
           </div>
           <PasswordField
+            {...register('createPassword')}
             label="Create Password"
             placeholder="Create Password"
             icon="lock"
+            error={errors.createPassword?.message}
             iconFirst
           />
           <PasswordField
+            {...register('confirmPassword')}
             label="Confirm Password"
             placeholder="Confirm Password"
             icon="lock"
+            error={errors.confirmPassword?.message}
             iconFirst
           />
           <div className="flex items-center justify-between">
             <CheckboxField
+              {...register('remember')}
+              isChecked={watch('remember')}
               id="remember"
               label="Remember Me"
               labelClass="whitespace-nowrap"
             />
             <Button
+
               variant="none"
               title="Forgot Password?"
               className="font-bold text-primary !p-0"
               onClick={() => navigate(ROUTES.FORGOT.path)}
             />
           </div>
-          <ul className="flex flex-col gap-2.5">
-            <li className="flex items-center gap-2 text-Red text-sm font-normal leading-3.5">
-              <Icon
-                name="invalidcross"
-                className="icon-wrapper w-18px h-18px"
-              />
-              <span>At least 8 characters</span>
-            </li>
-            <li className="flex items-center gap-2 text-Red text-sm font-normal leading-3.5">
-              <Icon
-                name="invalidcross"
-                className="icon-wrapper w-18px h-18px"
-              />
-              <span>Contains one lowercase letter</span>
-            </li>
-            <li className="flex items-center gap-2 text-Green text-sm font-normal leading-3.5">
-              <Icon name="validcheck" className="icon-wrapper w-18px h-18px" />
-              <span>Contains one uppercase letter</span>
-            </li>
-            <li className="flex items-center gap-2 text-Green text-sm font-normal leading-3.5">
-              <Icon name="validcheck" className="icon-wrapper w-18px h-18px" />
-              <span>Contain one number</span>
-            </li>
-            <li className="flex items-center gap-2 text-Green text-sm font-normal leading-3.5">
-              <Icon name="validcheck" className="icon-wrapper w-18px h-18px" />
-              <span>Contain one special character (@,#,$,%, etc.)</span>
-            </li>
-          </ul>
+          <div className={`${touchedFields.createPassword ? '!h-[130px]' : ' '} h-[0px] overflow-hidden transition-all ease-in-out duration-100`}>
+            <PasswordChecker password={createPassword} />
+          </div>
         </div>
         <div className="flex flex-col gap-4">
           <Button
             variant="filled"
+            type='submit'
             title="Sign Up"
             className="w-full rounded-10px !font-bold !leading-5"
           />
@@ -108,10 +137,12 @@ const Register = () => {
               title="Google"
               icon={<Icon name="google" />}
               isIconFirst
+              type='button'
               parentClassName="w-2/4"
               className="w-full border border-solid border-primarylight rounded-10px !leading-5"
             />
             <Button
+              type='button'
               variant="none"
               title="Facebook"
               icon={<Icon name="facebooklogo" />}
@@ -121,7 +152,8 @@ const Register = () => {
             />
           </div>
         </div>
-      </div>
+      </form >
+
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
         Already have an Account?{' '}
         <span className="font-bold cursor-pointer">Sign In</span>

@@ -12,8 +12,10 @@ const Calendar = () => {
       timeFormat="24hr"
       workHours={{ start: 1, end: 24 }}
       timeInterval={60}
-      timeSlotSize={60}
+      timeSlotSize={40}
       displayHourOnly={false}
+      timeZone='UTC'
+
     />
   );
 };
