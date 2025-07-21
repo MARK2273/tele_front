@@ -1,18 +1,20 @@
 import { type PropsWithChildren, Suspense } from 'react';
-import { useSelector } from 'react-redux';
 import { Navigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/routePath';
-import { currentUser } from '@/redux/ducks/user';
 import SectionLoader from '@/stories/Common/Loader/Spinner';
+import { useSelector } from 'react-redux';
+import { currentUser } from '@/redux/ducks/user';
 
 export const UnAuthenticateRoute: React.FC<PropsWithChildren> = ({
   children,
 }) => {
-  const { accessToken } = useSelector(currentUser);
+  //   const user = useSelector(currentUser);
+  //  const isAuthenticated = !!user.id && user.accessToken
 
-  if (!accessToken) {
-    return <Suspense fallback={<SectionLoader />}>{children}</Suspense>;
-  }
+
+  // if (!isAuthenticated) {
+  //   return <Suspense fallback={<SectionLoader />}>{children}</Suspense>;
+  // }
 
   return <Navigate to={ROUTES.DASHBOARD.path} />;
 };

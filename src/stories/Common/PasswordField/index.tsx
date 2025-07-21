@@ -29,6 +29,7 @@ export const PasswordField = (props: Omit<PasswordFieldProps, 'type'>) => {
         autoComplete={props.autoComplete || 'new-password'}
         inputClass={props.inputClass}
         className="relative"
+        showErrorMessage={false}
       />
       <div
         className={clsx(
@@ -42,6 +43,11 @@ export const PasswordField = (props: Omit<PasswordFieldProps, 'type'>) => {
           className={clsx('icon-wrapper w-5 h-5', lastIconClassName)}
         />
       </div>
+      {restProps.error && (
+        <p className={clsx('text-xs text-red-500 mt-1.5', restProps.errorClass)}>
+          {restProps.error}
+        </p>
+      )}
     </div>
   );
 };

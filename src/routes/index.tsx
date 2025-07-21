@@ -17,8 +17,7 @@ const applySuspense = (routes: RouteObject[]): RouteObject[] => {
     element: <Suspense fallback={<SectionLoader />}>{route.element}</Suspense>,
   }));
 };
-
-export const RoutesArray: RouteObject[] = applySuspense([
+const RoutesArray: RouteObject[] = applySuspense([
   ...Object.keys(ROUTES).map((key) => {
     const route = ROUTES[key as keyof typeof ROUTES];
 
@@ -31,7 +30,6 @@ export const RoutesArray: RouteObject[] = applySuspense([
     if (route.routeType === 'authenticate') {
       routeObj['element'] = (
         <AuthenticateRoute>
-          {' '}
           <AppLayout>
             {ROUTES.DASHBOARD.path !== route.path ? (
               <ErrorBoundary path={ROUTES.DASHBOARD.path}>

@@ -25,6 +25,7 @@ export interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   errorClass?: string;
   iconClassName?: string;
   iconFirst?: boolean;
+  showErrorMessage?: boolean;
 }
 
 export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
@@ -48,6 +49,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
       iconClassName,
       autoComplete = 'off',
       iconFirst = false,
+      showErrorMessage = true,
       ...otherProps
     },
     ref
@@ -97,12 +99,12 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
               <Icon name={icon} />
             </div>
           )}
-          {error && (
-            <p className={clsx('text-xs text-red-500 mt-1.5', errorClass)}>
-              {error}
-            </p>
-          )}
         </div>
+        {error && showErrorMessage && (
+          <p className={clsx('text-xs text-red-500 mt-1.5', errorClass)}>
+            {error}
+          </p>
+        )}
       </div>
     );
   }

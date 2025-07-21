@@ -27,27 +27,27 @@ const TherapistVerification = React.lazy(
 );
 export type RoutesType = {
   [key in
-    | 'DEFAULT'
-    | 'DASHBOARD'
-    | 'PROFILE'
-    | 'APPOINTMENT'
-    | 'CLIENT'
-    | 'CALENDAR'
-    | 'CHAT'
-    | 'SETTINGS'
-    | 'LOGIN'
-    | 'REGISTER'
-    | 'FORGOT'
-    | 'RESETPASSWORD'
-    | 'PASSWORDCHANGED'
-    | 'VERIFICATION'
-    | 'THERAPISTLOGIN'
-    | 'THERAPISTREGISTER'
-    | 'THERAPISTFORGOT'
-    | 'THERAPISTRESETPASSWORD'
-    | 'THERAPISTPASSWORDCHANGED'
-    | 'THERAPISTVERIFICATION'
-    | 'NOT_FOUND']: {
+  | 'DEFAULT'
+  | 'DASHBOARD'
+  | 'PROFILE'
+  | 'APPOINTMENT'
+  | 'CLIENT'
+  | 'CALENDAR'
+  | 'CHAT'
+  | 'SETTINGS'
+  | 'LOGIN'
+  | 'REGISTER'
+  | 'FORGOT'
+  | 'RESETPASSWORD'
+  | 'PASSWORDCHANGED'
+  | 'VERIFICATION'
+  | 'THERAPISTLOGIN'
+  | 'THERAPISTREGISTER'
+  | 'THERAPISTFORGOT'
+  | 'THERAPISTRESETPASSWORD'
+  | 'THERAPISTPASSWORDCHANGED'
+  | 'THERAPISTVERIFICATION'
+  | 'NOT_FOUND']: {
     path: string;
     headerName?: string;
     routeType: 'public' | 'un-authenticate' | 'authenticate';
@@ -77,57 +77,57 @@ export const ROUTES: RoutesType = {
     element: <Login />,
   },
   REGISTER: {
-    path: '/Register',
+    path: '/register',
     routeType: 'public',
     element: <Register />,
   },
   FORGOT: {
-    path: '/Forgot',
+    path: '/forgot',
     routeType: 'public',
     element: <Forgot />,
   },
   RESETPASSWORD: {
-    path: '/Reset-Password',
+    path: '/reset-password',
     routeType: 'public',
     element: <ResetPassword />,
   },
   PASSWORDCHANGED: {
-    path: '/Password-Changed',
+    path: '/password-changed',
     routeType: 'public',
     element: <PasswordChanged />,
   },
   VERIFICATION: {
-    path: '/Verification',
+    path: '/verification',
     routeType: 'public',
     element: <Verification />,
   },
   THERAPISTLOGIN: {
-    path: '/Therapist/Login',
+    path: '/therapist/login',
     routeType: 'public',
     element: <TherapistLogin />,
   },
   THERAPISTREGISTER: {
-    path: '/Therapist/Register',
+    path: '/therapist/register',
     routeType: 'public',
     element: <TherapistRegister />,
   },
   THERAPISTFORGOT: {
-    path: '/Therapist/Forgot',
+    path: '/therapist/forgot',
     routeType: 'public',
     element: <TherapistForgot />,
   },
   THERAPISTRESETPASSWORD: {
-    path: '/Therapist/Reset-Password',
+    path: '/therapist/reset-password',
     routeType: 'public',
     element: <TherapistResetPassword />,
   },
   THERAPISTPASSWORDCHANGED: {
-    path: '/Therapist/Password-Changed',
+    path: '/therapist/password-changed',
     routeType: 'public',
     element: <TherapistPasswordChanged />,
   },
   THERAPISTVERIFICATION: {
-    path: '/Therapist/Verification',
+    path: '/therapist/verification',
     routeType: 'public',
     element: <TherapistVerification />,
   },

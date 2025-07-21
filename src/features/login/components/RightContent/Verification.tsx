@@ -1,10 +1,17 @@
+import { useState, useEffect } from 'react';
 import { ROUTES } from '@/constants/routePath';
 import { Button, Icon } from '@/stories/Common';
-import { InputField } from '@/stories/Common/Input';
+import Otp from '@/stories/Common/Otp/Otp';
 import { useNavigate } from 'react-router-dom';
 
 const Verification = () => {
   const navigate = useNavigate();
+  const [otpValue, setOtpValue] = useState('');
+  const [isOtpValid, setIsOtpValid] = useState(true);
+
+  useEffect(() => {
+
+  }, [otpValue])
   return (
     <>
       <div className="flex flex-col gap-30px">
@@ -18,32 +25,13 @@ const Verification = () => {
             <span>r*****************8@gmail.com</span>
           </p>
         </div>
-        <div className="flex items-center gap-6">
-          <InputField
-            type="text"
-            inputClass="text-center border-surface text-xl"
-          />
-          <InputField
-            type="text"
-            inputClass="text-center border-surface text-xl"
-          />
-          <InputField
-            type="text"
-            inputClass="text-center border-surface text-xl"
-          />
-          <InputField
-            type="text"
-            inputClass="text-center border-surface text-xl"
-          />
-          <InputField
-            type="text"
-            inputClass="text-center border-surface text-xl"
-          />
-          <InputField
-            type="text"
-            inputClass="text-center border-surface text-xl"
-          />
-        </div>
+        <Otp
+          length={6}
+          isValid={isOtpValid}
+          setValue={
+            setOtpValue
+          }
+        />
         <div className="flex flex-col gap-4">
           <Button
             variant="filled"
@@ -54,7 +42,7 @@ const Verification = () => {
         </div>
       </div>
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
-        Didn’t get the code?{' '}
+        Didn't get the code?{' '}
         <span className="font-bold cursor-pointer">Resend Code</span>
       </p>
     </>
