@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type PropsWithChildren } from 'react';
 import { useSelector } from 'react-redux';
 import { matchPath, useLocation, useNavigate } from 'react-router-dom';
 import Switch from '@/stories/Common/Switch';
+import { tokenStorage } from '@/api/utils/tokenStorage';
 
 const Header: React.FC<PropsWithChildren> = () => {
   const location = useLocation();
@@ -43,6 +44,12 @@ const Header: React.FC<PropsWithChildren> = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const handleLogout = () => {
+    tokenStorage.clearTokens()
+    navigate(ROUTES.LOGIN.path)
+
+  }
+
   return (
     <header
       className="w-full bg-white px-5 py-17px flex items-center justify-between border-b border-surface"
@@ -54,7 +61,7 @@ const Header: React.FC<PropsWithChildren> = () => {
           {routeData?.headerName || 'Dashboard'}
         </h4>
         <p className="text-base leading-22px font-medium text-primarygray">
-          Dashboard <span className="text-blackdark">/ Client</span>
+          Dashboard <span className="text-blackdark">/ {user.role == 'client' ? 'Client' : 'Therapist'}</span>
         </p>
       </div>
       <div className="flex items-center gap-5">
@@ -248,10 +255,7 @@ const Header: React.FC<PropsWithChildren> = () => {
                 <li className="bg-surface h-1px w-full my-3"></li>
                 <li
                   className="flex items-center gap-2 p-2.5 cursor-pointer hover:bg-redlight rounded-10px text-red"
-                  onClick={() => {
-                    setProfileVisible(false);
-                    navigate(ROUTES.SETTINGS.path);
-                  }}
+                  onClick={handleLogout}
                 >
                   <Icon name="logout" className="icon-wrapper w-18px h-18px" />
                   <span>Log Out</span>

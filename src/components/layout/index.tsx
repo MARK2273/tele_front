@@ -5,10 +5,6 @@ import Header from './Header';
 type AppLayoutProps = PropsWithChildren<{
 }>;
 
-interface AppLayout {
-  layoutClassName?: string;
-}
-
 const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 

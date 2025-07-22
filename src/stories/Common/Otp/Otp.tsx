@@ -14,7 +14,6 @@ interface OtpProps {
 const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
     const [OtpValue, setOtpValue] = useState(Array.from({ length }).fill(''))
 
-
     const handleCopiedOtp = (e: ClipboardEvent) => {
         e.preventDefault();
         const pastedData = e.clipboardData
@@ -35,7 +34,12 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
             input.addEventListener('paste', handleCopiedOtp as any);
         }
         window.addEventListener('paste', handleCopiedOtp as any);
-        return () => window.removeEventListener('paste', handleCopiedOtp as any);
+        return () => {
+            if (input) {
+                input.removeEventListener('paste', handleCopiedOtp as any);
+            }
+            window.removeEventListener('paste', handleCopiedOtp as any);
+        };
     }, [OtpValue, length]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
@@ -45,11 +49,9 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
             e.target.value = inputValue.slice(0, 1)
         }
 
-
         const newOtpValue = [...OtpValue]
         newOtpValue[index] = e.target.value
         setOtpValue(newOtpValue)
-
 
         if (e.target.value && index < length - 1) {
             const nextInput = document.getElementById(`otp-${index + 1}`) as HTMLInputElement
@@ -63,18 +65,15 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
             const newOtpValue = [...OtpValue]
 
             if (OtpValue[index]) {
-
                 newOtpValue[index] = ''
                 setOtpValue(newOtpValue)
             } else if (index > 0) {
-
                 newOtpValue[index - 1] = ''
                 setOtpValue(newOtpValue)
                 const prevInput = document.getElementById(`otp-${index - 1}`) as HTMLInputElement
                 prevInput?.focus()
             }
         }
-
 
         if (e.key === 'ArrowLeft' && index > 0) {
             const prevInput = document.getElementById(`otp-${index - 1}`) as HTMLInputElement
@@ -85,7 +84,6 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
             const nextInput = document.getElementById(`otp-${index + 1}`) as HTMLInputElement
             nextInput?.focus()
         }
-
 
         if (!/[0-9]/.test(e.key) && !['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.key)) {
             e.preventDefault()
@@ -101,7 +99,6 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
             newOtpValue[i] = pastedData[i]
         }
         setOtpValue(newOtpValue)
-        if (pastedData.length == length) setValue(newOtpValue.join(''))
 
         // Focus the next empty field or last field
         const nextEmptyIndex = newOtpValue.findIndex(val => val === '')
@@ -110,26 +107,38 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
         targetInput?.focus()
     }
 
+    // This useEffect will call setValue whenever OtpValue changes
+    useEffect(() => {
+        const otpString = OtpValue.join('')
+        setValue(otpString)
+    }, [OtpValue, setValue])
+
     return (
-        <div className="flex items-center gap-6" id='input-otp-div'>
-            {OtpValue.map((digit, index) => (
-                <InputField
-                    key={index}
-                    id={`otp-${index}`}
-                    onChange={(e) => handleChange(e, index)}
-                    onKeyDown={(e) => handleKeyDown(e, index)}
-                    onPaste={handlePaste}
-                    value={digit as number}
-                    type="text"
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    maxLength={1}
-                    inputClass={`text-center border-surface text-xl !w-[50px] ${!isValid ? 'border-red-500' : ''
-                        }`}
-                    autoComplete="one-time-code"
-                />
-            ))}
-        </div>
+        <>
+            <div className="flex items-center gap-6" id='input-otp-div'>
+                {OtpValue.map((digit, index) => (
+                    <InputField
+                        key={index}
+                        id={`otp-${index}`}
+                        onChange={(e) => handleChange(e, index)}
+                        onKeyDown={(e) => handleKeyDown(e, index)}
+                        onPaste={handlePaste}
+                        value={digit as string} // Changed from 'number' to 'string'
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        maxLength={1}
+                        inputClass={`text-center border-surface text-xl !w-[50px] ${!isValid ? 'border-red-500' : ''}`}
+                        autoComplete="one-time-code"
+                    />
+                ))}
+            </div>
+            {!isValid && ( // Fixed: should show error when NOT valid
+                <p className={'text-xs text-red-500 mt-1.5'}>
+                    Please enter valid OTP
+                </p>
+            )}
+        </>
     )
 }
 

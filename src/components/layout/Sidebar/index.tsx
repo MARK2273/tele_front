@@ -20,7 +20,10 @@ const menuItems: { icon: IconNameType; label: string; path: string }[] = [
 const Sidebar: React.FC<SidebarProps> = ({
   toggleSidebar,
   isSidebarOpen = window.innerWidth >= 1200,
+
 }) => {
+
+
   const location = useLocation();
 
   const containerWidthClass = isSidebarOpen ? 'w-270px' : 'w-16';

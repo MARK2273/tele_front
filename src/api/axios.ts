@@ -1,9 +1,12 @@
 import axios, { type AxiosRequestConfig, type AxiosError } from 'axios';
 import { tokenStorage } from './utils/tokenStorage';
 
+const BASE_URL = import.meta.env.VITE_BASE_URL;
+
+console.log(BASE_URL)
+
 const axiosInstance = axios.create({
-  baseURL: 'http://localhost:5173/',
-  timeout: 10000, 
+  baseURL: BASE_URL || 'http://192.168.14.161:3000',
 });
 
 // Request interceptor to add auth token
@@ -18,63 +21,63 @@ axiosInstance.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor to handle token refresh
-axiosInstance.interceptors.response.use(
-  (response) => response,
-  async (error: AxiosError) => {
-    const originalRequest:any = error.config;
-    
-    // Check if error is 401 and we haven't already tried to refresh
-    if (
-      error.response?.status === 401 && 
-      originalRequest && 
-      !originalRequest._retry
-    ) {
-      originalRequest._retry = true;
-      
-      try {
-        // Get refresh token
-        const refreshToken = tokenStorage.getRefreshToken();
-        
-        if (!refreshToken) {
-          throw new Error('No refresh token available');
-        }
-        
-        // Call refresh endpoint
-        const response = await axios.post('https://your.auth.server/refresh', {
-          refreshToken,
-        });
-        
-        const { accessToken, refreshToken: newRefreshToken } = response.data;
-        
-        // Store new tokens
-        tokenStorage.setTokens({
-          accessToken,
-          refreshToken: newRefreshToken
-        });
-        
-        // Update default headers and retry original request
-        originalRequest.headers['Authorization'] = `Bearer ${accessToken}`;
-        return axiosInstance(originalRequest);
-        
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-        
-        // Clear tokens and redirect to login
-        tokenStorage.clearTokens();
-        
-        // Only redirect if we're in a browser environment
-        if (typeof window !== 'undefined') {
-          window.location.href = '/login';
-        }
-        
-        return Promise.reject(refreshError);
-      }
-    }
-    
-    return Promise.reject(error);
-  }
-);
+// // Response interceptor to handle token refresh
+// axiosInstance.interceptors.response.use(
+//   (response) => response,
+//   async (error: AxiosError) => {
+//     const originalRequest: any = error.config;
+
+//     // Check if error is 401 and we haven't already tried to refresh
+//     if (
+//       error.response?.status === 401 &&
+//       originalRequest &&
+//       !originalRequest._retry
+//     ) {
+//       originalRequest._retry = true;
+
+//       try {
+//         // Get refresh token
+//         const refreshToken = tokenStorage.getRefreshToken();
+
+//         if (!refreshToken) {
+//           throw new Error('No refresh token available');
+//         }
+
+//         // Call refresh endpoint
+//         const response = await axios.post(`${BASE_URL}/refresh`, {
+//           refreshToken,
+//         });
+
+//         const { accessToken, refreshToken: newRefreshToken } = response.data;
+
+//         // Store new tokens
+//         tokenStorage.setTokens({
+//           accessToken,
+//           refreshToken: newRefreshToken
+//         });
+
+//         // Update default headers and retry original request
+//         originalRequest.headers['Authorization'] = `Bearer ${accessToken}`;
+//         return axiosInstance(originalRequest);
+
+//       } catch (refreshError) {
+//         console.error('Token refresh failed:', refreshError);
+
+//         // Clear tokens and redirect to login
+//         tokenStorage.clearTokens();
+
+//         // Only redirect if we're in a browser environment
+//         if (typeof window !== 'undefined') {
+//           window.location.href = '/login';
+//         }
+
+//         return Promise.reject(refreshError);
+//       }
+//     }
+
+//     return Promise.reject(error);
+//   }
+// );
 
 // Export methods that use the configured instance
 export const axiosGet = async (

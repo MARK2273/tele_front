@@ -11,7 +11,7 @@ export const Header = () => {
           <Icon name="logo" />
         </div>
         <div className="flex items-center gap-10">
-          <p className="cursor-pointer text-lg font-medium text-blackdark hover:underline underline-offset-2">
+          <p onClick={() => navigate(ROUTES.LOGIN.path)} className="cursor-pointer text-lg font-medium text-blackdark hover:underline underline-offset-2">
             Existing Patient Login
           </p>
           <div className="flex items-center gap-5">
@@ -32,7 +32,7 @@ export const Header = () => {
           </div>
         </div>
       </div>
-    </div>
+    </div >
   );
 };
 

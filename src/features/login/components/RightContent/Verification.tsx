@@ -1,17 +1,47 @@
-import { useState, useEffect } from 'react';
-import { ROUTES } from '@/constants/routePath';
+import { useState } from 'react';
 import { Button, Icon } from '@/stories/Common';
 import Otp from '@/stories/Common/Otp/Otp';
-import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { useAuth } from '../../hooks';
+import { toast } from 'react-toastify';
+import { useForgotPasswordFlow } from '../../hooks/useForgotPassword';
 
 const Verification = () => {
-  const navigate = useNavigate();
+  const { state } = useLocation();
+  const { verifyOtp: verifyForgotPassword, isverifiingOtp: isverifiingForgotPassword } = useForgotPasswordFlow()
+  const { verifyOtp, isverifiingOtp } = useAuth()
   const [otpValue, setOtpValue] = useState('');
-  const [isOtpValid, setIsOtpValid] = useState(true);
+  const [error, setError] = useState('')
 
-  useEffect(() => {
+  const handleVerifyCode = () => {
+    console.log(otpValue)
+    if (otpValue.length === 6 && state.key !== 'FORGOTPASSWORD') {
+      verifyOtp({
+        token: state.token,
+        otp: otpValue
+      }).then((res) => {
+        if (res.success) {
+          toast.error("User verified successfully")
+        }
+      }).catch((err) => {
+        toast.error(err.response.data.message)
+      })
+    } else {
+      verifyForgotPassword({
+        token: state.token,
+        otp: otpValue
+      }).then((res) => {
+        if (res.success) {
+          toast.error("OTP verified successfully")
+        }
+      }).catch((err) => {
+        toast.error(err.response.data.message)
+      })
+    }
+  }
 
-  }, [otpValue])
+
+
   return (
     <>
       <div className="flex flex-col gap-30px">
@@ -21,13 +51,14 @@ const Verification = () => {
             Two-step Authentication
           </h4>
           <p className="text-base font-normal text-primarygray">
-            Please enter the OTP to verify your account. A Code has been sent to
-            <span>r*****************8@gmail.com</span>
+            Please enter the OTP to verify your account. A Code has been sent to {" "}
+            <span>{state.email.replace(/(.)(.*)(.@)/, (_: string, first: string, middle: string, at: string) => first + '*'.repeat(middle.length) + at)}</span>
+
           </p>
         </div>
         <Otp
           length={6}
-          isValid={isOtpValid}
+          isValid={!(error)}
           setValue={
             setOtpValue
           }
@@ -36,8 +67,10 @@ const Verification = () => {
           <Button
             variant="filled"
             title="Verify Code"
+            isLoading={isverifiingOtp || isverifiingForgotPassword}
+            isDisabled={isverifiingOtp || isverifiingForgotPassword}
             className="w-full rounded-10px !font-bold !leading-5"
-            onClick={() => navigate(ROUTES.RESETPASSWORD.path)}
+            onClick={handleVerifyCode}
           />
         </div>
       </div>
