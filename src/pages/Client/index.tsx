@@ -13,7 +13,7 @@ const ClientPage: React.FC = (
     setIsVisible((prev) => !prev);
   };
   return (
-    <div className="">
+    <div className="bg-white rounded-20px border border-solid border-surface p-5">
       <div className={`mb-4 flex flex-wrap items-center gap-4`}>
         <h4 className='text-lg font-bold leading-6 text-blackdark'>My Clients</h4>
         <div className='relative w-full sm:w-360px ml-auto'>
