@@ -82,7 +82,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
               iconFirst ? 'pl-11' : '',
               inputClass,
               {
-                'border-red-500': error,
+                'border-red-500 focus:!outline-0': error,
                 'opacity-50 cursor-not-allowed': isDisabled,
               }
             )}
