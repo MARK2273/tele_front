@@ -1,9 +1,11 @@
 // Core User and Auth Types
 export interface User {
-  id: string;
+  user_id: string;
   email: string;
   name: string;
   role?: string;
+  tenant_id?: string;
+
 }
 
 export interface AuthTokens {
@@ -15,11 +17,16 @@ export interface AuthTokens {
 export interface LoginCredentials {
   email: string;
   password: string;
+  role?: string;
 }
 
 export interface RegisterCredentials extends LoginCredentials {
-  name?: string;
-  confirmPassword?: string;
+  first_name: string;
+  last_name: string;
+  password: string;
+  email: string;
+  role: string;
+
 }
 
 // Response Types

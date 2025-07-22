@@ -24,10 +24,11 @@ export const jwtUtils = {
     try {
       const payload = JSON.parse(atob(token.split('.')[1]));
       return {
-        id: payload.sub || payload.id,
+        user_id: payload.user_id,
         email: payload.email,
         name: payload.name,
-        role: payload.role
+        role: payload.role,
+        tenant_id: payload.tenant_id
       };
     } catch {
       return null;

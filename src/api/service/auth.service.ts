@@ -29,18 +29,31 @@ export const authService = {
     }
   },
 
+  verifyOtp: async (data: { otp: number; token: string }): Promise<void> => {
+    const response = await axiosPost('/api/auth/verify-login-otp', { data });
+    return response.data;
+  },
+
+  verifyForgotPasswordOtp: async (data: { otp: number; token: string }): Promise<void> => {
+    const response = await axiosPost('/api/auth/verify-otp', { data });
+    return response.data;
+  },
+
   getCurrentUser: async (): Promise<User> => {
     const response = await axiosGet('/api/auth/me');
     return response.data;
   },
 
-  forgotPassword: async (email: string): Promise<void> => {
-    await axiosPost('/api/auth/forgot-password', { data: { email } });
+  forgotPassword: async (data: { email: string }): Promise<void> => {
+
+    const response = await axiosPost('/api/auth/forgot-password', { data: { email: data.email } });
+    return response.data;
   },
 
-  resetPassword: async (token: string, password: string): Promise<void> => {
-    await axiosPost('/api/auth/reset-password', {
-      data: { token, password }
+  resetPassword: async ({ token, newPassword }: { token: string, newPassword: string }): Promise<void> => {
+    const response = await axiosPost('/api/auth/reset-password', {
+      data: { token, new_password: newPassword }
     });
+    return response.data;
   }
 };

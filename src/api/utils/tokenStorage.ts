@@ -19,13 +19,15 @@ export const tokenStorage = {
   },
 
   setTokens: (tokens: AuthTokens): void => {
-    sessionStorage.setItem(TOKEN_KEYS.ACCESS_TOKEN, tokens.accessToken);
+    localStorage.setItem(TOKEN_KEYS.ACCESS_TOKEN, tokens.accessToken);
     localStorage.setItem(TOKEN_KEYS.REFRESH_TOKEN, tokens.refreshToken);
+    sessionStorage.setItem(TOKEN_KEYS.ACCESS_TOKEN, tokens.accessToken);
+    sessionStorage.setItem(TOKEN_KEYS.REFRESH_TOKEN, tokens.refreshToken);
   },
 
   clearTokens: (): void => {
-    sessionStorage.removeItem(TOKEN_KEYS.ACCESS_TOKEN);
-    localStorage.removeItem(TOKEN_KEYS.REFRESH_TOKEN);
+    sessionStorage.clear();
+    localStorage.clear()
   },
 
   hasValidTokens: (storageType: StorageType = 'localStorage'): boolean => {

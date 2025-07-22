@@ -11,6 +11,7 @@ import type { SignInFormData, SignInProps } from '../../types';
 import { yupResolver } from '@hookform/resolvers/yup/src/yup.js';
 import { useAuth } from '../../hooks/useAuth';
 import { signInSchema } from '../../validationSchema';
+import { toast } from 'react-toastify';
 
 
 
@@ -21,7 +22,8 @@ const Signin: React.FC<SignInProps> = ({ }) => {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
+    watch,
   } = useForm<SignInFormData>({
     resolver: yupResolver(signInSchema),
     mode: 'onChange',
@@ -29,18 +31,22 @@ const Signin: React.FC<SignInProps> = ({ }) => {
       email: '',
       password: '',
       rememberMe: false,
+
     },
   });
 
   const handleFormSubmit: SubmitHandler<SignInFormData> = async (data) => {
-    try {
-      await login(data)
-    } catch (error) {
-    }
+    await login({
+      email: data.email,
+      password: data.password,
+      role: 'client',
+    }).catch((error) => {
+      toast.error(error?.message || 'Something went wrong');
+    })
   };
 
   const handleForgotPassword = (): void => {
-    navigate(ROUTES?.FORGOT?.path || '/forgot');
+    navigate(ROUTES?.FORGOT?.path);
   };
 
   const handleGoogleLogin = (): void => {
@@ -50,7 +56,7 @@ const Signin: React.FC<SignInProps> = ({ }) => {
   const handleFacebookLogin = (): void => {
     console.log('Facebook login clicked');
   };
-
+  const rememberMe = watch('rememberMe');
   return (
     <>
       <form
@@ -100,6 +106,7 @@ const Signin: React.FC<SignInProps> = ({ }) => {
             <CheckboxField
               {...register('rememberMe')}
               id="remember"
+              isChecked={rememberMe}
               label="Remember Me"
               labelClass="whitespace-nowrap"
             />
@@ -118,10 +125,9 @@ const Signin: React.FC<SignInProps> = ({ }) => {
             type="submit"
             variant="filled"
             isLoading={isLoading}
-
-            title={isLoading || isSubmitting ? 'Signing In...' : 'Sign In'}
+            title={isLoading ? 'Signing In...' : 'Sign In'}
             className="w-full rounded-10px !font-bold !leading-5"
-            isDisabled={isLoading || isSubmitting}
+            isDisabled={isLoading}
           />
 
           <div className="relative">
@@ -141,7 +147,7 @@ const Signin: React.FC<SignInProps> = ({ }) => {
               parentClassName="w-2/4"
               className="w-full border border-solid border-primarylight rounded-10px !leading-5"
               onClick={handleGoogleLogin}
-              isDisabled={isLoading || isSubmitting}
+              isDisabled={isLoading}
             />
             <Button
               type="button"
@@ -152,7 +158,7 @@ const Signin: React.FC<SignInProps> = ({ }) => {
               parentClassName="w-2/4"
               className="w-full border border-solid border-primarylight rounded-10px !leading-5"
               onClick={handleFacebookLogin}
-              isDisabled={isLoading || isSubmitting}
+              isDisabled={isLoading}
             />
           </div>
         </div>

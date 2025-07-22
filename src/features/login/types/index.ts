@@ -2,7 +2,8 @@
 export interface SignInFormData {
   email: string;
   password: string;
-  rememberMe: boolean;
+  role?: string;
+  rememberMe?: boolean
 }
 
 // Define component props type (if needed for future extensions)
@@ -17,6 +18,7 @@ export interface User {
   id: string;
   email?: string;
   name?: string;
+  role?: string;
   // Add other user properties as needed
 }
 
@@ -28,11 +30,20 @@ export interface AuthTokens {
 export interface LoginCredentials {
   email: string;
   password: string;
+  role?: string;
 }
 
 export interface AuthResponse {
   user: User;
   tokens: AuthTokens;
+  [key: string]: string | Object;
+}
+
+
+export interface registerResponse {
+  data: Object;
+  message: string;
+  [key: string]: string | object;
 }
 
 export interface RefreshTokenResponse {
@@ -44,9 +55,16 @@ export interface RefreshTokenResponse {
 export interface regirationfromInterface {
   firstName: string;
   lastName: string;
+  email: string;
   createPassword: string;
   confirmPassword: string;
-  remember: boolean;
+  remember?: boolean;
 }
 
 
+export interface ResetPasswordFormInterface {
+  newPassword: string;
+  confirmPassword: string;
+  oldPassword: string;
+
+}
