@@ -69,6 +69,7 @@ import CursorPointer from "@/assets/svg/CursorPointer.svg?react";
 import Play from "@/assets/svg/Play.svg?react";
 import Pause from "@/assets/svg/Pause.svg?react";
 import Stop from "@/assets/svg/Stop.svg?react";
+import Location from "@/assets/svg/Location.svg?react";
 
 export type IconNameType =
   | "notification"
@@ -138,7 +139,8 @@ export type IconNameType =
   | "cursorpointer"
   | "play"
   | "pause"
-  | "stop";
+  | "stop"
+  | "location";
 
 type IconProps = {
   name: IconNameType;
@@ -310,6 +312,8 @@ export const Icon = ({
         return <Pause {...iconProps} />;
       case "stop":
         return <Stop {...iconProps} />;
+      case "location":
+        return <Location {...iconProps} />;
       default:
         return null;
     }
