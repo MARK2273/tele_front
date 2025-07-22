@@ -4,12 +4,15 @@ import {
   DashboardCard,
   TodoList,
   WellnessHub,
+  TherapyMilestone,
+  BreathingExercise,
+  GratitudeSpark,
 } from '../../features/dashboard';
 import { SectionLoader } from '@/stories/Common/Loader/Spinner';
 
 
 const Dashboard = () => {
-  const { users, stats, isLoading, error, handleUserClick } = useDashboard();
+  const { stats, isLoading, error } = useDashboard();
 
   if (isLoading) {
     return (
@@ -81,6 +84,20 @@ const Dashboard = () => {
           <h5 className='text-lg font-bold text-blackdark leading-6'>My Mental Wellness Hub</h5>
         </div>
         <WellnessHub />
+        <div className='p-5 bg-orangelight mt-5 rounded-10px'>
+          <div className='flex items-center gap-2.5 mb-5'>
+            <Icon name='archeryboard' className='text-blue' />
+            <h5 className='text-lg font-bold text-blackdark leading-6'>Therapy Goals</h5>
+          </div>
+          <div className='grid grid-cols-3 gap-5'>
+            <TherapyMilestone />
+            <BreathingExercise iterations={4} duration={10} />
+            <GratitudeSpark />
+          </div>
+        </div>
+        <div className='mt-5 text-end'>
+          <Button variant='filled' title='Submit Check-In' className='rounded-10px !font-bold' />
+        </div>
       </div>
     </div>
   );

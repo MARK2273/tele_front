@@ -3,7 +3,7 @@ import SwiperComponent from '@/stories/Common/Swiper';
 
 const Appointment = () => {
   return (
-    <div>
+    <div className='bg-white rounded-20px border border-solid border-surface p-5'>
       <CustomSelectTest />
       <SwiperComponent autoplayDelay={3000} slidesPerView={1} spaceBetween={20}>
         {[

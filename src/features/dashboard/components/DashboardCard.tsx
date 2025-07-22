@@ -37,7 +37,7 @@ export const DashboardCard: React.FC<DashboardCardProps> = ({
           <span className='text-sm font-medium text-blackdark leading-18px'>July 5, 2025, 10:30 AM</span>
         </li>
         <li className='flex items-start gap-1.5'>
-          <Icon name='calendar' className='text-primary' />
+          <Icon name='location' className='text-primary' />
           <span className='text-sm font-medium text-blackdark leading-18px'>4396 Little Harbor, New Lincolnville 22607</span>
         </li>
       </ul>
