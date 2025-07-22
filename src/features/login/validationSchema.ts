@@ -12,14 +12,11 @@ export const signInSchema = yup.object().shape({
 export const registrationSchema = yup.object({
     firstName: yup
         .string()
-        .required('First name is required')
-        .min(2, 'First name must be at least 2 characters'),
+        .required('First name is required'),
 
     lastName: yup
         .string()
-        .required('Last name is required')
-        .min(2, 'Last name must be at least 2 characters'),
-
+        .required('Last name is required'),
     email: yup
         .string()
         .required('Email is required')
@@ -37,7 +34,7 @@ export const registrationSchema = yup.object({
     confirmPassword: yup
         .string()
         .required('Please confirm your password')
-        .oneOf([yup.ref('createPassword')], 'Passwords must match'),
+        .oneOf([yup.ref('createPassword')], 'Passwords do not match'),
 });
 
 

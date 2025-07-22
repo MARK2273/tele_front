@@ -40,8 +40,6 @@ const Signin: React.FC<SignInProps> = ({ }) => {
       email: data.email,
       password: data.password,
       role: 'client',
-    }).catch((error) => {
-      toast.error(error?.message || 'Something went wrong');
     })
   };
 

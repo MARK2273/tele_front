@@ -10,7 +10,7 @@ import { yupResolver } from '@hookform/resolvers/yup/src/yup.js';
 import { registrationSchema } from '../../validationSchema';
 import type { regirationfromInterface } from '../../types';
 import { useAuth } from '../../hooks';
-import { toast } from 'react-toastify';
+
 
 const Register = () => {
   const navigate = useNavigate();
@@ -42,8 +42,6 @@ const Register = () => {
       email: data.email,
       password: data.createPassword,
       role: 'client',
-    }).then((res) => toast.success("A verification OTP has been sent to your registered email address.")).catch((errors) => {
-      toast.error(errors?.message || 'Something went wrong');
     })
 
   };

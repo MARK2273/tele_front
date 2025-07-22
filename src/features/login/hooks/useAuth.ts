@@ -12,6 +12,7 @@ import { setUser, clearUser, currentUser } from '@/redux/ducks/user';
 import type { LoginCredentials, } from '../types';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/routePath';
+import { toast } from 'react-toastify';
 
 
 export const useAuth = () => {
@@ -29,8 +30,9 @@ export const useAuth = () => {
   } = useLogin({
     onSuccess: (response: any, requestVariables) => {
 
-      const { success, data, message } = response;
+      const { success, data, } = response;
       if (success && data) {
+
         const { email_verified } = data;
 
         if (email_verified) {
@@ -48,15 +50,17 @@ export const useAuth = () => {
           navigate(ROUTES.DASHBOARD.path);
           setError(null);
         } else {
+          toast.success(data.message);
           navigate(ROUTES.VERIFICATION.path, { state: { email: requestVariables.email, token: data?.token } });
         }
-      } else {
-
-        setError(message || 'Login failed');
       }
+      return response
     },
   });
 
+
+
+  ///
   const {
     mutateAsync: registerMutation,
     isPending: isRegisterLoading,
@@ -66,8 +70,12 @@ export const useAuth = () => {
     onSuccess: (response: any, requestVariables) => {
       const { success, data } = response;
       if (success && data) {
+        toast.success("A verification OTP has been sent to your registered email address.")
         navigate(ROUTES.VERIFICATION.path, { state: { email: requestVariables.email, token: data?.token } });
       }
+    },
+    onError: (error) => {
+      console.log(error)
     }
   });
 

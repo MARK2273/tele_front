@@ -48,13 +48,8 @@ export const useLogin = (
 export const useRegister = (
   options?: UseMutationOptions<any, AxiosError, RegisterCredentials>
 ) => {
-  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: authService.register,
-    onError: () => {
-      tokenStorage.clearTokens();
-      queryClient.removeQueries({ queryKey: userQueryKey.getUserkey() });
-    },
     ...options
   });
 };
