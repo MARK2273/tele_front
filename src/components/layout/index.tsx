@@ -12,6 +12,7 @@ interface AppLayout {
 }
 
 const AppLayout: React.FC<AppLayoutProps> = ({ children, layoutClassName }) => {
+
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   const toggleSidebar = () => {

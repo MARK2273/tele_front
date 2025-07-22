@@ -1,3 +1,5 @@
+import { jwtUtils } from '@/api/utils/jwtUtlis';
+import { tokenStorage } from '@/api/utils/tokenStorage';
 import { storageHelper } from '@/helper';
 import { type PayloadAction, createSlice } from '@reduxjs/toolkit';
 
@@ -5,6 +7,7 @@ export type UserState = {
   id: string;
   email: string;
   name: string;
+  role: string;
   accessToken?: string | null;
   refreshToken?: string | null;
   first_name?: string;
@@ -18,17 +21,27 @@ export type UserState = {
   };
 };
 
-const initialState: UserState = {
-  id: '',
-  email: '',
-  name: '',
-  accessToken: null,
-  refreshToken: null,
-  tokenInfo: undefined,
+
+const getInitialUserState = (): UserState => {
+  const accessToken = tokenStorage.getAccessToken();
+  const refreshToken = tokenStorage.getRefreshToken();
+  const decoded = jwtUtils.getUserFromToken(accessToken || '');
+
+  return {
+    id: decoded?.user_id?.toString() || '',
+    email: decoded?.email?.toString() || '',
+    name: decoded?.name?.toString() || '',
+    role: decoded?.role?.toString() || '',
+    accessToken,
+    refreshToken,
+    tokenInfo: undefined,
+  };
 };
 
+const initialState: UserState = getInitialUserState();
+
 const user = createSlice({
-  name: 'user', // unique name to slice
+  name: 'user',
   initialState,
   reducers: {
     setUser: (state, action: PayloadAction<Partial<UserState>>) => {
@@ -36,20 +49,19 @@ const user = createSlice({
     },
     clearUser: (
       state,
-      action: PayloadAction<{
-        isRedirect: boolean;
-        isForceClear: boolean;
-      }>
+      action: PayloadAction<{ isRedirect: boolean; isForceClear: boolean }>
     ) => {
       if (action.payload.isForceClear) {
         storageHelper().removeItem('token');
         storageHelper().removeItem('accessToken');
       }
+
       if (action.payload.isRedirect) {
         return state;
       }
+
       return {
-        ...initialState,
+        ...getInitialUserState(),
         accessToken: null,
         refreshToken: null,
         tokenInfo: undefined,
@@ -59,6 +71,5 @@ const user = createSlice({
 });
 
 export const currentUser = (state: { user: UserState }) => state.user;
-
 export const { setUser, clearUser } = user.actions;
 export default user.reducer;

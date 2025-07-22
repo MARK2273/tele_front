@@ -1,11 +1,13 @@
 import { useMutation, useQuery } from '.';
 import { useQueryClient, type UseMutationOptions } from '@tanstack/react-query';
-import { authService } from './service/authService';
+import { authService } from './service/auth.service';
 import { tokenStorage } from './utils/tokenStorage';
 import { jwtUtils } from './utils/jwtUtlis';
 import { userQueryKey } from './common/auth.queryKey';
-import type { AxiosError } from 'axios';
+import type { AxiosError, AxiosResponse } from 'axios';
 import type { AuthResponse, LoginCredentials, RefreshTokenResponse, RegisterCredentials } from './types';
+import type { registerResponse } from '@/features/login';
+import { ROUTES } from '@/constants/routePath';
 
 
 
@@ -44,7 +46,7 @@ export const useLogin = (
 
 // For register auth operations
 export const useRegister = (
-  options?: UseMutationOptions<AuthResponse, AxiosError, RegisterCredentials>
+  options?: UseMutationOptions<any, AxiosError, RegisterCredentials>
 ) => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -71,24 +73,54 @@ export const useLogout = (
       queryClient.clear();
     },
     onSettled: () => {
-      window.location.href = '/login';
+      window.location.href = ROUTES.LOGIN.path;
     },
     ...options
   });
 };
 
-// For refresh token operations
-export const useRefreshToken = (
-  options?: UseMutationOptions<RefreshTokenResponse, AxiosError, string>
+export const useVerfiyOTp = (
+  options?: UseMutationOptions<any, AxiosError, any>
 ) => {
-  const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (refreshToken: string) => authService.refreshToken(refreshToken),
-    onError: () => {
-      tokenStorage.clearTokens();
-      queryClient.clear();
-      window.location.href = '/login';
-    },
+    mutationFn: authService.verifyOtp,
     ...options
+  });
+};
+
+
+export const useVerfiyForgotpasswordOtp = (
+  options?: UseMutationOptions<any, AxiosError, any>
+) => {
+  return useMutation({
+    mutationFn: authService.verifyForgotPasswordOtp,
+    ...options
+  });
+};
+
+
+// Forgot Password
+export const useForgotPassword = (
+  options?: UseMutationOptions<any, AxiosError, any>
+) => {
+  return useMutation({
+    mutationFn: authService.forgotPassword,
+    onError: (error) => {
+      console.error('Forgot password failed:', error);
+    },
+    ...options,
+  });
+};
+
+// Reset Password
+export const useResetPassword = (
+  options?: UseMutationOptions<any, AxiosError, any>
+) => {
+  return useMutation({
+    mutationFn: authService.resetPassword,
+    onError: (error) => {
+      console.error('Reset password failed:', error);
+    },
+    ...options,
   });
 };

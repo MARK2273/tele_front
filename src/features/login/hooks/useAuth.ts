@@ -3,33 +3,57 @@ import { useDispatch, useSelector } from 'react-redux';
 import {
   useLogin,
   useLogout,
-  useRegister
+  useRegister,
+  useVerfiyOTp
 } from '@/api/auth';
 import { tokenStorage } from '@/api/utils/tokenStorage';
 import type { RegisterCredentials } from '@/api/types';
 import { setUser, clearUser, currentUser } from '@/redux/ducks/user';
-import type { AuthResponse, LoginCredentials } from '../types';
+import type { LoginCredentials, } from '../types';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/constants/routePath';
 
 
 export const useAuth = () => {
   const dispatch = useDispatch();
-  const  user =useSelector(currentUser)
+  const user = useSelector(currentUser)
+  const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null);
+
 
   const {
     mutateAsync: loginMutation,
     isPending: isLoginLoading,
     error: loginError,
-    reset: resetLogin
+    reset: resetLogin,
   } = useLogin({
-    onSuccess: (data: AuthResponse) => {
-      tokenStorage.setTokens(data.tokens);
-      dispatch(setUser({
-        ...data.user,
-        accessToken: data.tokens.accessToken,
-        refreshToken: data.tokens.refreshToken,
-      }));
-      setError(null);
+    onSuccess: (response: any, requestVariables) => {
+
+      const { success, data, message } = response;
+      if (success && data) {
+        const { email_verified } = data;
+
+        if (email_verified) {
+          // Save tokens securely
+          tokenStorage.setTokens({
+            accessToken: data.token,
+            refreshToken: data?.refreshToken || '',
+          });
+          // Set user in global state
+          dispatch(setUser({
+            ...data,
+            accessToken: data.token,
+            refreshToken: data?.refreshToken || '',
+          }));
+          navigate(ROUTES.DASHBOARD.path);
+          setError(null);
+        } else {
+          navigate(ROUTES.VERIFICATION.path, { state: { email: requestVariables.email, token: data?.token } });
+        }
+      } else {
+
+        setError(message || 'Login failed');
+      }
     },
   });
 
@@ -39,15 +63,12 @@ export const useAuth = () => {
     error: registerError,
     reset: resetRegister
   } = useRegister({
-    onSuccess: (data: AuthResponse) => {
-      tokenStorage.setTokens({ ...data.tokens });
-      dispatch(setUser({
-        ...data.user,
-        accessToken: data.tokens.accessToken,
-        refreshToken: data.tokens.refreshToken,
-      }));
-      setError(null);
-    },
+    onSuccess: (response: any, requestVariables) => {
+      const { success, data } = response;
+      if (success && data) {
+        navigate(ROUTES.VERIFICATION.path, { state: { email: requestVariables.email, token: data?.token } });
+      }
+    }
   });
 
   const {
@@ -63,6 +84,31 @@ export const useAuth = () => {
       setError(null);
     },
   });
+
+  const { mutateAsync: verifyOtp,
+    isPending: isverifiingOtp,
+    error: verifyOtpError } = useVerfiyOTp({
+      onSuccess: (response: any) => {
+        const { success, data, message } = response;
+        if (success && data) {
+          const { token: accessToken, refreshToken } = data;
+          tokenStorage.setTokens({ accessToken, refreshToken });
+          dispatch(setUser({
+            ...data,
+            accessToken: data.token,
+            refreshToken,
+          }));
+          navigate(ROUTES.DASHBOARD.path);
+          setError(null);
+        } else {
+          setError(message || 'OTP verification failed');
+        }
+      },
+      onError: (error) => {
+        console.log(error, verifyOtp)
+        return error.status
+      }
+    })
 
   // Auth action functions
   const login = async (credentials: LoginCredentials): Promise<void> => {
@@ -84,7 +130,7 @@ export const useAuth = () => {
   };
 
   // Computed values
-  const combinedError = error  || loginError || registerError || null;
+  const combinedError = error || loginError || registerError || null;
   const isAuthenticated = user.accessToken && user.id
 
   return {
@@ -97,18 +143,18 @@ export const useAuth = () => {
     login,
     register,
     logout,
-   
+    verifyOtp,
 
     // Loading states
     isLoginLoading,
     isRegisterLoading,
     isLogoutLoading,
-   
+    isverifiingOtp,
 
     // Specific error states
     loginError: loginError || null,
     registerError: registerError || null,
-  
+    verifyOtpError: verifyOtpError || null,
 
     // Utilities
     clearError,

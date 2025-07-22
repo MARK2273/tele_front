@@ -12,6 +12,7 @@ import SectionLoader from '@/stories/Common/Loader/Spinner';
 import AppLayout from '@/components/layout';
 
 const applySuspense = (routes: RouteObject[]): RouteObject[] => {
+
   return routes.map((route) => ({
     ...route,
     element: <Suspense fallback={<SectionLoader />}>{route.element}</Suspense>,

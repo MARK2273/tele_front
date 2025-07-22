@@ -1,6 +1,7 @@
 import { LeftContent, RightContent } from '@/features/login';
 
 const Login = () => {
+
   return (
     <div className="h-screen flex">
       <div className="w-2/4">

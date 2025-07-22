@@ -7,6 +7,7 @@ export const useGetDashboardData = () => {
     queryKey: dashboardQueryKeyMap.getDashboardData(),
     queryFn: () => axiosGet('https://jsonplaceholder.typicode.com/users'),
     select: (res) => {
+      console.log(res)
       return res.data;
     },
 
