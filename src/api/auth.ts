@@ -1,20 +1,17 @@
 import { useMutation, useQuery } from '.';
-import { useQueryClient, type UseMutationOptions } from '@tanstack/react-query';
+import { type UseMutationOptions } from '@tanstack/react-query';
 import { authService } from './service/auth.service';
 import { tokenStorage } from './utils/tokenStorage';
 import { jwtUtils } from './utils/jwtUtlis';
-import { userQueryKey } from './common/auth.queryKey';
-import type { AxiosError, AxiosResponse } from 'axios';
-import type { AuthResponse, LoginCredentials, RefreshTokenResponse, RegisterCredentials } from './types';
-import type { registerResponse } from '@/features/login';
-import { ROUTES } from '@/constants/routePath';
-
-
+import { authQueryKey } from './common/auth.queryKey';
+import type { AxiosError } from 'axios';
+import type { LoginCredentials, RegisterCredentials } from './types';
+import { axiosPost } from './axios';
 
 // For current user
 export const useCurrentUser = () => {
   return useQuery({
-    queryKey: userQueryKey.getUserkey(),
+    queryKey: authQueryKey.getUserKey(),
     queryFn: authService.getCurrentUser,
     enabled: !!tokenStorage.getAccessToken() && !jwtUtils.isTokenExpired(tokenStorage.getAccessToken()!),
     staleTime: 5 * 60 * 1000,
@@ -29,21 +26,34 @@ export const useCurrentUser = () => {
 };
 
 // For login auth operations
-export const useLogin = (
-  options?: UseMutationOptions<AuthResponse, AxiosError, LoginCredentials>
-) => {
-  const queryClient = useQueryClient();
+// export const useLogin = (
+//   options?: UseMutationOptions<AuthResponse, AxiosError, LoginCredentials>
+// ) => {
+//   const queryClient = useQueryClient();
+//   return useMutation({
+//     mutationFn: authService.login,
+//     onError: (error: AxiosError) => {
+//       console.error('Login failed:', error);
+//       tokenStorage.clearTokens();
+//       queryClient.removeQueries({ queryKey: userQueryKey.getUserKey() });
+//     },
+//     ...options
+//   });
+// };
+
+
+
+export const useLogin = () => {
   return useMutation({
-    mutationFn: authService.login,
-    onError: (error: AxiosError) => {
-      console.error('Login failed:', error);
-      tokenStorage.clearTokens();
-      queryClient.removeQueries({ queryKey: userQueryKey.getUserkey() });
-    },
-    ...options
+    mutationKey: authQueryKey.login(),
+    mutationFn: async (data: LoginCredentials) => {
+      const res = await axiosPost('/auth/login', {
+        data,
+      });
+      return res?.data;
+    }
   });
 };
-
 // For register auth operations
 export const useRegister = (
   options?: UseMutationOptions<any, AxiosError, RegisterCredentials>
@@ -58,23 +68,13 @@ export const useRegister = (
 export const useLogout = (
   options?: UseMutationOptions<void, AxiosError, void>
 ) => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: authService.logout,
-    onError: (error) => {
-      console.error('Logout error:', error);
-      tokenStorage.clearTokens();
-      queryClient.clear();
-    },
-    onSettled: () => {
-      window.location.href = ROUTES.LOGIN.path;
-    },
     ...options
   });
 };
 
-export const useVerfiyOTp = (
+export const useVerifyOTP = (
   options?: UseMutationOptions<any, AxiosError, any>
 ) => {
   return useMutation({
@@ -84,7 +84,7 @@ export const useVerfiyOTp = (
 };
 
 
-export const useVerfiyForgotpasswordOtp = (
+export const useVerifyForgotPasswordOtp = (
   options?: UseMutationOptions<any, AxiosError, any>
 ) => {
   return useMutation({

@@ -1,12 +1,14 @@
-import axios, { type AxiosRequestConfig, type AxiosError } from 'axios';
+import axios, { type AxiosRequestConfig } from 'axios';
 import { tokenStorage } from './utils/tokenStorage';
+import { ROUTES } from '@/constants/routePath';
+import { redirectTo } from '@/helper/redirect';
 
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+const BASE_URL = 'http://192.168.14.161:3000/api';
 
-console.log(BASE_URL)
+console.log(BASE_URL);
 
 const axiosInstance = axios.create({
-  baseURL: BASE_URL || 'http://192.168.14.161:3000',
+  baseURL: BASE_URL || 'http://192.168.14.161:3000/api',
 });
 
 // Request interceptor to add auth token
@@ -19,6 +21,17 @@ axiosInstance.interceptors.request.use(
     return request;
   },
   (error) => Promise.reject(error)
+);
+
+axiosInstance.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    if (error.response?.status === 401) {
+      tokenStorage.clearTokens();
+      redirectTo(ROUTES.LOGIN.path, { isNewTab: false });
+    }
+    return Promise.reject(error);
+  }
 );
 
 // // Response interceptor to handle token refresh
@@ -80,10 +93,7 @@ axiosInstance.interceptors.request.use(
 // );
 
 // Export methods that use the configured instance
-export const axiosGet = async (
-  url: string,
-  config?: AxiosRequestConfig
-) => {
+export const axiosGet = async (url: string, config?: AxiosRequestConfig) => {
   return axiosInstance.get(url, config);
 };
 
@@ -108,10 +118,7 @@ export const axiosPut = async (
   return axiosInstance.put(url, data, config);
 };
 
-export const axiosDelete = async (
-  url: string,
-  config?: AxiosRequestConfig
-) => {
+export const axiosDelete = async (url: string, config?: AxiosRequestConfig) => {
   return axiosInstance.delete(url, config);
 };
 

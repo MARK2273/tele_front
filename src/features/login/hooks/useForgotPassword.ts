@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useForgotPassword, useResetPassword, useVerfiyForgotpasswordOtp } from '@/api/auth';
+import { useForgotPassword, useResetPassword, useVerifyForgotPasswordOtp } from '@/api/auth';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/routePath';
 import { useDispatch } from 'react-redux';
@@ -58,7 +58,7 @@ export const useForgotPasswordFlow = () => {
     const { mutateAsync: verifyOtp,
         isPending: isverifiingOtp,
         error: verifyOtpError
-    } = useVerfiyForgotpasswordOtp({
+    } = useVerifyForgotPasswordOtp({
         onSuccess: (response: any) => {
             const { success, data } = response;
             if (success && data) {

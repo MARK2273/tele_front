@@ -1,62 +1,62 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  useLogin,
-  useLogout,
-  useRegister,
-  useVerfiyOTp
-} from '@/api/auth';
+import { useLogin, useLogout, useRegister, useVerifyOTP } from '@/api/auth';
 import { tokenStorage } from '@/api/utils/tokenStorage';
 import type { RegisterCredentials } from '@/api/types';
 import { setUser, clearUser, currentUser } from '@/redux/ducks/user';
-import type { LoginCredentials, } from '../types';
+import type { LoginCredentials } from '../types';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/routePath';
-import { toast } from 'react-toastify';
-
 
 export const useAuth = () => {
   const dispatch = useDispatch();
-  const user = useSelector(currentUser)
-  const navigate = useNavigate()
+  const user = useSelector(currentUser);
+  const navigate = useNavigate();
   const [error, setError] = useState<string | null>(null);
 
+  // const {
+  //   mutateAsync: loginMutation,
+  //   isPending: isLoginLoading,
+  //   error: loginError,
+  //   reset: resetLogin,
+  // } = useLogin({
+  //   onSuccess: (response: any, requestVariables) => {
+  //     const { success, data, message } = response;
+  //     if (success && data) {
+  //       const { email_verified } = data;
+
+  //       if (email_verified) {
+  //         // Save tokens securely
+  //         tokenStorage.setTokens({
+  //           accessToken: data.token,
+  //           refreshToken: data?.refreshToken || '',
+  //         });
+  //         // Set user in global state
+  //         dispatch(
+  //           setUser({
+  //             ...data,
+  //             accessToken: data.token,
+  //             refreshToken: data?.refreshToken || '',
+  //           })
+  //         );
+  //         navigate(ROUTES.DASHBOARD.path);
+  //         setError(null);
+  //       } else {
+  //         navigate(ROUTES.VERIFICATION.path, {
+  //           state: { email: requestVariables.email, token: data?.token },
+  //         });
+  //       }
+  //     } else {
+  //       setError(message || 'Login failed');
+  //     }
+  //   },
+  // });
 
   const {
     mutateAsync: loginMutation,
     isPending: isLoginLoading,
     error: loginError,
-    reset: resetLogin,
-  } = useLogin({
-    onSuccess: (response: any, requestVariables) => {
-
-      const { success, data, } = response;
-      if (success && data) {
-
-        const { email_verified } = data;
-
-        if (email_verified) {
-          // Save tokens securely
-          tokenStorage.setTokens({
-            accessToken: data.token,
-            refreshToken: data?.refreshToken || '',
-          });
-          // Set user in global state
-          dispatch(setUser({
-            ...data,
-            accessToken: data.token,
-            refreshToken: data?.refreshToken || '',
-          }));
-          navigate(ROUTES.DASHBOARD.path);
-          setError(null);
-        } else {
-          toast.success(data.message);
-          navigate(ROUTES.VERIFICATION.path, { state: { email: requestVariables.email, token: data?.token } });
-        }
-      }
-      return response
-    },
-  });
+  } = useLogin();
 
 
 
@@ -65,62 +65,96 @@ export const useAuth = () => {
     mutateAsync: registerMutation,
     isPending: isRegisterLoading,
     error: registerError,
-    reset: resetRegister
+    reset: resetRegister,
   } = useRegister({
     onSuccess: (response: any, requestVariables) => {
       const { success, data } = response;
       if (success && data) {
-        toast.success("A verification OTP has been sent to your registered email address.")
-        navigate(ROUTES.VERIFICATION.path, { state: { email: requestVariables.email, token: data?.token } });
+        navigate(ROUTES.VERIFICATION.path, {
+          state: { email: requestVariables.email, token: data?.token },
+        });
       }
     },
-    onError: (error) => {
-      console.log(error)
-    }
   });
 
-  const {
-    mutate: logoutMutation,
-    isPending: isLogoutLoading
-  } = useLogout({
+  const { mutate: logoutMutation, isPending: isLogoutLoading } = useLogout({
     onSuccess: () => {
-      dispatch(clearUser({
-        isRedirect: false,
-        isForceClear: true
-      }));
+      dispatch(
+        clearUser({
+          isRedirect: false,
+          isForceClear: true,
+        })
+      );
       tokenStorage.clearTokens();
       setError(null);
     },
   });
 
-  const { mutateAsync: verifyOtp,
+  const {
+    mutateAsync: verifyOtp,
     isPending: isverifiingOtp,
-    error: verifyOtpError } = useVerfiyOTp({
-      onSuccess: (response: any) => {
-        const { success, data, message } = response;
-        if (success && data) {
-          const { token: accessToken, refreshToken } = data;
-          tokenStorage.setTokens({ accessToken, refreshToken });
-          dispatch(setUser({
+    error: verifyOtpError,
+  } = useVerifyOTP({
+    onSuccess: (response: any) => {
+      const { success, data, message } = response;
+      if (success && data) {
+        const { token: accessToken, refreshToken } = data;
+        tokenStorage.setTokens({ accessToken, refreshToken });
+        dispatch(
+          setUser({
             ...data,
             accessToken: data.token,
             refreshToken,
-          }));
-          navigate(ROUTES.DASHBOARD.path);
-          setError(null);
-        } else {
-          setError(message || 'OTP verification failed');
-        }
-      },
-      onError: (error) => {
-        console.log(error, verifyOtp)
-        return error.status
+          })
+        );
+        navigate(ROUTES.DASHBOARD.path);
+        setError(null);
+      } else {
+        setError(message || 'OTP verification failed');
       }
-    })
+    },
+    onError: (error) => {
+      console.log(error, verifyOtp);
+      return error.status;
+    },
+  });
 
   // Auth action functions
   const login = async (credentials: LoginCredentials): Promise<void> => {
-    await loginMutation(credentials);
+    try {
+      const response = await loginMutation(credentials);
+      const { success, data, message } = response;
+
+      if (success && data) {
+        const { email_verified } = data;
+
+        if (email_verified) {
+          tokenStorage.setTokens({
+            accessToken: data.token,
+            refreshToken: data?.refreshToken || '',
+          });
+
+          dispatch(
+            setUser({
+              ...data,
+              accessToken: data.token,
+              refreshToken: data?.refreshToken || '',
+            })
+          );
+
+          navigate(ROUTES.DASHBOARD.path);
+          setError(null);
+        } else {
+          navigate(ROUTES.VERIFICATION.path, {
+            state: { email: credentials.email, token: data?.token },
+          });
+        }
+      } else {
+        setError(message || 'Login failed');
+      }
+    } catch (error: any) {
+      setError(error?.message || 'Something went wrong during login');
+    }
   };
 
   const register = async (credentials: RegisterCredentials): Promise<void> => {
@@ -132,14 +166,14 @@ export const useAuth = () => {
   };
 
   const clearError = (): void => {
-    resetLogin();
+    // resetLogin();
     resetRegister();
     setError(null);
   };
 
   // Computed values
   const combinedError = error || loginError || registerError || null;
-  const isAuthenticated = user.accessToken && user.id
+  const isAuthenticated = user.accessToken && user.id;
 
   return {
     // Global auth state
