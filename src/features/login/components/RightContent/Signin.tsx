@@ -6,13 +6,9 @@ import PasswordField from '@/stories/Common/PasswordField';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import type { SignInFormData, SignInProps } from '../../types';
-
-
 import { yupResolver } from '@hookform/resolvers/yup/src/yup.js';
 import { useAuth } from '../../hooks/useAuth';
 import { signInSchema } from '../../validationSchema';
-import { toast } from 'react-toastify';
-
 
 
 const Signin: React.FC<SignInProps> = ({ }) => {
@@ -26,7 +22,7 @@ const Signin: React.FC<SignInProps> = ({ }) => {
     watch,
   } = useForm<SignInFormData>({
     resolver: yupResolver(signInSchema),
-    mode: 'onChange',
+    mode: 'onSubmit',
     defaultValues: {
       email: '',
       password: '',

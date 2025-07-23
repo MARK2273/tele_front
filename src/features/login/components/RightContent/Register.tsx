@@ -20,9 +20,9 @@ const Register = () => {
     register,
     watch,
     handleSubmit,
-    formState: { touchedFields, errors }
+    formState: { errors ,isSubmitted }
   } = useForm<regirationfromInterface>({
-    mode: 'onChange',
+    mode: 'onSubmit',
     resolver: yupResolver(registrationSchema),
     defaultValues: {
       firstName: '',
@@ -35,7 +35,6 @@ const Register = () => {
   });
 
   const handleFormSubmit = async (data: regirationfromInterface) => {
-
     await registerUser({
       first_name: data.firstName,
       last_name: data.lastName,
@@ -43,7 +42,6 @@ const Register = () => {
       password: data.createPassword,
       role: 'client',
     })
-
   };
 
   const handleGoogleRegister = (): void => {
@@ -107,6 +105,7 @@ const Register = () => {
             placeholder="Create Password"
             icon="lock"
             iconFirst
+            error={isSubmitted&& createPassword.length <1 ? 'Password is required':''}
           />
           <PasswordField
             {...register('confirmPassword')}
@@ -131,7 +130,7 @@ const Register = () => {
               onClick={() => navigate(ROUTES.FORGOT.path)}
             />
           </div>
-          <div className={`${touchedFields.createPassword ? '!h-[130px]' : ' '} h-[0px] overflow-hidden transition-all ease-in-out duration-100`}>
+          <div className={`${createPassword.length>0 ? '!h-[130px]' : ' '} h-[0px] overflow-hidden transition-all ease-in-out duration-100`}>
             <PasswordChecker password={createPassword} />
           </div>
         </div>

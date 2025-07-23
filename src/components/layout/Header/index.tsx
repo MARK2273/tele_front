@@ -7,10 +7,12 @@ import { useSelector } from 'react-redux';
 import { matchPath, useLocation, useNavigate } from 'react-router-dom';
 import Switch from '@/stories/Common/Switch';
 import { tokenStorage } from '@/api/utils/tokenStorage';
+import { useAuth } from '@/features/login';
 
 const Header: React.FC<PropsWithChildren> = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { logout } = useAuth()
   const user = useSelector(currentUser);
   const routeData = Object.values(ROUTES).find((route) =>
     matchPath(route.path, location.pathname)
@@ -18,6 +20,7 @@ const Header: React.FC<PropsWithChildren> = () => {
   const headerRef = useRef<HTMLInputElement>(null);
   const [isProfileVisible, setProfileVisible] = useState(false);
   const [isNotificationVisible, setNotificationVisible] = useState(false);
+
 
   const profileRef = useRef<HTMLDivElement>(null);
   const notificationRef = useRef<HTMLDivElement>(null);
@@ -45,9 +48,7 @@ const Header: React.FC<PropsWithChildren> = () => {
   }, []);
 
   const handleLogout = () => {
-    tokenStorage.clearTokens()
-    navigate(ROUTES.LOGIN.path)
-
+    logout()
   }
 
   return (

@@ -75,6 +75,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
             placeholder={placeholder}
             value={value}
             autoComplete={autoComplete}
+
             onChange={onChange}
             {...otherProps}
             className={clsx(

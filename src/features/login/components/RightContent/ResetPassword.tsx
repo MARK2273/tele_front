@@ -3,10 +3,9 @@ import PasswordChecker from '@/stories/Common/PasswordChecker/PaswordChecker';
 import PasswordField from '@/stories/Common/PasswordField';
 
 import { useForm } from 'react-hook-form';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForgotPasswordFlow } from '../../hooks/useForgotPassword';
-import { toast } from 'react-toastify';
 import { validationSchema } from '../../validationSchema';
 import type { ResetPasswordFormInterface } from '../../types';
 
@@ -18,28 +17,22 @@ const ResetPassword = () => {
 
   const {
     register,
-    formState: { errors },
-    getValues,
+    formState: { errors, isSubmitted },
     watch,
     handleSubmit
   } = useForm<ResetPasswordFormInterface>({
-    mode: 'onChange',
+    mode: 'onSubmit',
     resolver: yupResolver(validationSchema),
     defaultValues: {
       newPassword: '',
       confirmPassword: '',
-      oldPassword: ''
     },
   });
 
   const newPassword = watch('newPassword');
 
   const onSubmit = () => {
-    resetPassword({ newPassword, token: state.token }).then(() => {
-      toast.success('Password reset successfully');
-    }).catch((error) => {
-      toast.error(error.response?.data?.message);
-    })
+    resetPassword({ newPassword, token: state.token })
   };
 
   return (
@@ -61,7 +54,7 @@ const ResetPassword = () => {
             placeholder="New Password"
             icon="lock"
             iconFirst
-            error={errors.newPassword?.message}
+            error={newPassword.length < 1 && isSubmitted ? 'New password is required' : ''}
           />
           <PasswordField
             {...register('confirmPassword')}
@@ -71,7 +64,10 @@ const ResetPassword = () => {
             iconFirst
             error={errors.confirmPassword?.message}
           />
-          <PasswordChecker password={newPassword} />
+          <div className={`${newPassword.length > 0 ? '!h-[130px]' : ' '} h-[0px] overflow-hidden transition-all ease-in-out duration-100`}>
+            <PasswordChecker password={newPassword} />
+          </div>
+
         </form>
         <div className="flex flex-col gap-4">
           <Button
