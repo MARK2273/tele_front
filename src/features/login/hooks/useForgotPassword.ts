@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useForgotPassword, useResetPassword, useVerfiyForgotPasswordOtp } from '@/api/auth';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/routePath';
-import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
 import type { AxiosError } from 'axios';
 import type { ErrorResponse, ForgotPasswordCredentials, ForgotPasswordResponse, OTPRequest, ResetPasswordCredentials } from '../types';

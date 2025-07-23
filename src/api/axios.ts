@@ -2,7 +2,6 @@ import axios, { type AxiosRequestConfig } from 'axios';
 import { tokenStorage } from './utils/tokenStorage';
 import { ROUTES } from '@/constants/routePath';
 import { redirectTo } from '@/helper/redirect';
-import { toast } from 'react-toastify';
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
