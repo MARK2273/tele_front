@@ -3,39 +3,25 @@ import { Button, Icon } from '@/stories/Common';
 import Otp from '@/stories/Common/Otp/Otp';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks';
-import { toast } from 'react-toastify';
 import { useForgotPasswordFlow } from '../../hooks/useForgotPassword';
 
 const Verification = () => {
   const { state } = useLocation();
-  const { verifyOtp: verifyForgotPassword, isverifiingOtp: isverifiingForgotPassword } = useForgotPasswordFlow()
-  const { verifyOtp, isverifiingOtp } = useAuth()
+  const { verifyOtp: verifyForgotPassword, isVerifiingOtp: isverifiingForgotPassword } = useForgotPasswordFlow()
+  const { verifyOtp, isVerifiingOtp } = useAuth()
   const [otpValue, setOtpValue] = useState('');
-  const [error, setError] = useState('')
+
 
   const handleVerifyCode = () => {
-    console.log(otpValue)
-    if (otpValue.length === 6 && state.key !== 'FORGOTPASSWORD') {
-      verifyOtp({
-        token: state.token,
-        otp: otpValue
-      }).then((res) => {
-        if (res.success) {
-          toast.error("User verified successfully")
-        }
-      }).catch((err) => {
-        toast.error(err.response.data.message)
-      })
-    } else {
+    if (otpValue.length === 6 && state.key == 'FORGOTPASSWORD') {
       verifyForgotPassword({
         token: state.token,
         otp: otpValue
-      }).then((res) => {
-        if (res.success) {
-          toast.error("OTP verified successfully")
-        }
-      }).catch((err) => {
-        toast.error(err.response.data.message)
+      })
+    } else {
+      verifyOtp({
+        token: state.token,
+        otp: otpValue
       })
     }
   }
@@ -58,7 +44,7 @@ const Verification = () => {
         </div>
         <Otp
           length={6}
-          isValid={!(error)}
+          isValid={true}
           setValue={
             setOtpValue
           }
@@ -67,8 +53,8 @@ const Verification = () => {
           <Button
             variant="filled"
             title="Verify Code"
-            isLoading={isverifiingOtp || isverifiingForgotPassword}
-            isDisabled={isverifiingOtp || isverifiingForgotPassword}
+            isLoading={isVerifiingOtp || isverifiingForgotPassword}
+            isDisabled={isVerifiingOtp || isverifiingForgotPassword}
             className="w-full rounded-10px !font-bold !leading-5"
             onClick={handleVerifyCode}
           />

@@ -52,5 +52,4 @@ export const validationSchema = yup.object().shape({
         .string().defined()
         .required('Please confirm your password')
         .oneOf([yup.ref('newPassword')], 'Passwords do not match'),
-    oldPassword: yup.string().defined()
 });

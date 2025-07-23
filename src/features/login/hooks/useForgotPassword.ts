@@ -1,36 +1,16 @@
 import { useState } from 'react';
-import { useForgotPassword, useResetPassword, useVerifyForgotPasswordOtp } from '@/api/auth';
+import { useForgotPassword, useResetPassword, useVerfiyForgotPasswordOtp } from '@/api/auth';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/routePath';
 import { useDispatch } from 'react-redux';
+import { toast } from 'react-toastify';
 import type { AxiosError } from 'axios';
+import type { ErrorResponse, ForgotPasswordCredentials, ForgotPasswordResponse, OTPRequest, ResetPasswordCredentials } from '../types';
+import { showError } from '@/helper';
 
-
-interface ForgotPasswordCredentials {
-    email: string;
-}
-
-interface ResetPasswordCredentials {
-    token: string;
-    newPassword: string;
-    confirmPassword?: string; // if needed
-}
-
-
-interface forgotPasswordResponse {
-    success: boolean;
-    data: {
-        token: string;
-    };
-}
-
-interface requestVariablesInterface {
-    email: string;
-}
 
 export const useForgotPasswordFlow = () => {
     const navigate = useNavigate();
-    const dispatch = useDispatch();
     const [error, setError] = useState<string | null>(null);
 
     // Forgot Password
@@ -39,39 +19,13 @@ export const useForgotPasswordFlow = () => {
         isPending: isForgotPasswordLoading,
         error: forgotPasswordError,
         reset: resetForgotPassword
-    } = useForgotPassword({
-        onSuccess: (response: forgotPasswordResponse, requestVariables: requestVariablesInterface) => {
-            const { success, data } = response
+    } = useForgotPassword();
 
-            if (success) {
-                navigate(ROUTES.VERIFICATION.path, {
-                    state: { email: requestVariables?.email, token: data?.token, key: 'FORGOTPASSWORD' }
-                });
-            }
-            setError(null);
-        },
-        onError: (err: any) => {
-            setError(err?.message || 'Failed to send reset email');
-        }
-    });
-
-    const { mutateAsync: verifyOtp,
-        isPending: isverifiingOtp,
+    const {
+        mutateAsync: verifyOtpMutation,
+        isPending: isVerifiingOtp,
         error: verifyOtpError
-    } = useVerifyForgotPasswordOtp({
-        onSuccess: (response: any) => {
-            const { success, data } = response;
-            if (success && data) {
-                navigate(ROUTES.RESETPASSWORD.path, { state: data });
-                setError(null);
-            }
-        },
-        onError: (error) => {
-            console.log(error, verifyOtp)
-            return error.status
-        }
-    })
-
+    } = useVerfiyForgotPasswordOtp();
 
     // Reset Password
     const {
@@ -79,24 +33,67 @@ export const useForgotPasswordFlow = () => {
         isPending: isResetPasswordLoading,
         error: resetPasswordError,
         reset: resetResetPassword
-    } = useResetPassword({
-        onSuccess: (response) => {
-            navigate(ROUTES.LOGIN.path);
-            setError(null);
-            return response
-        },
-        onError: (err: AxiosError) => {
-            setError(err?.message || 'Failed to reset password');
-            return err
-        }
-    });
+    } = useResetPassword();
 
     const forgotPasswordApi = async (credentials: ForgotPasswordCredentials): Promise<void> => {
-        await forgotPasswordMutation(credentials);
+        try {
+            setError(null);
+            const response = await forgotPasswordMutation(credentials);
+            const { success, data, message } = response as ForgotPasswordResponse;
+
+            if (success && data) {
+                toast.success('Reset OTP sent to your email.');
+                navigate(ROUTES.VERIFICATION.path, {
+                    state: {
+                        email: credentials.email,
+                        token: data?.token,
+                        key: 'FORGOTPASSWORD'
+                    }
+                });
+                setError(null);
+            } else {
+                setError(message || 'Failed to send reset OTP');
+            }
+        } catch (error: any) {
+            showError(error as AxiosError<ErrorResponse>)
+            throw error;
+        }
+    };
+
+    const verifyOtp = async (otpData: OTPRequest): Promise<void> => {
+        try {
+            const response = await verifyOtpMutation(otpData);
+            const { success, data, message } = response;
+
+            if (success && data) {
+                navigate(ROUTES.RESETPASSWORD.path, { state: data });
+                setError(null);
+            } else {
+                setError(message || 'OTP verification failed');
+            }
+        } catch (error: any) {
+            showError(error as AxiosError<ErrorResponse>)
+            throw error;
+        }
     };
 
     const resetPassword = async (credentials: ResetPasswordCredentials): Promise<void> => {
-        await resetPasswordMutation(credentials);
+        try {
+            setError(null);
+            const response = await resetPasswordMutation(credentials);
+            const { success, data, message } = response;
+
+            if (success && data) {
+                toast.success('Password reset successfully');
+                navigate(ROUTES.PASSWORDCHANGED.path);
+                setError(null);
+            } else {
+                setError(message || 'Password reset failed');
+            }
+        } catch (error) {
+            showError(error as AxiosError<ErrorResponse>)
+            throw error;
+        }
     };
 
     const clearError = (): void => {
@@ -105,18 +102,26 @@ export const useForgotPasswordFlow = () => {
         setError(null);
     };
 
-    const combinedError = error || forgotPasswordError || resetPasswordError || null;
+    const combinedError = error || forgotPasswordError || resetPasswordError || verifyOtpError || null;
 
     return {
-        verifyOtp,
-        isverifiingOtp,
+        // Actions
         forgotPasswordApi,
+        verifyOtp,
         resetPassword,
+
+        // Loading states
         isForgotPasswordLoading,
+        isVerifiingOtp,
         isResetPasswordLoading,
-        forgotPasswordError,
-        resetPasswordError,
+
+        // Error states
         error: combinedError,
+        forgotPasswordError: forgotPasswordError || null,
+        verifyOtpError: verifyOtpError || null,
+        resetPasswordError: resetPasswordError || null,
+
+        // Utilities
         clearError,
     };
 };

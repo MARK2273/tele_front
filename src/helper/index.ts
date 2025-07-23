@@ -1,3 +1,7 @@
+import type { ErrorResponse } from '@/features/login';
+import { isAxiosError, type AxiosError } from 'axios';
+import { toast } from 'react-toastify';
+
 export const jsonStringify = <T>(value: T, defaultValue: ''): string => {
   try {
     return JSON.stringify(value);
@@ -55,4 +59,15 @@ export const generateYears = (start = 1940, end = new Date().getFullYear()) => {
     years.push({ label: year.toString(), value: year });
   }
   return years.sort((a, b) => b.value - a.value);
+};
+
+
+
+export const showError = (error: AxiosError<ErrorResponse>) => {
+  if (isAxiosError<ErrorResponse>(error)) {
+    const message = error?.response?.data?.message;
+    if (message) {
+      toast.error(message);
+    }
+  }
 };

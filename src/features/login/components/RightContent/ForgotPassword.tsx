@@ -5,7 +5,7 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { useForgotPasswordFlow } from '../../hooks/useForgotPassword';
 import { ROUTES } from '@/constants/routePath';
-import { toast } from 'react-toastify';
+
 
 interface ForgotPasswordFormData {
   email: string;
@@ -30,7 +30,7 @@ const ForgotPassword = () => {
   const handleFormSubmit: SubmitHandler<ForgotPasswordFormData> = async (data) => {
     setIsLoading(true);
     try {
-      forgotPasswordApi({ email: data.email }).then(() => toast.success('Reset OTP sent to your email.'))
+      forgotPasswordApi({ email: data.email })
     } catch (error) {
       console.error('Error sending reset link:', error);
     } finally {

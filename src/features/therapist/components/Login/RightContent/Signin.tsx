@@ -11,39 +11,33 @@ import { useNavigate } from 'react-router-dom';
 
 const SignIn = () => {
   const navigate = useNavigate();
-  const { login, isLoginLoading: isLoading, loginError } = useAuth()
+  const { login, isLoginLoading: isLoading } = useAuth()
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-    getValues,
     watch,
-    setValue,
   } = useForm<SignInFormData>({
     resolver: yupResolver(signInSchema),
-    mode: 'onChange',
+    mode: 'onSubmit',
     defaultValues: {
       email: '',
       password: '',
       rememberMe: false
     },
   });
-  console.log(errors)
   const handleFormSubmit: SubmitHandler<SignInFormData> = async (data) => {
-    try {
-      await login({
-        email: data.email,
-        password: data.password,
-        role: 'therapist',
-      })
-    } catch (error) {
-      console.log(error)
-    }
+    await login({
+      email: data.email,
+      password: data.password,
+      role: 'therapist',
+    })
+
   };
 
   const handleForgotPassword = (): void => {
-    navigate(ROUTES?.FORGOT?.path || '/forgot');
+    navigate(ROUTES?.FORGOT?.path);
   };
   const rememberMe = watch('rememberMe');
 
