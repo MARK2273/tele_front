@@ -15,7 +15,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   toggleSidebar,
   isSidebarOpen = window.innerWidth >= 1200,
 }) => {
-  const { logout } = useAuth()
+  const { logout } = useAuth();
   const location = useLocation();
   const user = useSelector(currentUser);
   const userRole = user.role?.toLowerCase() || 'client';
@@ -28,7 +28,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   const justifyIfClosed = !isSidebarOpen ? 'justify-center' : '';
 
   const handleLogout = () => {
-    logout()
+    logout();
   }
 
   return (
