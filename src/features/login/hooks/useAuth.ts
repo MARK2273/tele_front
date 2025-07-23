@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLogin, useLogout, useRegister, useVerifyOTP } from '@/api/auth';
+import { useLogin, useLogout, useRegister, useResendOtp, useVerifyOTP } from '@/api/auth';
 import { tokenStorage } from '@/api/utils/tokenStorage';
 import type { RegisterCredentials, LoginCredentials } from '@/api/types';
 import { setUser, clearUser, currentUser } from '@/redux/ducks/user';
@@ -41,6 +41,8 @@ export const useAuth = () => {
     isPending: isVerifiingOtp,
     error: verifyOtpError,
   } = useVerifyOTP();
+
+
 
   // Auth action functions
   const login = async (credentials: LoginCredentials): Promise<void> => {
@@ -160,6 +162,8 @@ export const useAuth = () => {
       throw error;
     }
   };
+
+
 
   const clearError = (): void => {
     resetRegister();

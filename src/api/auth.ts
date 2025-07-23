@@ -97,6 +97,18 @@ export const useVerfiyForgotPasswordOtp = (
   });
 };
 
+export const useResendOtp = (
+  options?: UseMutationOptions<OTPResponse, AxiosError, { token: string }>
+) => {
+  return useMutation({
+    mutationFn: async (data: { token: string }): Promise<OTPResponse> => {
+      const response = await axiosPost('/auth/resend-otp', { data });
+      return response.data;
+    },
+    ...options
+  });
+};
+
 // Forgot Password
 export const useForgotPassword = (
   options?: UseMutationOptions<MessageResponse, AxiosError, { email: string }>

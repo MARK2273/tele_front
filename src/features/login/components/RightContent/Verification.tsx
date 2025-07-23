@@ -4,8 +4,10 @@ import Otp from '@/stories/Common/Otp/Otp';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks';
 import { useForgotPasswordFlow } from '../../hooks/useForgotPassword';
+import { useResendOtpFlow } from '../../hooks/useResendOtp';
 
 const Verification = () => {
+  const { handleResendOtp, formattedTimeLeft, isTimerActive } = useResendOtpFlow()
   const { state } = useLocation();
   const { verifyOtp: verifyForgotPassword, isVerifiingOtp: isverifiingForgotPassword } = useForgotPasswordFlow()
   const { verifyOtp, isVerifiingOtp } = useAuth()
@@ -24,6 +26,12 @@ const Verification = () => {
         otp: otpValue
       })
     }
+  }
+
+  const onClickHandleResendOtp = () => {
+    handleResendOtp(
+      state.token
+    )
   }
 
 
@@ -61,8 +69,19 @@ const Verification = () => {
         </div>
       </div>
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
-        Didn't get the code?{' '}
-        <span className="font-bold cursor-pointer">Resend Code</span>
+        Didn’t receive the code?{' '}
+        {!isTimerActive ? (
+          <span
+            onClick={onClickHandleResendOtp}
+            className="font-bold cursor-pointer text-primary"
+          >
+            Resend Code
+          </span>
+        ) : (
+          <span className="font-semibold text-gray-500">
+            Resend in {formattedTimeLeft}
+          </span>
+        )}
       </p>
     </>
   );
