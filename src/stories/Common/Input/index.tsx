@@ -21,7 +21,7 @@ export interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   inputParentClassName?: string;
   value?: string | number;
   isDisabled?: boolean;
-  error?: string;
+  error?: { message?: string; [key: string]: any };
   errorClass?: string;
   iconClassName?: string;
   iconFirst?: boolean;
@@ -100,9 +100,9 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
             </div>
           )}
         </div>
-        {error && showErrorMessage && (
+        {error?.message && showErrorMessage && (
           <p className={clsx('text-xs text-red-500 mt-1.5', errorClass)}>
-            {error}
+            {error?.message}
           </p>
         )}
       </div>

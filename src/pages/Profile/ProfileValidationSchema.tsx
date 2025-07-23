@@ -1,58 +1,78 @@
+import { GenderEnum, MaritalStatusEnum } from '@/enums';
 import * as yup from 'yup';
 
 export const schema = yup.object().shape({
-  firstName: yup
+  first_name: yup
     .string()
+    .label('First name')
     .required('First name is required')
-    .min(2, 'First name must be at least 2 characters'),
-  lastName: yup
+    .min(2)
+    .max(50),
+  last_name: yup
     .string()
+    .label('Last Name')
     .required('Last name is required')
-    .min(2, 'Last name must be at least 2 characters'),
+    .min(2)
+    .max(50),
   email: yup
     .string()
+    .label('Email')
     .email('Invalid email address')
     .required('Email is required'),
-
-  dateOfBirth: yup
-    .date()
-    .required('Date of birth is required')
-    .nullable()
-    .defined(),
+  phone: yup.string().label('Phone').nullable(),
+  dob: yup.date().label('Date of birth').nullable().defined(),
   gender: yup
-    .string()
-    .required('Gender is required')
-    .oneOf(['Female', 'Male', 'Other']),
-  age: yup
-    .string()
-    .matches(/^\d+$/, 'Age must be a number')
-    .required('Age is required'),
-  maritalStatus: yup
-    .string()
-    .required('Marital status is required')
-    .oneOf(['Single', 'Married', 'Divorced', 'Widowed']),
-  videoSessions: yup.boolean().nullable().defined(),
-  atClinic: yup.boolean().nullable().defined(),
+    .object()
+    .shape({
+      label: yup.string().required(),
+      value: yup.string().required(),
+    })
+    .label('Gender')
+    .required(),
+  age: yup.number().label('Age').required(),
+  marital_status: yup
+    .object()
+    .shape({
+      label: yup.string().required(),
+      value: yup.string().required(),
+    })
+    .label('Marital status')
+    .required(),
+  video_session: yup.boolean().nullable().defined(),
+  clinic_session: yup.boolean().nullable().defined(),
   languages: yup
     .array()
-    .of(yup.string().required('Language cannot be empty'))
-    .min(1, 'At least one language is required')
-    .required('Languages are required'),
-  specializations: yup
+    .of(
+      yup.object().shape({
+        label: yup.string().required(),
+        value: yup.string().required(),
+      })
+    )
+    .label('Languages')
+    .min(1)
+    .required(),
+  area_of_focus: yup
     .array()
-    .of(yup.string().required('Specialization cannot be empty'))
-    .min(1, 'At least one specialization is required')
-    .required('Specializations are required'),
-  clinicAddress: yup
+    .of(
+      yup.object().shape({
+        label: yup.string().required(),
+        value: yup.string().required(),
+      })
+    )
+    .label('Specialization')
+    .min(1)
+    .required(),
+  clinic_address: yup
     .string()
+    .label('Clinic address')
     .nullable()
     .defined()
     .test(
       'clinic-address-required-if-at-clinic',
       "Clinic address is required when 'At Clinic' is selected",
       function (value) {
-        const { atClinic } = this.parent;
-        if (atClinic && (!value || value.trim() === '')) {
+        const { clinic_session } = this.parent;
+        if (clinic_session && (!value || value.trim() === '')) {
           return this.createError({
             message: "Clinic address is required when 'At Clinic' is selected",
           });
@@ -60,17 +80,9 @@ export const schema = yup.object().shape({
         return true;
       }
     ),
-  city: yup.string().required('City is required'),
-  state: yup.string().required('State is required'),
-  country: yup.string().required('Country is required'),
-  postalCode: yup
-    .string()
-    .matches(/^\d{5}$/, 'Postal code must be 5 digits')
-    .required('Postal code is required'),
-  bio: yup
-    .string()
-    .max(500, 'Bio must be 500 characters or less')
-    .required('Bio is required'),
+  address: yup.string().label('Personal address').nullable(),
+  bio: yup.string().label('Bio').max(500).required(),
+  profile_image: yup.string().label('Profile Image').nullable(),
 });
 
 export const experienceSchema = yup.object({

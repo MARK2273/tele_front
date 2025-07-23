@@ -11,7 +11,7 @@ import { useForm, type FieldErrors, type Resolver } from 'react-hook-form';
 import type { FormDataAwards } from './types';
 import { InputField } from '@/stories/Common/Input';
 import FormSelect from '@/components/common/FormSelect';
-import { MONTHS, YEARS } from '@/constants/CommanConstan';
+import { MONTHS, YEARS } from '@/constants/CommonConstant';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { awardSchema } from './ProfileValidationSchema';
 import TextArea from '@/stories/Common/Textarea/Textarea';

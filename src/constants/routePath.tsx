@@ -28,32 +28,32 @@ const TherapistVerification = React.lazy(
 
 export type RoutesType = {
   [key in
-  | 'DEFAULT'
-  | 'DASHBOARD'
-  | 'PROFILE'
-  | 'APPOINTMENT'
-  | 'CLIENT'
-  | 'MY_CLIENT'
-  | 'CALENDAR'
-  | 'CHAT'
-  | 'SETTINGS'
-  | 'TRANSACTION'
-  | 'USER_MANAGEMENT'
-  | 'THERAPIST_MANAGEMENT'
-  | 'MANAGEMENT'
-  | 'LOGIN'
-  | 'REGISTER'
-  | 'FORGOT'
-  | 'RESETPASSWORD'
-  | 'PASSWORDCHANGED'
-  | 'VERIFICATION'
-  | 'THERAPISTLOGIN'
-  | 'THERAPISTREGISTER'
-  | 'THERAPISTFORGOT'
-  | 'THERAPISTRESETPASSWORD'
-  | 'THERAPISTPASSWORDCHANGED'
-  | 'THERAPISTVERIFICATION'
-  | 'NOT_FOUND']: {
+    | 'DEFAULT'
+    | 'DASHBOARD'
+    | 'PROFILE'
+    | 'APPOINTMENT'
+    | 'CLIENT'
+    | 'MY_CLIENT'
+    | 'CALENDAR'
+    | 'CHAT'
+    | 'SETTINGS'
+    | 'TRANSACTION'
+    | 'USER_MANAGEMENT'
+    | 'THERAPIST_MANAGEMENT'
+    | 'MANAGEMENT'
+    | 'LOGIN'
+    | 'REGISTER'
+    | 'FORGOT'
+    | 'RESETPASSWORD'
+    | 'PASSWORDCHANGED'
+    | 'VERIFICATION'
+    | 'THERAPISTLOGIN'
+    | 'THERAPISTREGISTER'
+    | 'THERAPISTFORGOT'
+    | 'THERAPISTRESETPASSWORD'
+    | 'THERAPISTPASSWORDCHANGED'
+    | 'THERAPISTVERIFICATION'
+    | 'NOT_FOUND']: {
     path: string;
     headerName?: string;
     routeType: 'public' | 'un-authenticate' | 'authenticate';
@@ -131,7 +131,7 @@ export const ROUTES: RoutesType = {
     element: <TherapistVerification />,
   },
   PROFILE: {
-    path: '/profile',
+    path: '/therapist/profile',
     routeType: 'authenticate',
     element: <Profile />,
   },

@@ -1,3 +1,6 @@
+import type { GenderEnum, MaritalStatusEnum } from '@/enums';
+import type { FormData } from '@/pages/Profile/types';
+
 // Core User and Auth Types
 export interface User {
   user_id: string;
@@ -5,7 +8,6 @@ export interface User {
   name: string;
   role?: string;
   tenant_id?: string;
-
 }
 
 export interface AuthTokens {
@@ -26,7 +28,6 @@ export interface RegisterCredentials extends LoginCredentials {
   password: string;
   email: string;
   role: string;
-
 }
 
 // Response Types
@@ -71,4 +72,42 @@ export interface AuthContextType {
 
   // Utilities
   clearError: () => void;
+}
+
+export type UpdateTherapistBasicDetailsCredentials = FormData;
+
+export interface GetTherapistBasicDetailsResponseType extends FormData {
+  email_verified: boolean;
+}
+
+export interface GetTherapistBasicDetailsResponseType {
+  data: Omit<
+    FormData,
+    | 'session_types'
+    | 'languages'
+    | 'area_of_focus'
+    | 'gender'
+    | 'marital_status'
+    | 'specialization'
+  > & {
+    email_verified: boolean;
+    session_types: string[];
+    languages: string[];
+    area_of_focus: string[];
+    gender: GenderEnum;
+    marital_status: MaritalStatusEnum;
+    specialization: string;
+  };
+}
+
+export interface GetLanguagesResponseType {
+  data: {
+    id: string;
+    code: string;
+    name: string;
+  }[];
+}
+
+export interface GetFieldOptionByTypeResponseType {
+  data: { data: { id: string; name: string }[] };
 }

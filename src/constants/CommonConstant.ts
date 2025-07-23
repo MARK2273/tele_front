@@ -1,3 +1,4 @@
+import { GenderEnum, MaritalStatusEnum } from '@/enums';
 import { generateYears } from '@/helper';
 
 export const MONTHS = [
@@ -43,16 +44,45 @@ export const LANGUAGES = [
   { value: 'uk', label: 'Ukrainian', disabled: false },
 ];
 export const GENDER_OPTION = [
-  { value: 'Female', label: 'Female', disabled: false },
-  { value: 'Male', label: 'Male', disabled: false },
-  { value: 'Other', label: 'Other', disabled: false },
+  { value: GenderEnum.FEMALE, label: GenderEnum.FEMALE, disabled: false },
+  { value: GenderEnum.MALE, label: GenderEnum.MALE, disabled: false },
+  { value: GenderEnum.OTHER, label: GenderEnum.OTHER, disabled: false },
 ];
 
-export const MARTIALSTATUS_OPTION = [
-  { value: 'Single', label: 'Single', disabled: false },
-  { value: 'Married', label: 'Married', disabled: false },
-  { value: 'Divorced', label: 'Divorced', disabled: false },
-  { value: 'Widowed', label: 'Widowed', disabled: false },
+export const MARTIAL_STATUS_OPTION = [
+  {
+    value: MaritalStatusEnum.SINGLE,
+    label: MaritalStatusEnum.SINGLE,
+    disabled: false,
+  },
+  {
+    value: MaritalStatusEnum.MARRIED,
+    label: MaritalStatusEnum.MARRIED,
+    disabled: false,
+  },
+  {
+    value: MaritalStatusEnum.DIVORCED,
+    label: MaritalStatusEnum.DIVORCED,
+    disabled: false,
+  },
+  {
+    value: MaritalStatusEnum.WIDOWED,
+    label: MaritalStatusEnum.WIDOWED,
+    disabled: false,
+  },
 ];
+
+export const GENDERS: { [key in GenderEnum]: GenderEnum } = {
+  [GenderEnum.FEMALE]: GenderEnum.FEMALE,
+  [GenderEnum.MALE]: GenderEnum.MALE,
+  [GenderEnum.OTHER]: GenderEnum.OTHER,
+};
+
+export const MARITAL_STATUS = {
+  [MaritalStatusEnum.SINGLE]: MaritalStatusEnum.SINGLE,
+  [MaritalStatusEnum.DIVORCED]: MaritalStatusEnum.DIVORCED,
+  [MaritalStatusEnum.MARRIED]: MaritalStatusEnum.MARRIED,
+  [MaritalStatusEnum.WIDOWED]: MaritalStatusEnum.WIDOWED,
+};
 
 export const YEARS = generateYears(1960);

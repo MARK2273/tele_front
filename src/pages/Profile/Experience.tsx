@@ -11,7 +11,7 @@ import {
   type Resolver,
 } from 'react-hook-form';
 import { dummyData } from './dummyData';
-import { MONTHS, YEARS } from '@/constants/CommanConstan';
+import { MONTHS, YEARS } from '@/constants/CommonConstant';
 import FormSelect from '@/components/common/FormSelect';
 import LongCard from '@/components/common/LongCard';
 import type { FormDataExperienc } from './types';
