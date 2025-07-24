@@ -1,1 +1,1 @@
-export * from './AppointmentTableColumns';
+export * from '../hooks';
