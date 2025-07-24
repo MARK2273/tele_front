@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { dummyAwardsData } from './dummyData';
 import Modal from '@/stories/Common/Modal/Modal';
-import AwardLogo from '../../assets/svg/Awards.svg';
+import AwardLogo from '../../../assets/svg/Awards.svg';
 import { useForm, type FieldErrors, type Resolver } from 'react-hook-form';
 import type { FormDataAwards } from './types';
 import { InputField } from '@/stories/Common/Input';

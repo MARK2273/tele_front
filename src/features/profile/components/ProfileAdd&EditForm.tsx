@@ -11,7 +11,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import Modal from '@/stories/Common/Modal/Modal';
 import TagInput from '@/stories/Common/TagInput/TagsInput';
 import PhoneField from '@/stories/Common/PhoneNumberInput/PhonNumberInput';
-import temp from '../../assets/images/businesswoman-greeting-coworker.png';
+import temp from '../../../assets/images/businesswoman-greeting-coworker.png';
 import {
   LANGUAGES,
   GENDER_OPTION,

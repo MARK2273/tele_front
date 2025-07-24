@@ -123,7 +123,7 @@ const Signin: React.FC<SignInProps> = () => {
             iconFirst
             inputClass='!border-primarylight'
             error={errors.email?.message}
-            autoComplete="email"
+
           />
 
           <PasswordField
@@ -134,7 +134,7 @@ const Signin: React.FC<SignInProps> = () => {
             icon="lock"
             iconFirst
             error={errors.password?.message}
-            autoComplete="current-password"
+
           />
 
           <div className="flex items-center justify-between">
