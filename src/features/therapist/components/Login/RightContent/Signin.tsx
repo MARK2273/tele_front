@@ -1,17 +1,53 @@
+import { useLogin } from '@/api/auth';
+import type { LoginCredentials } from '@/api/types';
+import { tokenStorage } from '@/api/utils/tokenStorage';
 import { ROUTES } from '@/constants/routePath';
-import { useAuth, type SignInFormData } from '@/features/login';
+import type { ErrorResponse, SignInFormData } from '@/features/login';
+
 import { signInSchema } from '@/features/login/validationSchema';
+import { showToast } from '@/helper';
+import { setUser } from '@/redux/ducks/user';
 import { Button, Icon } from '@/stories/Common';
 import CheckboxField from '@/stories/Common/CheckBox';
 import { InputField } from '@/stories/Common/Input';
 import PasswordField from '@/stories/Common/PasswordField';
 import { yupResolver } from '@hookform/resolvers/yup';
+import type { AxiosError } from 'axios';
 import { useForm, type SubmitHandler } from 'react-hook-form';
+import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 const SignIn = () => {
   const navigate = useNavigate();
-  const { login, isLoginLoading: isLoading } = useAuth()
+  const dispatch = useDispatch();
+  ;
+  const { mutateAsync: loginMutation, isPending: isLoading } = useLogin();
+
+  const login = async (credentials: LoginCredentials): Promise<void> => {
+    try {
+      const response = await loginMutation(credentials);
+      const { success, data } = response;
+
+      if (success && data) {
+        const { email_verified, token, refreshToken = '' } = data;
+
+        if (email_verified) {
+          const tokens = { accessToken: token, refreshToken };
+          tokenStorage.setTokens(tokens);
+
+          dispatch(setUser({ ...data, accessToken: token, refreshToken }));
+          navigate(ROUTES.DASHBOARD.path);
+        } else {
+          showToast("A verification OTP has been sent to your registered email address.");
+          navigate(ROUTES.VERIFICATION.path, {
+            state: { email: credentials.email, token },
+          });
+        }
+      }
+    } catch (error: unknown) {
+      showToast(error as AxiosError<ErrorResponse>, "ERROR");
+    }
+  };
 
   const {
     register,

@@ -4,18 +4,19 @@ import { Icon } from '@/stories/Common';
 import { currentUser } from '@/redux/ducks/user';
 import { getMenuItemsByRole } from '@/config/sidebarConfig';
 import clsx from 'clsx';
-import { useAuth } from '@/features/login';
+
 
 interface SidebarProps {
   toggleSidebar: () => void;
   isSidebarOpen: boolean;
+  logout: () => void
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
+  logout,
   toggleSidebar,
   isSidebarOpen = window.innerWidth >= 1200,
 }) => {
-  const { logout } = useAuth();
   const location = useLocation();
   const user = useSelector(currentUser);
   const userRole = user.role?.toLowerCase() || 'client';
@@ -28,7 +29,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   const justifyIfClosed = !isSidebarOpen ? 'justify-center' : '';
 
   const handleLogout = () => {
-    logout();
+    logout()
   }
 
   return (

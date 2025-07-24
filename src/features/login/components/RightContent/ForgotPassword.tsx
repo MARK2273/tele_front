@@ -1,11 +1,13 @@
-import { use, useState } from 'react';
 import { Button, Icon } from '@/stories/Common';
 import { InputField } from '@/stories/Common/Input';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { useForgotPasswordFlow } from '../../hooks/useForgotPassword';
-import { ROUTES } from '@/constants/routePath';
+import type { AxiosError } from 'axios';
 
+import { ROUTES } from '@/constants/routePath';
+import { showToast } from '@/helper';
+import { useForgotPassword } from '@/api/auth';
+import type { ErrorResponse, ForgotPasswordCredentials, ForgotPasswordResponse } from '../../types';
 
 interface ForgotPasswordFormData {
   email: string;
@@ -13,8 +15,7 @@ interface ForgotPasswordFormData {
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
-  const [isLoading, setIsLoading] = useState(false);
-  const { forgotPasswordApi } = useForgotPasswordFlow();
+  const { mutateAsync: forgotPasswordMutation, isPending: isLoading } = useForgotPassword();
 
   const {
     register,
@@ -27,19 +28,40 @@ const ForgotPassword = () => {
     },
   });
 
-  const handleFormSubmit: SubmitHandler<ForgotPasswordFormData> = async (data) => {
-    setIsLoading(true);
+  const isProcessing = isLoading || isSubmitting;
+
+  const sendForgotPasswordOtp = async (credentials: ForgotPasswordCredentials): Promise<void> => {
     try {
-      forgotPasswordApi({ email: data.email })
+      const response = await forgotPasswordMutation(credentials);
+      const { success, data } = response as ForgotPasswordResponse;
+
+      if (success && data) {
+        showToast('Reset OTP sent to your email.');
+        navigate(ROUTES.VERIFICATION.path, {
+          state: {
+            email: credentials.email,
+            token: data.token,
+            key: 'FORGOTPASSWORD'
+          }
+        });
+      }
     } catch (error) {
-      console.error('Error sending reset link:', error);
-    } finally {
-      setIsLoading(false);
+      showToast(error as AxiosError<ErrorResponse>, 'ERROR');
     }
+  };
+
+  const handleFormSubmit: SubmitHandler<ForgotPasswordFormData> = async (data) => {
+    await sendForgotPasswordOtp({ email: data.email });
   };
 
   const handleBackToLogin = (): void => {
     navigate(ROUTES.LOGIN.path);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent): void => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      handleBackToLogin();
+    }
   };
 
   return (
@@ -49,6 +71,7 @@ const ForgotPassword = () => {
         className="flex flex-col gap-30px"
       >
         <Icon name="logosecondary" />
+
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">Forgot Password</h4>
           <p className="text-base font-normal text-primarygray">
@@ -56,6 +79,7 @@ const ForgotPassword = () => {
             Passcode (OTP) to verify.
           </p>
         </div>
+
         <div className="flex flex-col gap-4">
           <InputField
             {...register('email', {
@@ -73,22 +97,24 @@ const ForgotPassword = () => {
             error={errors.email?.message}
             autoComplete="email"
           />
-        </div>
-        <div className="flex flex-col gap-4">
+
           <Button
             type="submit"
             variant="filled"
-            title={isLoading || isSubmitting ? 'Sending...' : 'Send Reset Link'}
+            title={isProcessing ? 'Sending...' : 'Send Reset Link'}
             className="w-full rounded-10px !font-bold !leading-5"
-            isDisabled={isLoading || isSubmitting}
+            isDisabled={isProcessing}
+            isLoading={isProcessing}
           />
         </div>
       </form>
+
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
         Back to{' '}
         <span
           className="font-bold cursor-pointer hover:underline"
           onClick={handleBackToLogin}
+          onKeyDown={handleKeyDown}
           role="button"
           tabIndex={0}
         >

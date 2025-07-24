@@ -1,4 +1,5 @@
 export const calendarQueryKey = {
-    getAvilibilityslots: (params?: string) => ['avilibleSlot', params].filter(Boolean),
+    getAvailabilitySlots: (params?: string) => ['availableSlot', params].filter(Boolean),
+
 
 };

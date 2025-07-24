@@ -73,7 +73,7 @@ export const useLogout = (
   });
 };
 
-export const useVerifyOTP = (
+export const useVerifyOtp = (
   options?: UseMutationOptions<OTPResponse, AxiosError, { otp: string; token: string }>
 ) => {
   return useMutation({
