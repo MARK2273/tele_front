@@ -79,7 +79,7 @@ export default {
         '30px': '30px',
         '1px': '1px',
         '423px': '423px',
-        '360px': '360px'
+        '360px': '360px',
       },
       height: {
         '617px': '617px',
@@ -93,6 +93,7 @@ export default {
       },
       maxWidth: {
         '438px': '438px',
+        '699px': '699px'
       },
       gap: {
         '30px': '30px',
