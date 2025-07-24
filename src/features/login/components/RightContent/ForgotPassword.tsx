@@ -94,6 +94,7 @@ const ForgotPassword = () => {
             placeholder="Email"
             error={errors.email?.message}
             autoComplete="email"
+            inputClass='!border-primarylight'
           />
 
           <Button

@@ -121,6 +121,7 @@ const Register = () => {
               label="First Name"
               icon="user"
               iconFirst
+              inputClass='!border-primarylight'
               placeholder="First Name"
               parentClassName="w-2/4"
               error={errors.firstName?.message}
@@ -132,6 +133,7 @@ const Register = () => {
               label="Last Name"
               icon="user"
               iconFirst
+              inputClass='!border-primarylight'
               placeholder="Last Name"
               parentClassName="w-2/4"
               error={errors.lastName?.message}
@@ -145,6 +147,7 @@ const Register = () => {
             label="Email"
             icon="mail"
             iconFirst
+            inputClass='!border-primarylight'
             placeholder="Enter your email"
             error={errors.email?.message}
           />

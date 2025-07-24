@@ -10,6 +10,7 @@ export default {
       colors: {
         primarylight: '#BABA9E',
         primary: '#43573C',
+        primarydarklight: '#8AAC97',
         primarygray: '#6B6B6B',
         surface: '#E8ECF3',
         surfacelight: '#F8FBFF',
@@ -31,6 +32,7 @@ export default {
         lightgreen: '#32AF79',
         orangelight: '#FFEFEF',
         bluedark: '#409FF7',
+        orangelight: '#FFEEE4',
       },
       padding: {
         '120px': '120px',
@@ -80,6 +82,8 @@ export default {
         '1px': '1px',
         '423px': '423px',
         '360px': '360px',
+        '90px': '90px',
+        '50px': '50px'
       },
       height: {
         '617px': '617px',
@@ -87,6 +91,8 @@ export default {
         '1px': '1px',
         '18px': '18px',
         '30px': '30px',
+        '90px': '90px',
+        '50px': '50px'
       },
       minHeight: {
         '50px': '50px'
@@ -97,6 +103,7 @@ export default {
       },
       gap: {
         '30px': '30px',
+        '25px': '25px',
       },
       opacity: {
         '12': '0.12',

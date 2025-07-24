@@ -101,6 +101,7 @@ const SignIn = () => {
             placeholder="Email"
             icon="email"
             iconFirst
+            inputClass='!border-primarylight'
             error={errors.email?.message}
             autoComplete="email"
           />
