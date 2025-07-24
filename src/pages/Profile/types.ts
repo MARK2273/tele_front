@@ -6,14 +6,11 @@ export interface FormData {
   email: string;
   phone: string | null;
   dob: Date | null;
-  gender: { label: GenderEnum; value: GenderEnum };
-  age: number;
-  marital_status: {
-    label: MaritalStatusEnum;
-    value: MaritalStatusEnum;
-  };
-  languages: { label: string; value: string }[];
-  area_of_focus: { label: string; value: string }[];
+  gender: GenderEnum;
+  age: number | null;
+  marital_status: MaritalStatusEnum;
+  languages: string[];
+  area_of_focus: string[];
   video_session: boolean;
   clinic_session: boolean;
   clinic_address: string | null;

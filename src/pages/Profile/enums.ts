@@ -1,6 +1,11 @@
-export enum SessionTypeEnum {
+export enum SessionTypeLabelEnum {
   VIRTUAL = 'Video Sessions',
   CLINIC = 'At Clinic',
+}
+
+export enum SessionTypeEnum {
+  VIRTUAL = 'Virtual',
+  CLINIC = 'Clinic',
 }
 
 export enum FieldOptionEnum {

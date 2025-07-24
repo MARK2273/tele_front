@@ -1,4 +1,3 @@
-import type { GenderEnum, MaritalStatusEnum } from '@/enums';
 import type { FormData } from '@/pages/Profile/types';
 
 // Core User and Auth Types
@@ -74,29 +73,29 @@ export interface AuthContextType {
   clearError: () => void;
 }
 
-export type UpdateTherapistBasicDetailsCredentials = FormData;
-
-export interface GetTherapistBasicDetailsResponseType extends FormData {
-  email_verified: boolean;
+export interface UpdateTherapistBasicDetailsCredentials
+  extends Omit<
+    FormData,
+    | 'gender'
+    | 'languages'
+    | 'marital_status'
+    | 'area_of_focus'
+    | 'video_session'
+    | 'clinic_session'
+    | 'age'
+  > {
+  gender: string;
+  marital_status: string;
+  languages: { new: string[]; deleted: string[] };
+  area_of_focus: { new: string[]; deleted: string[] };
+  session_type: { new: string[]; deleted: string[] };
+  user_id: string;
 }
 
 export interface GetTherapistBasicDetailsResponseType {
-  data: Omit<
-    FormData,
-    | 'session_types'
-    | 'languages'
-    | 'area_of_focus'
-    | 'gender'
-    | 'marital_status'
-    | 'specialization'
-  > & {
+  data: Omit<FormData, 'video_session' | 'clinic_session'> & {
     email_verified: boolean;
     session_types: string[];
-    languages: string[];
-    area_of_focus: string[];
-    gender: GenderEnum;
-    marital_status: MaritalStatusEnum;
-    specialization: string;
   };
 }
 

@@ -29,6 +29,7 @@ export const CheckboxField: React.FC<CheckboxProps> = ({
   value,
   labelClass,
   parentClassName,
+  ...rest
 }) => {
   const renderLabel = () =>
     label ? (
@@ -61,6 +62,7 @@ export const CheckboxField: React.FC<CheckboxProps> = ({
           { 'opacity-50 !cursor-not-allowed': isDisabled }
         )}
         defaultChecked={isDefaultChecked}
+        {...rest}
       />
       {labelPlacement === 'end' && renderLabel()}
     </div>

@@ -53,22 +53,18 @@ export const MARTIAL_STATUS_OPTION = [
   {
     value: MaritalStatusEnum.SINGLE,
     label: MaritalStatusEnum.SINGLE,
-    disabled: false,
   },
   {
     value: MaritalStatusEnum.MARRIED,
     label: MaritalStatusEnum.MARRIED,
-    disabled: false,
   },
   {
     value: MaritalStatusEnum.DIVORCED,
     label: MaritalStatusEnum.DIVORCED,
-    disabled: false,
   },
   {
     value: MaritalStatusEnum.WIDOWED,
     label: MaritalStatusEnum.WIDOWED,
-    disabled: false,
   },
 ];
 

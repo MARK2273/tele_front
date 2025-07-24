@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { useLogout } from '@/api/auth';
 import { useGetFieldOptionsByType } from '@/api/field-option';
 import { useGetLanguages } from '@/api/language';
 import {
@@ -25,7 +27,9 @@ import Modal from '@/stories/Common/Modal/Modal';
 import PhoneField from '@/stories/Common/PhoneNumberInput/PhonNumberInput';
 import TextArea from '@/stories/Common/Textarea/Textarea';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { differenceInYears } from 'date-fns';
+import _ from 'lodash';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Controller,
   useForm,
@@ -33,11 +37,19 @@ import {
   type Resolver,
 } from 'react-hook-form';
 import temp from '../../assets/images/businesswoman-greeting-coworker.png';
-import { FieldOptionEnum, SessionTypeEnum } from './enums';
+import {
+  FieldOptionEnum,
+  SessionTypeEnum,
+  SessionTypeLabelEnum,
+} from './enums';
 import { schema } from './ProfileValidationSchema';
 import type { FormData } from './types';
-import { differenceInYears } from 'date-fns';
 
+interface OldDataRefType
+  extends Omit<GetTherapistBasicDetailsResponseType['data'], 'session_types'> {
+  video_session: boolean;
+  clinic_session: boolean;
+}
 const ProfileForm = () => {
   const [isFileUpladeModalOpen, setIsFileUpladeModalOpen] = useState(false);
 
@@ -45,7 +57,7 @@ const ProfileForm = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isDirty },
     reset,
     watch,
     control,
@@ -58,19 +70,16 @@ const ProfileForm = () => {
       first_name: '',
       last_name: '',
       email: '',
-      phone: '',
+      phone: null,
       dob: null,
-      gender: { label: GenderEnum.MALE, value: GenderEnum.MALE },
-      age: 0,
-      marital_status: {
-        label: MaritalStatusEnum.SINGLE,
-        value: MaritalStatusEnum.SINGLE,
-      },
+      gender: GenderEnum.MALE,
+      age: null,
+      marital_status: MaritalStatusEnum.SINGLE,
       languages: [],
       area_of_focus: [],
       clinic_address: '',
-      video_session: true,
-      clinic_session: true,
+      video_session: false,
+      clinic_session: false,
       address: '',
       bio: '',
       profile_image: null,
@@ -81,6 +90,7 @@ const ProfileForm = () => {
   const specializationOptionsRef = useRef<{ label: string; value: string }[]>(
     []
   );
+  const oldValuesRef = useRef<OldDataRefType>(null);
 
   const formWatchElement = watch();
   const {
@@ -107,64 +117,40 @@ const ProfileForm = () => {
     error: getFieldOptionsError,
   } = useGetFieldOptionsByType();
 
-  const getSelectOptions = (
-    allOptions: { label: string; value: string }[],
-    selectedOptions: string[]
-  ) => {
-    return allOptions.reduce(
-      (
-        acc: { label: string; value: string }[],
-        curr: { label: string; value: string }
-      ) => {
-        if (selectedOptions.includes(curr.value)) {
-          acc.push(curr);
-        }
-        return acc;
-      },
-      []
-    );
+  const {
+    mutateAsync: logoutMutation,
+    isPending: isLogoutPending,
+    error: logoutError,
+  } = useLogout();
+
+  const calculateAge = (birth_date: Date) => {
+    const dob = new Date(birth_date);
+    const today = new Date();
+
+    const age = differenceInYears(today, dob);
+    return age;
   };
 
-  const fetchBasicDetails = async () => {
-    const { data: details }: GetTherapistBasicDetailsResponseType =
-      await getBasicDetailsMutation({
-        id: 'fbc9e5db-e8a2-40ca-b3cf-7b1b422c96a5',
-      });
-
-    const {
-      first_name,
-      languages,
-      last_name,
-      address,
-      area_of_focus,
-      bio,
-      clinic_address,
-      dob,
-      email,
-      gender,
-      marital_status,
-      profile_image,
-      phone,
-      session_types,
-    } = details;
-    if (!getBasicDetailsError) {
-      let selectedLanguages;
-      if (languages?.length) {
-        selectedLanguages = getSelectOptions(
-          languagesOptionsRef.current,
-          languages
-        );
-      }
-      let selectedSpecializations;
-      if (area_of_focus?.length) {
-        selectedSpecializations = getSelectOptions(
-          specializationOptionsRef.current,
-          area_of_focus
-        );
-      }
-      console.log({ selectedLanguages });
-
-      reset({
+  // TOOD= GetTherapistBasicDetailsResponseType
+  const handleReset = (data?: GetTherapistBasicDetailsResponseType['data']) => {
+    const detailsData = data || oldValuesRef.current;
+    if (detailsData && Object.keys(detailsData).length) {
+      const {
+        first_name,
+        languages,
+        last_name,
+        address,
+        area_of_focus,
+        bio,
+        clinic_address,
+        dob,
+        email,
+        gender,
+        marital_status,
+        profile_image,
+        phone,
+      } = detailsData;
+      const modifiedObj = {
         first_name,
         last_name,
         address,
@@ -173,24 +159,40 @@ const ProfileForm = () => {
         email,
         phone,
         dob: dob ? new Date(dob) : null,
-        languages: selectedLanguages,
-        area_of_focus: selectedSpecializations,
-        gender: gender
-          ? { label: gender, value: gender }
-          : { label: GenderEnum.MALE, value: GenderEnum.MALE },
-        marital_status: marital_status
-          ? { label: marital_status, value: marital_status }
-          : {
-              label: MaritalStatusEnum.SINGLE,
-              value: MaritalStatusEnum.SINGLE,
-            },
-        age: 1,
+        languages,
+        area_of_focus,
+        gender: gender || GenderEnum.MALE,
+        marital_status: marital_status || MaritalStatusEnum.SINGLE,
+        age: dob ? calculateAge(dob) : null,
         profile_image,
-        video_session: session_types.includes(SessionTypeEnum.VIRTUAL),
-        clinic_session: session_types.includes(SessionTypeEnum.CLINIC),
-      });
+        ...(detailsData.session_types &&
+          detailsData.session_types.length && {
+            video_session: detailsData.session_types.includes(
+              SessionTypeEnum.VIRTUAL
+            ),
+            clinic_session: detailsData.session_types.includes(
+              SessionTypeEnum.CLINIC
+            ),
+          }),
+      };
+      reset(modifiedObj);
+      return modifiedObj;
     }
   };
+
+  const fetchBasicDetails = async () => {
+    const { data: details }: GetTherapistBasicDetailsResponseType =
+      await getBasicDetailsMutation({
+        id: 'fbc9e5db-e8a2-40ca-b3cf-7b1b422c96a3',
+      });
+    if (!getBasicDetailsError) {
+      const initialData = handleReset(details);
+      if (initialData) {
+        oldValuesRef.current = initialData;
+      }
+    }
+  };
+  console.log(getValues());
 
   const fetchLanguages = async () => {
     const { data: languages }: GetLanguagesResponseType =
@@ -235,25 +237,109 @@ const ProfileForm = () => {
     fetchData();
   }, []);
 
-  useEffect(() => {
+  useMemo(() => {
     if (formWatchElement.dob) {
-      const dob = new Date(formWatchElement.dob);
-      const today = new Date();
-
-      const age = differenceInYears(today, dob);
-      setValue('age', age);
+      const age = calculateAge(formWatchElement.dob);
+      if (age > 0) {
+        setValue('age', age);
+      }
       console.log({ age });
       console.log({ dob: formWatchElement.dob });
     }
   }, [formWatchElement.dob]);
 
-  const onSubmit = useCallback((data: FormData) => {
-    console.log(data);
-  }, []);
+  useMemo(() => {
+    if (formWatchElement.dob) {
+      const age = calculateAge(formWatchElement.dob);
+      setValue('age', age);
+    }
+  }, [formWatchElement.age]);
+  console.log({ errors });
 
-  const handleReset = useCallback(() => {
-    reset();
-  }, [reset]);
+  const onSubmit = async () => {
+    const vals = getValues();
+    const {
+      address,
+      area_of_focus,
+      bio,
+      clinic_address,
+      clinic_session,
+      dob,
+      email,
+      first_name,
+      gender,
+      languages,
+      last_name,
+      marital_status,
+      phone,
+      profile_image,
+      video_session,
+    } = vals;
+
+    const langs = {
+      new: _.difference(languages, oldValuesRef.current?.languages || []),
+      deleted: _.difference(oldValuesRef.current?.languages || [], languages),
+    };
+
+    const specializations = {
+      new: _.difference(
+        area_of_focus,
+        oldValuesRef.current?.area_of_focus || []
+      ),
+      deleted: _.difference(
+        oldValuesRef.current?.area_of_focus || [],
+        area_of_focus
+      ),
+    };
+    console.log({ video_session, clinic_session });
+
+    const newSessionTypesArr: SessionTypeEnum[] = [];
+    if (video_session) {
+      newSessionTypesArr.push(SessionTypeEnum.VIRTUAL);
+    }
+    if (clinic_session) {
+      newSessionTypesArr.push(SessionTypeEnum.CLINIC);
+    }
+    const oldSessionTypeArr: SessionTypeEnum[] = [];
+    if (oldValuesRef.current?.video_session) {
+      oldSessionTypeArr.push(SessionTypeEnum.VIRTUAL);
+    }
+    if (oldValuesRef.current?.clinic_session) {
+      oldSessionTypeArr.push(SessionTypeEnum.CLINIC);
+    }
+
+    const sessionTypes = {
+      new: _.difference(newSessionTypesArr, oldSessionTypeArr),
+      deleted: _.difference(oldSessionTypeArr, newSessionTypesArr),
+    };
+    await updateBasicDetailsMutation({
+      credentials: {
+        first_name,
+        last_name,
+        address,
+        bio,
+        clinic_address,
+        area_of_focus: specializations,
+        email,
+        dob,
+        gender,
+        marital_status,
+        phone,
+        session_type: sessionTypes,
+        languages: langs,
+        profile_image,
+        // remove
+        user_id: '44dd7afb-4afb-4970-8328-c5927ece244e',
+      },
+      id: 'fbc9e5db-e8a2-40ca-b3cf-7b1b422c96a3',
+    });
+
+    if (!updateBasicDetailsError) {
+      if (oldValuesRef.current?.email !== email) {
+        await logoutMutation();
+      }
+    }
+  };
 
   //   const uploudImagefile = (fileArray)=>{
   //     const formData = new FormData()
@@ -276,7 +362,11 @@ const ProfileForm = () => {
 
   //   }
 
-  console.log(getValues());
+  const onCancel = () => {
+    handleReset();
+  };
+
+  console.log({ errors });
 
   return (
     <>
@@ -381,7 +471,9 @@ const ProfileForm = () => {
                           return (
                             <PhoneField
                               value={field.value}
-                              onChange={field.onChange}
+                              onChange={(formattedValue) => {
+                                field.onChange(formattedValue); // ✅ only formatted number stored
+                              }}
                               label={'Contact Number'}
                               labelClass="block text-sm font-medium text-gray-700 mb-1"
                               isRequired={true}
@@ -414,6 +506,7 @@ const ProfileForm = () => {
                           error={errors.dob?.message}
                           selected={field.value}
                           onChange={(date) => field.onChange(date)}
+                          maxDate={new Date()}
                         />
                       )}
                     />
@@ -440,7 +533,7 @@ const ProfileForm = () => {
                       Age
                     </label>
                     <InputField
-                      type="text"
+                      type="number"
                       placeholder="Enter age"
                       {...register('age')}
                       className={errors.age ? 'border-red-500' : ''}
@@ -503,21 +596,23 @@ const ProfileForm = () => {
                   <div className="flex gap-6">
                     <CheckboxField
                       id="profile-checkbox-videoSessions"
-                      label={SessionTypeEnum.VIRTUAL}
+                      label={SessionTypeLabelEnum.VIRTUAL}
                       {...register('video_session')}
                       labelPlacement={'end'}
-                      name={'profile-checkbox-videoSessions'}
-                      isDefaultChecked
+                      name="video_session"
                     />
 
                     <CheckboxField
                       id="profile-checkbox-atClinic"
-                      label={SessionTypeEnum.CLINIC}
+                      label={SessionTypeLabelEnum.CLINIC}
                       {...register('clinic_session')}
                       labelPlacement={'end'}
-                      name={'profile-checkbox-atClinic'}
-                      isDefaultChecked
+                      name="clinic_session"
                     />
+                    {/* DESIGN IMPROVEMENT*/}
+                    <p className="text-red-800">
+                      {errors.clinic_session?.message}
+                    </p>
                   </div>
                 </div>
 
@@ -571,13 +666,15 @@ const ProfileForm = () => {
                   title="Cancel"
                   className="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50"
                   type="button"
-                  onClick={handleReset}
+                  onClick={onCancel}
+                  isDisabled={!isDirty}
                 />
                 <Button
                   variant="filled"
                   title="Save Changes"
                   className="px-6 py-2 bg-green-700 text-white rounded-md hover:bg-green-800"
                   type="submit"
+                  isLoading={isUpdateBasicDetailsApiPending}
                 />
               </div>
             </form>
@@ -622,8 +719,11 @@ const ProfileForm = () => {
             closeButton={true}
           >
             <FileUpload
-              multiple={true}
-              handelSubmit={(files) => console.log(files)}
+              multiple={false}
+              handelSubmit={(files) => {
+                const selectedFile = files[0]?.file;
+                console.log({ files, selectedFile });
+              }}
               accept={'*/*'}
               className={''}
               NumberOfFileAllowed={2}

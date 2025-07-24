@@ -1,4 +1,3 @@
-import { GenderEnum, MaritalStatusEnum } from '@/enums';
 import * as yup from 'yup';
 
 export const schema = yup.object().shape({
@@ -19,46 +18,36 @@ export const schema = yup.object().shape({
     .label('Email')
     .email('Invalid email address')
     .required('Email is required'),
-  phone: yup.string().label('Phone').nullable(),
+  phone: yup.string().label('Phone').required(),
   dob: yup.date().label('Date of birth').nullable().defined(),
-  gender: yup
-    .object()
-    .shape({
-      label: yup.string().required(),
-      value: yup.string().required(),
-    })
-    .label('Gender')
-    .required(),
-  age: yup.number().label('Age').required(),
-  marital_status: yup
-    .object()
-    .shape({
-      label: yup.string().required(),
-      value: yup.string().required(),
-    })
-    .label('Marital status')
-    .required(),
-  video_session: yup.boolean().nullable().defined(),
-  clinic_session: yup.boolean().nullable().defined(),
-  languages: yup
-    .array()
-    .of(
-      yup.object().shape({
-        label: yup.string().required(),
-        value: yup.string().required(),
-      })
-    )
-    .label('Languages')
-    .min(1)
-    .required(),
+  gender: yup.string().label('Gender').required(),
+  age: yup
+    .number()
+    .label('Age')
+    .required()
+    .min(1, 'Age must be at least 1')
+    .max(120, 'Age must be realistic')
+    // TODO - positive
+    .positive(),
+  marital_status: yup.string().label('Marital status').required(),
+  video_session: yup.boolean().nullable(),
+  clinic_session: yup
+    .boolean()
+    .nullable()
+    .test(
+      'at-least-one',
+      'At least one session type must be selected',
+      function (value) {
+        const { video_session } = this.parent;
+        return value || video_session;
+      }
+    ),
+  languages: yup.array().of(yup.string()).label('Languages'),
+  // .min(1)
+  // .required(),
   area_of_focus: yup
     .array()
-    .of(
-      yup.object().shape({
-        label: yup.string().required(),
-        value: yup.string().required(),
-      })
-    )
+    .of(yup.string())
     .label('Specialization')
     .min(1)
     .required(),
