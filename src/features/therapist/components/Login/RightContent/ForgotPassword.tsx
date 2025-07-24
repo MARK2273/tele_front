@@ -8,7 +8,7 @@ const ForgotPassword = () => {
   return (
     <>
       <div className="flex flex-col gap-30px">
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">Forgot Password</h4>
           <p className="text-base font-normal text-primarygray">
@@ -30,7 +30,7 @@ const ForgotPassword = () => {
             variant="filled"
             title="Send Reset Link"
             className="w-full rounded-10px !font-bold !leading-5"
-            onClick={() => navigate(ROUTES.THERAPISTVERIFICATION.path)}
+            onClick={() => navigate(ROUTES.THERAPIST_VERIFICATION.path)}
           />
         </div>
       </div>
@@ -38,7 +38,7 @@ const ForgotPassword = () => {
         Back to{' '}
         <span
           className="font-bold cursor-pointer"
-          onClick={() => navigate(ROUTES.THERAPISTLOGIN.path)}
+          onClick={() => navigate(ROUTES.THERAPIST_LOGIN.path)}
         >
           Log In
         </span>

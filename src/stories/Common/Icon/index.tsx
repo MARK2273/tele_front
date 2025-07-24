@@ -93,7 +93,7 @@ export type IconNameType =
   | "facebook"
   | "instagram"
   | "arrow"
-  | "logosecondary"
+  | "logo-secondary"
   | "passwordEye"
   | "passwordVisible"
   | "email"
@@ -218,7 +218,7 @@ export const Icon = ({
         return <Instagram {...iconProps} />;
       case 'arrow':
         return <Arrow {...iconProps} />;
-      case 'logosecondary':
+      case 'logo-secondary':
         return <LogoSecondary {...iconProps} />;
       case 'passwordEye':
         return <PasswordEye {...iconProps} />;

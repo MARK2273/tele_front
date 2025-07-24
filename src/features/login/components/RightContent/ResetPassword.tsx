@@ -41,7 +41,7 @@ const ResetPassword = () => {
 
       if (success && data) {
         showToast('Password reset successfully');
-        navigate(ROUTES.PASSWORDCHANGED.path);
+        navigate(ROUTES.PASSWORD_CHANGED.path);
       }
     } catch (error) {
       showToast(error as AxiosError<ErrorResponse>, 'ERROR');
@@ -65,7 +65,7 @@ const ResetPassword = () => {
 
   return (
     <div className="flex flex-col gap-30px">
-      <Icon name="logosecondary" />
+      <Icon name="logo-secondary" />
 
       <div className="flex flex-col gap-2.5">
         <h4 className="text-2xl font-bold text-blackdark">
@@ -78,7 +78,8 @@ const ResetPassword = () => {
 
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
         <PasswordField
-          {...register('newPassword')}
+          name="newPassword"
+          register={register}
           label="New Password"
           placeholder="New Password"
           icon="lock"
@@ -87,7 +88,8 @@ const ResetPassword = () => {
         />
 
         <PasswordField
-          {...register('confirmPassword')}
+          name="confirmPassword"
+          register={register}
           label="Confirm Password"
           placeholder="Confirm Password"
           icon="lock"

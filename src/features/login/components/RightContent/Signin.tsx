@@ -101,7 +101,7 @@ const Signin: React.FC<SignInProps> = () => {
         onSubmit={handleSubmit(handleFormSubmit)}
         className="flex flex-col gap-30px"
       >
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
 
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">
@@ -114,7 +114,8 @@ const Signin: React.FC<SignInProps> = () => {
 
         <div className="flex flex-col gap-4">
           <InputField
-            {...register('email')}
+            name="email"
+            register={register}
             type="email"
             label="Email"
             placeholder="Email"
@@ -125,7 +126,8 @@ const Signin: React.FC<SignInProps> = () => {
           />
 
           <PasswordField
-            {...register('password')}
+            name="password"
+            register={register}
             label="Password"
             placeholder="Password"
             icon="lock"
@@ -136,7 +138,8 @@ const Signin: React.FC<SignInProps> = () => {
 
           <div className="flex items-center justify-between">
             <CheckboxField
-              {...register('rememberMe')}
+              name="rememberMe"
+              register={register}
               id="remember"
               isChecked={rememberMe}
               label="Remember Me"

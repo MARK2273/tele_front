@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, useMemo } from 'react';
 import { Button, Icon } from '@/stories/Common';
 import Otp from '@/stories/Common/Otp/Otp';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useResendOtp, useVerfiyForgotPasswordOtp, useVerifyOtp } from '@/api/auth';
+import { useResendOtp, useVerifyForgotPasswordOtp, useVerifyOtp } from '@/api/auth';
 import { useDispatch } from 'react-redux';
 import { tokenStorage } from '@/api/utils/tokenStorage';
 import { setUser } from '@/redux/ducks/user';
@@ -13,7 +13,7 @@ import type { ErrorResponse } from '../../types';
 
 
 const OTP_LENGTH = 6;
-const RESEND_COOLDOWN = 60;
+const RESEND_COOL_DOWN = 60;
 
 interface LocationState {
   key: string;
@@ -28,7 +28,7 @@ const Verification = () => {
 
   const { mutateAsync: resendOtpMutation, isPending: isResendOtpLoading } = useResendOtp();
   const { mutateAsync: verifyOtpMutation, isPending: isVerifyOtpLoading } = useVerifyOtp();
-  const { mutateAsync: verifyForgotPasswordOtpMutation, isPending: isVerifyForgotPasswordLoading } = useVerfiyForgotPasswordOtp();
+  const { mutateAsync: verifyForgotPasswordOtpMutation, isPending: isVerifyForgotPasswordLoading } = useVerifyForgotPasswordOtp();
 
   const [otpValue, setOtpValue] = useState('');
   const [timeLeft, setTimeLeft] = useState(60);
@@ -36,7 +36,7 @@ const Verification = () => {
 
   const canResend = timeLeft <= 0;
   const isLoading = isVerifyOtpLoading || isVerifyForgotPasswordLoading;
-  const isForgotPassword = state?.key === 'FORGOTPASSWORD';
+  const isForgotPassword = state?.key === 'FORGOT_PASSWORD';
   const isRegister = state?.key === 'REGISTER';
 
   const maskedEmail = () => {
@@ -127,7 +127,7 @@ const Verification = () => {
       const response = await resendOtpMutation({ token: state.token });
 
       if (response.success) {
-        setTimeLeft(RESEND_COOLDOWN);
+        setTimeLeft(RESEND_COOL_DOWN);
         showToast('OTP resent to your email. Please check and verify.');
       }
     } catch (error) {
@@ -156,7 +156,7 @@ const Verification = () => {
   return (
     <>
       <div className="flex flex-col gap-30px">
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
 
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">

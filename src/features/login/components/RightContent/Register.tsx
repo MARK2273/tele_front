@@ -10,7 +10,7 @@ import { yupResolver } from '@hookform/resolvers/yup/src/yup.js';
 import type { AxiosError } from 'axios';
 
 import { registrationSchema } from '../../validationSchema';
-import type { ErrorResponse, regirationfromInterface } from '../../types';
+import type { ErrorResponse, RegistrationFormInterface } from '../../types';
 import type { RegisterCredentials } from '@/api/types';
 import { useRegister } from '@/api/auth';
 import { showToast } from '@/helper';
@@ -20,11 +20,11 @@ const Register = () => {
   const { mutateAsync: registerMutation, isPending: isLoading } = useRegister();
 
   const {
-    register,
+    register: formRegister,
     watch,
     handleSubmit,
     formState: { errors, isSubmitted }
-  } = useForm<regirationfromInterface>({
+  } = useForm<RegistrationFormInterface>({
     mode: 'onSubmit',
     resolver: yupResolver(registrationSchema),
     defaultValues: {
@@ -36,6 +36,7 @@ const Register = () => {
       remember: false,
     },
   });
+
 
   const createPassword = watch('createPassword');
   const remember = watch('remember');
@@ -61,7 +62,7 @@ const Register = () => {
     }
   };
 
-  const handleFormSubmit: SubmitHandler<regirationfromInterface> = async (data) => {
+  const handleFormSubmit: SubmitHandler<RegistrationFormInterface> = async (data) => {
     await registerUser({
       first_name: data.firstName,
       last_name: data.lastName,
@@ -103,7 +104,7 @@ const Register = () => {
   return (
     <>
       <form onSubmit={handleSubmit(handleFormSubmit)} className="flex flex-col gap-30px">
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
 
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">Get Started Now</h4>
@@ -111,11 +112,11 @@ const Register = () => {
             Let's create your account
           </p>
         </div>
-
         <div className="flex flex-col gap-4">
           <div className="flex items-start gap-4">
             <InputField
-              {...register('firstName')}
+              name='firstName'
+              register={formRegister}
               type="text"
               label="First Name"
               icon="user"
@@ -125,7 +126,8 @@ const Register = () => {
               error={errors.firstName?.message}
             />
             <InputField
-              {...register('lastName')}
+              name='lastName'
+              register={formRegister}
               type="text"
               label="Last Name"
               icon="user"
@@ -137,7 +139,8 @@ const Register = () => {
           </div>
 
           <InputField
-            {...register('email')}
+            name='email'
+            register={formRegister}
             type="email"
             label="Email"
             icon="mail"
@@ -147,7 +150,8 @@ const Register = () => {
           />
 
           <PasswordField
-            {...register('createPassword')}
+            name='createPassword'
+            register={formRegister}
             label="Create Password"
             placeholder="Create Password"
             icon="lock"
@@ -156,7 +160,8 @@ const Register = () => {
           />
 
           <PasswordField
-            {...register('confirmPassword')}
+            name='confirmPassword'
+            register={formRegister}
             label="Confirm Password"
             placeholder="Confirm Password"
             icon="lock"
@@ -166,7 +171,8 @@ const Register = () => {
 
           <div className="flex items-center justify-between">
             <CheckboxField
-              {...register('remember')}
+              name='remember'
+              register={formRegister}
               isChecked={remember}
               id="remember"
               label="Remember Me"
@@ -233,6 +239,7 @@ const Register = () => {
         </div>
       </form>
 
+
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
         Already have an Account?{' '}
         <span
@@ -250,3 +257,6 @@ const Register = () => {
 };
 
 export default Register;
+
+
+

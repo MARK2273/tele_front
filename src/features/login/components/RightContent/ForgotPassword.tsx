@@ -8,6 +8,8 @@ import { ROUTES } from '@/constants/routePath';
 import { showToast } from '@/helper';
 import { useForgotPassword } from '@/api/auth';
 import type { ErrorResponse, ForgotPasswordCredentials, ForgotPasswordResponse } from '../../types';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { emailValidationSchema } from '../../validationSchema';
 
 interface ForgotPasswordFormData {
   email: string;
@@ -22,6 +24,7 @@ const ForgotPassword = () => {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<ForgotPasswordFormData>({
+    resolver: yupResolver(emailValidationSchema),
     mode: 'onChange',
     defaultValues: {
       email: '',
@@ -41,7 +44,7 @@ const ForgotPassword = () => {
           state: {
             email: credentials.email,
             token: data.token,
-            key: 'FORGOTPASSWORD'
+            key: 'FORGOT_PASSWORD'
           }
         });
       }
@@ -70,7 +73,7 @@ const ForgotPassword = () => {
         onSubmit={handleSubmit(handleFormSubmit)}
         className="flex flex-col gap-30px"
       >
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
 
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">Forgot Password</h4>
@@ -82,13 +85,8 @@ const ForgotPassword = () => {
 
         <div className="flex flex-col gap-4">
           <InputField
-            {...register('email', {
-              required: 'Email is required',
-              pattern: {
-                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: 'Invalid email address',
-              },
-            })}
+            name="email"
+            register={register}
             type="email"
             label="Email"
             icon="email"

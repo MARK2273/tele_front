@@ -15,9 +15,9 @@ import temp from '../../assets/images/businesswoman-greeting-coworker.png';
 import {
   LANGUAGES,
   GENDER_OPTION,
-  MARTIALSTATUS_OPTION,
-} from '@/constants/CommanConstan';
-import type { FormData } from './types';
+  MARTIAL_STATUS_OPTION,
+} from '@/constants/CommanConstant';
+import type { FormData } from '../types';
 import { schema } from './ProfileValidationSchema';
 import FormSelect from '@/components/common/FormSelect';
 import FileUpload from '@/stories/Common/FileUpload/FileUpload';
@@ -26,7 +26,7 @@ import CustomDatePicker from '@/stories/Common/CustomDatePicker/CustomDatePicker
 import TextArea from '@/stories/Common/Textarea/Textarea';
 
 const ProfileForm = () => {
-  const [isFileUpladeModalOpen, setIsFileUpladeModalOpen] = useState(false);
+  const [isFileUploadModalOpen, setIsFileUploadModalOpen] = useState(false);
 
   const formResolver: Resolver<FormData> = yupResolver(schema);
   const {
@@ -92,26 +92,6 @@ const ProfileForm = () => {
     reset();
   }, [reset]);
 
-  //   const uploudImagefile = (fileArray)=>{
-  //     const formData = new FormData()
-  //      console.log(fileArray)
-  //      if(fileArray.length > 1){
-  //      fileArray.forEach(element => {
-  //        formData.append('file', element)
-  //      });
-
-  //      }else{
-  //  formData.append('file',fileArray[0])
-  //      }
-
-  //      axios.post("",formData,{
-  //       headers: {
-  //         "Content-Type": "multipart/form-data",
-  //       },
-
-  //     })
-
-  //   }
   return (
     <>
       {' '}
@@ -139,7 +119,7 @@ const ProfileForm = () => {
                   title="Upload Image"
                   className="px-3 py-1 bg-green-700 text-white rounded text-sm"
                   type="button"
-                  onClick={() => setIsFileUpladeModalOpen(true)}
+                  onClick={() => setIsFileUploadModalOpen(true)}
                 />
                 <Button
                   variant="none"
@@ -165,35 +145,32 @@ const ProfileForm = () => {
             {/* Name, Email, Phone */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  First Name
-                </label>
                 <InputField
+                  name="firstName"
+                  register={register}
                   type="text"
+                  label="First Name"
                   placeholder="Enter first name"
-                  {...register('firstName')}
                   error={errors.firstName && errors.firstName.message}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Last Name
-                </label>
                 <InputField
+                  name="lastName"
+                  register={register}
                   type="text"
+                  label="Last Name"
                   placeholder="Enter last name"
-                  {...register('lastName')}
                   error={errors.lastName && errors.lastName.message}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Email Address
-                </label>
                 <InputField
+                  name="email"
+                  register={register}
                   type="email"
+                  label="Email Address"
                   placeholder="Enter email address"
-                  {...register('email')}
                   className={errors.email ? 'border-red-500' : ''}
                   error={errors.email && errors.email.message}
                 />
@@ -266,13 +243,12 @@ const ProfileForm = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Age
-                </label>
                 <InputField
+                  name="age"
+                  register={register}
                   type="text"
+                  label="Age"
                   placeholder="Enter age"
-                  {...register('age')}
                   className={errors.age ? 'border-red-500' : ''}
                   error={errors.age && errors.age.message}
                 />
@@ -284,7 +260,7 @@ const ProfileForm = () => {
                 <FormSelect<FormData>
                   name="maritalStatus"
                   control={control}
-                  options={MARTIALSTATUS_OPTION}
+                  options={MARTIAL_STATUS_OPTION}
                   placeholder="Select marital status"
                   error={errors.maritalStatus?.message as FieldErrors<FormData>}
                 />
@@ -333,30 +309,29 @@ const ProfileForm = () => {
                 <CheckboxField
                   id="profile-checkbox-videoSessions"
                   label={'VideoSessions'}
-                  {...register('videoSessions')}
+                  name="videoSessions"
+                  register={register}
                   labelPlacement={'end'}
-                  name={'profile-checkbox-videoSessions'}
                 />
 
                 <CheckboxField
                   id="profile-checkbox-atClinic"
                   label={'AtClinic'}
-                  {...register('atClinic')}
+                  name="atClinic"
+                  register={register}
                   labelPlacement={'end'}
-                  name={'profile-checkbox-atClinic'}
                 />
               </div>
             </div>
 
             {/* Clinic Address */}
             <div className="mb-4 bg-gray-50  rounded-md p-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Clinic Address
-              </label>
               <InputField
+                name="clinicAddress"
+                register={register}
                 type="text"
+                label="Clinic Address"
                 placeholder="Enter clinic address"
-                {...register('clinicAddress')}
                 parentClassName={`${errors.clinicAddress ? 'border-red-500' : ''} !bg-white`}
                 error={errors.clinicAddress && errors.clinicAddress.message}
               />
@@ -365,37 +340,34 @@ const ProfileForm = () => {
             {/* City, State, Country */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  City
-                </label>
                 <InputField
+                  name="city"
+                  register={register}
                   type="text"
+                  label="City"
                   placeholder="Enter city"
-                  {...register('city')}
                   className={errors.city ? 'border-red-500' : ''}
                   error={errors.city && errors.city.message}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  State
-                </label>
                 <InputField
+                  name="state"
+                  register={register}
                   type="text"
+                  label="State"
                   placeholder="Enter state"
-                  {...register('state')}
                   className={errors.state ? 'border-red-500' : ''}
                   error={errors.state && errors.state.message}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Country
-                </label>
                 <InputField
+                  name="country"
+                  register={register}
                   type="text"
+                  label="Country"
                   placeholder="Enter country"
-                  {...register('country')}
                   className={errors.country ? 'border-red-500' : ''}
                   error={errors.country && errors.country.message}
                 />
@@ -404,13 +376,12 @@ const ProfileForm = () => {
 
             {/* Postal Code */}
             <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Postal Code
-              </label>
               <InputField
+                name="postalCode"
+                register={register}
                 type="text"
+                label="Postal Code"
                 placeholder="Enter postal code"
-                {...register('postalCode')}
                 className={errors.postalCode ? '!border-red-500' : ''}
                 error={errors.postalCode && errors.postalCode.message}
               />
@@ -422,7 +393,8 @@ const ProfileForm = () => {
                 Bio
               </label>
               <TextArea
-                {...register('bio')}
+                name="bio"
+                register={register}
                 rows={4}
                 placeholder="Enter your bio (max 500 characters)"
                 className={`w-full px-3 py-2 border-primarylight  border rounded-10px ${errors.bio ? 'border-red-500' : ''}`}
@@ -482,8 +454,8 @@ const ProfileForm = () => {
         </div>
       </Modal> */}
       <Modal
-        isOpen={isFileUpladeModalOpen}
-        onClose={() => setIsFileUpladeModalOpen(false)}
+        isOpen={isFileUploadModalOpen}
+        onClose={() => setIsFileUploadModalOpen(false)}
         title="Upload Profile Image"
         size="sm"
         closeButton={true}

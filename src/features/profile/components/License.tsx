@@ -4,13 +4,13 @@ import { useState } from 'react';
 
 import { dummyData } from './dummyData';
 
-import LongCard from '@/components/common/LongCard';
 import Modal from '@/stories/Common/Modal/Modal';
 import FileUpload from '@/stories/Common/FileUpload/FileUpload';
+import LongCard from '@/stories/Common/LongCard';
 
 const License: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState<String>('');
-  const [isFileUpladeModalOpen, setIsFileUpladeModalOpen] = useState(false);
+  const [isFileUploadModalOpen, setIsFileUploadModalOpen] = useState(false);
 
   return (
     <div className="bg-white w-full rounded-xl p-4">
@@ -22,7 +22,7 @@ const License: React.FC = () => {
           icon={<Plus size={20} />}
           isIconFirst
           className="px-3 py-1.5 rounded-xl"
-          onClick={() => setIsFileUpladeModalOpen(true)}
+          onClick={() => setIsFileUploadModalOpen(true)}
           type="button"
         />
       </div>
@@ -39,8 +39,8 @@ const License: React.FC = () => {
         ))}
       </div>
       <Modal
-        isOpen={isFileUpladeModalOpen}
-        onClose={() => setIsFileUpladeModalOpen(false)}
+        isOpen={isFileUploadModalOpen}
+        onClose={() => setIsFileUploadModalOpen(false)}
         title="Add Licenses"
         size="lg"
         closeButton={true}

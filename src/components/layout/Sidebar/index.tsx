@@ -53,7 +53,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             )}
           >
             <Icon
-              name="logosecondary"
+              name="logo-secondary"
               className="icon-wrapper h-8 min-w-52 whitespace-nowrap"
             />
           </div>

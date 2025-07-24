@@ -85,7 +85,7 @@ export const useVerifyOtp = (
   });
 };
 
-export const useVerfiyForgotPasswordOtp = (
+export const useVerifyForgotPasswordOtp = (
   options?: UseMutationOptions<OTPResponse, AxiosError, { otp: string; token: string }>
 ) => {
   return useMutation({

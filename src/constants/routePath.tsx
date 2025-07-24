@@ -45,14 +45,14 @@ export type RoutesType = {
   | 'REGISTER'
   | 'FORGOT'
   | 'RESETPASSWORD'
-  | 'PASSWORDCHANGED'
+  | 'PASSWORD_CHANGED'
   | 'VERIFICATION'
-  | 'THERAPISTLOGIN'
-  | 'THERAPISTREGISTER'
-  | 'THERAPISTFORGOT'
-  | 'THERAPISTRESETPASSWORD'
-  | 'THERAPISTPASSWORDCHANGED'
-  | 'THERAPISTVERIFICATION'
+  | 'THERAPIST_LOGIN'
+  | 'THERAPIST_REGISTER'
+  | 'THERAPIST_FORGOT'
+  | 'THERAPIST_RESET_PASSWORD'
+  | 'THERAPIST_PASSWORD_CHANGED'
+  | 'THERAPIST_VERIFICATION'
   | 'NOT_FOUND']: {
     path: string;
     headerName?: string;
@@ -90,7 +90,7 @@ export const ROUTES: RoutesType = {
     routeType: 'un-authenticate',
     element: <ResetPassword />,
   },
-  PASSWORDCHANGED: {
+  PASSWORD_CHANGED: {
     path: '/password-changed',
     routeType: 'un-authenticate',
     element: <PasswordChanged />,
@@ -100,32 +100,32 @@ export const ROUTES: RoutesType = {
     routeType: 'un-authenticate',
     element: <Verification />,
   },
-  THERAPISTLOGIN: {
+  THERAPIST_LOGIN: {
     path: '/therapist/login',
     routeType: 'un-authenticate',
     element: <TherapistLogin />,
   },
-  THERAPISTREGISTER: {
+  THERAPIST_REGISTER: {
     path: '/therapist/register',
     routeType: 'un-authenticate',
     element: <TherapistRegister />,
   },
-  THERAPISTFORGOT: {
+  THERAPIST_FORGOT: {
     path: '/therapist/forgot',
     routeType: 'un-authenticate',
     element: <TherapistForgot />,
   },
-  THERAPISTRESETPASSWORD: {
+  THERAPIST_RESET_PASSWORD: {
     path: '/therapist/reset-password',
     routeType: 'un-authenticate',
     element: <TherapistResetPassword />,
   },
-  THERAPISTPASSWORDCHANGED: {
+  THERAPIST_PASSWORD_CHANGED: {
     path: '/therapist/password-changed',
     routeType: 'un-authenticate',
     element: <TherapistPasswordChanged />,
   },
-  THERAPISTVERIFICATION: {
+  THERAPIST_VERIFICATION: {
     path: '/therapist/verification',
     routeType: 'un-authenticate',
     element: <TherapistVerification />,

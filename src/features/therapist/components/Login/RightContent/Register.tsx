@@ -170,7 +170,7 @@ const Register = () => {
   return (
     <>
       <div className="flex flex-col gap-30px">
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
         {activeTab === 'General-Info' && (
           <div className="flex flex-col gap-2.5">
             <h4 className="text-2xl font-bold text-blackdark">
@@ -214,11 +214,10 @@ const Register = () => {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 parentClassName="w-full"
-                className={`w-full py-2.5 !text-base rounded-none border-b-4 border-surface ${
-                  activeTab === tab.id
+                className={`w-full py-2.5 !text-base rounded-none border-b-4 border-surface ${activeTab === tab.id
                     ? 'text-primary !font-bold !border-primary'
                     : 'text-primarygray'
-                }`}
+                  }`}
               ></Button>
             ))}
           </div>
