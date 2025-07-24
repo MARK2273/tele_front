@@ -25,6 +25,7 @@ const TherapistPasswordChanged = React.lazy(
 const TherapistVerification = React.lazy(
   () => import('@/pages/Therapist/Login')
 );
+
 export type RoutesType = {
   [key in
   | 'DEFAULT'
@@ -32,9 +33,14 @@ export type RoutesType = {
   | 'PROFILE'
   | 'APPOINTMENT'
   | 'CLIENT'
+  | 'MY_CLIENT'
   | 'CALENDAR'
   | 'CHAT'
   | 'SETTINGS'
+  | 'TRANSACTION'
+  | 'USER_MANAGEMENT'
+  | 'THERAPIST_MANAGEMENT'
+  | 'MANAGEMENT'
   | 'LOGIN'
   | 'REGISTER'
   | 'FORGOT'
@@ -57,13 +63,6 @@ export type RoutesType = {
     errorElement?: RouteObject['errorElement'];
   };
 };
-// & {
-//   [key in
-//     | 'USER_MANAGEMENT_EDIT_DOCTOR'
-//   ]: {
-//     navigatePath: (id: number | string) => string;
-//   };
-// };
 
 export const ROUTES: RoutesType = {
   DEFAULT: {
@@ -73,62 +72,62 @@ export const ROUTES: RoutesType = {
   },
   LOGIN: {
     path: '/login',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <Login />,
   },
   REGISTER: {
     path: '/register',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <Register />,
   },
   FORGOT: {
     path: '/forgot',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <Forgot />,
   },
   RESETPASSWORD: {
     path: '/reset-password',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <ResetPassword />,
   },
   PASSWORDCHANGED: {
     path: '/password-changed',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <PasswordChanged />,
   },
   VERIFICATION: {
     path: '/verification',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <Verification />,
   },
   THERAPISTLOGIN: {
     path: '/therapist/login',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <TherapistLogin />,
   },
   THERAPISTREGISTER: {
     path: '/therapist/register',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <TherapistRegister />,
   },
   THERAPISTFORGOT: {
     path: '/therapist/forgot',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <TherapistForgot />,
   },
   THERAPISTRESETPASSWORD: {
     path: '/therapist/reset-password',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <TherapistResetPassword />,
   },
   THERAPISTPASSWORDCHANGED: {
     path: '/therapist/password-changed',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <TherapistPasswordChanged />,
   },
   THERAPISTVERIFICATION: {
     path: '/therapist/verification',
-    routeType: 'public',
+    routeType: 'un-authenticate',
     element: <TherapistVerification />,
   },
   PROFILE: {
@@ -154,6 +153,12 @@ export const ROUTES: RoutesType = {
     headerName: 'Client',
     element: <Client />,
   },
+  MY_CLIENT: {
+    path: '/my-client',
+    routeType: 'authenticate',
+    headerName: 'My Client',
+    element: <Client />,
+  },
   CALENDAR: {
     path: '/calendar',
     routeType: 'authenticate',
@@ -171,6 +176,30 @@ export const ROUTES: RoutesType = {
     routeType: 'authenticate',
     headerName: 'Settings',
     element: <>Settings</>,
+  },
+  TRANSACTION: {
+    path: '/transaction',
+    routeType: 'authenticate',
+    headerName: 'Transaction',
+    element: <>Transaction</>,
+  },
+  USER_MANAGEMENT: {
+    path: '/user-management',
+    routeType: 'authenticate',
+    headerName: 'User Management',
+    element: <>User Management</>,
+  },
+  THERAPIST_MANAGEMENT: {
+    path: '/therapist-management',
+    routeType: 'authenticate',
+    headerName: 'Therapist Management',
+    element: <>Therapist Management</>,
+  },
+  MANAGEMENT: {
+    path: '/management',
+    routeType: 'authenticate',
+    headerName: 'Management',
+    element: <>Management</>,
   },
   NOT_FOUND: {
     path: '*',

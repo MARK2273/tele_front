@@ -1,9 +1,11 @@
-import { useState } from 'react';
-import { ROUTES } from '@/constants/routePath';
+import { use, useState } from 'react';
 import { Button, Icon } from '@/stories/Common';
 import { InputField } from '@/stories/Common/Input';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import { useForgotPasswordFlow } from '../../hooks/useForgotPassword';
+import { ROUTES } from '@/constants/routePath';
+
 
 interface ForgotPasswordFormData {
   email: string;
@@ -12,6 +14,7 @@ interface ForgotPasswordFormData {
 const ForgotPassword = () => {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
+  const { forgotPasswordApi } = useForgotPasswordFlow();
 
   const {
     register,
@@ -27,9 +30,7 @@ const ForgotPassword = () => {
   const handleFormSubmit: SubmitHandler<ForgotPasswordFormData> = async (data) => {
     setIsLoading(true);
     try {
-      console.log('Sending reset link to:', data.email);
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      navigate(ROUTES.VERIFICATION.path);
+      forgotPasswordApi({ email: data.email })
     } catch (error) {
       console.error('Error sending reset link:', error);
     } finally {
@@ -38,7 +39,7 @@ const ForgotPassword = () => {
   };
 
   const handleBackToLogin = (): void => {
-    navigate('/signin');
+    navigate(ROUTES.LOGIN.path);
   };
 
   return (

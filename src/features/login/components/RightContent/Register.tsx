@@ -9,35 +9,40 @@ import { useNavigate } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup/src/yup.js';
 import { registrationSchema } from '../../validationSchema';
 import type { regirationfromInterface } from '../../types';
-
-
+import { useAuth } from '../../hooks';
 
 
 const Register = () => {
-
   const navigate = useNavigate();
-  const {
-    watch,
-    register,
-    handleSubmit,
-    formState: { touchedFields, errors }
+  const { register: registerUser, isRegisterLoading } = useAuth(); // Renamed to avoid conflict
 
+  const {
+    register,
+    watch,
+    handleSubmit,
+    formState: { errors ,isSubmitted }
   } = useForm<regirationfromInterface>({
-    mode: 'onChange',
+    mode: 'onSubmit',
     resolver: yupResolver(registrationSchema),
     defaultValues: {
       firstName: '',
       lastName: '',
+      email: '',
       createPassword: '',
       confirmPassword: '',
       remember: false,
     },
   });
 
-  const handleFormSubmit = (data: regirationfromInterface) => {
-
+  const handleFormSubmit = async (data: regirationfromInterface) => {
+    await registerUser({
+      first_name: data.firstName,
+      last_name: data.lastName,
+      email: data.email,
+      password: data.createPassword,
+      role: 'client',
+    })
   };
-
 
   const handleGoogleRegister = (): void => {
     console.log('Google login clicked');
@@ -47,7 +52,7 @@ const Register = () => {
     console.log('Facebook login clicked');
   };
 
-  const createPassword = watch('createPassword')
+  const createPassword = watch('createPassword');
 
   return (
     <>
@@ -56,11 +61,11 @@ const Register = () => {
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">Get Started Now</h4>
           <p className="text-base font-normal text-primarygray">
-            Let’s create your account
+            Let's create your account
           </p>
         </div>
         <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-4">
+          <div className="flex items-start gap-4">
             <InputField
               {...register('firstName')}
               type="text"
@@ -82,13 +87,25 @@ const Register = () => {
               error={errors.lastName?.message}
             />
           </div>
+
+          {/* Added Email Field */}
+          <InputField
+            {...register('email')}
+            type="email"
+            label="Email"
+            icon="mail"
+            iconFirst
+            placeholder="Enter your email"
+            error={errors.email?.message}
+          />
+
           <PasswordField
             {...register('createPassword')}
             label="Create Password"
             placeholder="Create Password"
             icon="lock"
-            error={errors.createPassword?.message}
             iconFirst
+            error={isSubmitted&& createPassword.length <1 ? 'Password is required':''}
           />
           <PasswordField
             {...register('confirmPassword')}
@@ -107,14 +124,13 @@ const Register = () => {
               labelClass="whitespace-nowrap"
             />
             <Button
-
               variant="none"
               title="Forgot Password?"
               className="font-bold text-primary !p-0"
               onClick={() => navigate(ROUTES.FORGOT.path)}
             />
           </div>
-          <div className={`${touchedFields.createPassword ? '!h-[130px]' : ' '} h-[0px] overflow-hidden transition-all ease-in-out duration-100`}>
+          <div className={`${createPassword.length>0 ? '!h-[130px]' : ' '} h-[0px] overflow-hidden transition-all ease-in-out duration-100`}>
             <PasswordChecker password={createPassword} />
           </div>
         </div>
@@ -122,7 +138,9 @@ const Register = () => {
           <Button
             variant="filled"
             type='submit'
-            title="Sign Up"
+            title={isRegisterLoading ? 'Signing Up...' : 'Sign Up'}
+            isLoading={isRegisterLoading}
+            isDisabled={isRegisterLoading}
             className="w-full rounded-10px !font-bold !leading-5"
           />
           <div className="relative">
@@ -138,6 +156,7 @@ const Register = () => {
               icon={<Icon name="google" />}
               isIconFirst
               type='button'
+              onClick={handleGoogleRegister}
               parentClassName="w-2/4"
               className="w-full border border-solid border-primarylight rounded-10px !leading-5"
             />
@@ -147,16 +166,19 @@ const Register = () => {
               title="Facebook"
               icon={<Icon name="facebooklogo" />}
               isIconFirst
+              onClick={handleFacebookRegister}
               parentClassName="w-2/4"
               className="w-full border border-solid border-primarylight rounded-10px !leading-5"
             />
           </div>
         </div>
-      </form >
+      </form>
 
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
         Already have an Account?{' '}
-        <span className="font-bold cursor-pointer">Sign In</span>
+        <span className="font-bold cursor-pointer" onClick={() => navigate(ROUTES.LOGIN.path)}>
+          Sign In
+        </span>
       </p>
     </>
   );

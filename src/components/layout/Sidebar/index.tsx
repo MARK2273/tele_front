@@ -1,33 +1,35 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { ROUTES } from '@/constants/routePath';
-import { Icon, type IconNameType } from '@/stories/Common';
+import { useSelector } from 'react-redux';
+import { Icon } from '@/stories/Common';
+import { currentUser } from '@/redux/ducks/user';
+import { getMenuItemsByRole } from '@/config/sidebarConfig';
 import clsx from 'clsx';
+import { useAuth } from '@/features/login';
 
 interface SidebarProps {
   toggleSidebar: () => void;
   isSidebarOpen: boolean;
 }
 
-const menuItems: { icon: IconNameType; label: string; path: string }[] = [
-  { icon: 'dashboard', label: 'Dashboard', path: ROUTES.DASHBOARD.path },
-  { icon: 'appointment', label: 'Appointment', path: ROUTES.APPOINTMENT.path },
-  { icon: 'client', label: 'Client', path: ROUTES.CLIENT.path },
-  { icon: 'calendar', label: 'Calendar', path: ROUTES.CALENDAR.path },
-  { icon: 'chat', label: 'Chat', path: ROUTES.CHAT.path },
-  { icon: 'settings', label: 'Settings', path: ROUTES.SETTINGS.path },
-];
-
 const Sidebar: React.FC<SidebarProps> = ({
   toggleSidebar,
   isSidebarOpen = window.innerWidth >= 1200,
 }) => {
+  const { logout } = useAuth();
   const location = useLocation();
+  const user = useSelector(currentUser);
+  const userRole = user.role?.toLowerCase() || 'client';
+  const menuItems = getMenuItemsByRole(userRole);
 
   const containerWidthClass = isSidebarOpen ? 'w-270px' : 'w-16';
   const sidebarTextVisibility = isSidebarOpen
     ? 'w-full'
     : 'w-0 overflow-hidden';
   const justifyIfClosed = !isSidebarOpen ? 'justify-center' : '';
+
+  const handleLogout = () => {
+    logout();
+  }
 
   return (
     <div
@@ -147,6 +149,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           </span>
         </li>
         <li
+          onClick={handleLogout}
           className={clsx(
             'flex items-center px-4 py-3 text-base font-medium rounded-lg transition-all duration-300 ease-in-out cursor-pointer text-red bg-redlight hover:bg-red hover:text-white whitespace-nowrap',
             justifyIfClosed,

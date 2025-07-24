@@ -1,17 +1,41 @@
-import { useState, useEffect } from 'react';
-import { ROUTES } from '@/constants/routePath';
+import { useState } from 'react';
 import { Button, Icon } from '@/stories/Common';
 import Otp from '@/stories/Common/Otp/Otp';
-import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { useAuth } from '../../hooks';
+import { useForgotPasswordFlow } from '../../hooks/useForgotPassword';
+import { useResendOtpFlow } from '../../hooks/useResendOtp';
 
 const Verification = () => {
-  const navigate = useNavigate();
+  const { handleResendOtp, formattedTimeLeft, isTimerActive } = useResendOtpFlow()
+  const { state } = useLocation();
+  const { verifyOtp: verifyForgotPassword, isVerifiingOtp: isverifiingForgotPassword } = useForgotPasswordFlow()
+  const { verifyOtp, isVerifiingOtp } = useAuth()
   const [otpValue, setOtpValue] = useState('');
-  const [isOtpValid, setIsOtpValid] = useState(true);
 
-  useEffect(() => {
 
-  }, [otpValue])
+  const handleVerifyCode = () => {
+    if (otpValue.length === 6 && state.key == 'FORGOTPASSWORD') {
+      verifyForgotPassword({
+        token: state.token,
+        otp: otpValue
+      })
+    } else {
+      verifyOtp({
+        token: state.token,
+        otp: otpValue
+      })
+    }
+  }
+
+  const onClickHandleResendOtp = () => {
+    handleResendOtp(
+      state.token
+    )
+  }
+
+
+
   return (
     <>
       <div className="flex flex-col gap-30px">
@@ -21,13 +45,14 @@ const Verification = () => {
             Two-step Authentication
           </h4>
           <p className="text-base font-normal text-primarygray">
-            Please enter the OTP to verify your account. A Code has been sent to
-            <span>r*****************8@gmail.com</span>
+            Please enter the OTP to verify your account. A Code has been sent to {" "}
+            <span>{state.email.replace(/(.)(.*)(.@)/, (_: string, first: string, middle: string, at: string) => first + '*'.repeat(middle.length) + at)}</span>
+
           </p>
         </div>
         <Otp
           length={6}
-          isValid={isOtpValid}
+          isValid={true}
           setValue={
             setOtpValue
           }
@@ -36,14 +61,27 @@ const Verification = () => {
           <Button
             variant="filled"
             title="Verify Code"
+            isLoading={isVerifiingOtp || isverifiingForgotPassword}
+            isDisabled={isVerifiingOtp || isverifiingForgotPassword}
             className="w-full rounded-10px !font-bold !leading-5"
-            onClick={() => navigate(ROUTES.RESETPASSWORD.path)}
+            onClick={handleVerifyCode}
           />
         </div>
       </div>
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
-        Didn't get the code?{' '}
-        <span className="font-bold cursor-pointer">Resend Code</span>
+        Didn’t receive the code?{' '}
+        {!isTimerActive ? (
+          <span
+            onClick={onClickHandleResendOtp}
+            className="font-bold cursor-pointer text-primary"
+          >
+            Resend Code
+          </span>
+        ) : (
+          <span className="font-semibold text-gray-500">
+            Resend in {formattedTimeLeft}
+          </span>
+        )}
       </p>
     </>
   );

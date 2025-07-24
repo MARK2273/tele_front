@@ -64,6 +64,12 @@ import Message from "@/assets/svg/Message.svg?react";
 import Leaf from "@/assets/svg/Leaf.svg?react";
 import HappyEmoji from "@/assets/svg/HappyEmoji.svg?react";
 import LinearDailyMood from "@/assets/svg/LinearDailyMood.svg?react";
+import ArcheryBoard from "@/assets/svg/ArcheryBoard.svg?react";
+import CursorPointer from "@/assets/svg/CursorPointer.svg?react";
+import Play from "@/assets/svg/Play.svg?react";
+import Pause from "@/assets/svg/Pause.svg?react";
+import Stop from "@/assets/svg/Stop.svg?react";
+import Location from "@/assets/svg/Location.svg?react";
 
 export type IconNameType =
   | "notification"
@@ -128,7 +134,13 @@ export type IconNameType =
   | "message"
   | "leaf"
   | "happyemoji"
-  | "lineardailymood";
+  | "lineardailymood"
+  | "archeryboard"
+  | "cursorpointer"
+  | "play"
+  | "pause"
+  | "stop"
+  | "location";
 
 type IconProps = {
   name: IconNameType;
@@ -290,6 +302,18 @@ export const Icon = ({
         return <HappyEmoji {...iconProps} />;
       case "lineardailymood":
         return <LinearDailyMood {...iconProps} />;
+      case "archeryboard":
+        return <ArcheryBoard {...iconProps} />;
+      case "cursorpointer":
+        return <CursorPointer {...iconProps} />;
+      case "play":
+        return <Play {...iconProps} />;
+      case "pause":
+        return <Pause {...iconProps} />;
+      case "stop":
+        return <Stop {...iconProps} />;
+      case "location":
+        return <Location {...iconProps} />;
       default:
         return null;
     }
