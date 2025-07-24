@@ -148,7 +148,7 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
                         inputMode="text"
                         pattern="[0-9]*"
                         maxLength={1}
-                        inputClass={`text-center border-surface text-xl !w-[50px] ${!isValid ? 'border-red-500' : ''}`}
+                        inputClass={`text-center text-xl !w-[50px] ${!isValid ? 'border-red-500' : ''}`}
                         autoComplete="one-time-code"
 
                     />

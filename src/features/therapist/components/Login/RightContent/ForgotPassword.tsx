@@ -22,6 +22,7 @@ const ForgotPassword = () => {
             label="Email"
             icon="email"
             iconFirst
+            inputClass='!border-primarylight'
             placeholder="Email"
           />
         </div>

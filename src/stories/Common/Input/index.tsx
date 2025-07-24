@@ -79,7 +79,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
             onChange={onChange}
             {...otherProps}
             className={clsx(
-              'w-full p-3.5 border border-solid border-primarylight rounded-10px text-sm text-blackdark placeholder:text-primarygray focus:outline-1 focus:outline-primary transition-all ease-in-out duration-300',
+              'w-full p-3.5 border border-solid border-surface rounded-10px text-sm text-blackdark placeholder:text-primarygray focus:outline-1 focus:outline-primary transition-all ease-in-out duration-300',
               iconFirst ? 'pl-11' : '',
               inputClass,
               {

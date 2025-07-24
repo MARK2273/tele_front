@@ -21,27 +21,27 @@ const Verification = () => {
         <div className="flex items-center gap-6">
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
         </div>
         <div className="flex flex-col gap-4">

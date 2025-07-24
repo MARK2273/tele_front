@@ -27,7 +27,7 @@ export const PasswordField = (props: Omit<PasswordFieldProps, 'type'>) => {
         {...restProps}
         type={show ? 'text' : 'password'}
         autoComplete={props.autoComplete || 'new-password'}
-        inputClass={props.inputClass}
+        inputClass={clsx(props.inputClass, '!border-primarylight')}
         className="relative"
         showErrorMessage={false}
       />

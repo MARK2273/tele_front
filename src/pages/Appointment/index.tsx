@@ -4,12 +4,14 @@ import { dummyappointments } from "@/features/appointment/data/dummyData";
 import clsx from "clsx";
 import { useState } from "react";
 import appointmentManagement from "@/features/appointment/hooks";
-import Modal from "@/stories/Common/Modal/Modal";
+import AppointmentDetailsModal from "@/features/appointment/component/AppointmentDetailsModal";
+import { ROUTES } from "@/constants/routePath";
+import { useNavigate } from "react-router-dom";
 
 const Appointment = () => {
 
   const [isVisible, setIsVisible] = useState(false);
-  const { columns, openAppointmentDetailModal, setOpenAppointmentDetailModal, toggleAppointmentDetailModal } = appointmentManagement();
+  const { columns, openAppointmentDetailModal, setOpenAppointmentDetailModal } = appointmentManagement();
 
   const handleToggle = () => {
     setIsVisible((prev) => !prev);
@@ -23,6 +25,7 @@ const Appointment = () => {
     { label: "Completed", count: 9 },
     { label: "Cancelled", count: 3 },
   ];
+  const navigate = useNavigate();
 
   return (
     <>
@@ -30,12 +33,14 @@ const Appointment = () => {
         <div className="flex items-center flex-wrap gap-5 mb-5">
           <h3 className="text-lg font-bold leading-6 text-blackdark">My Appointments</h3>
           <div className='relative w-full sm:w-360px ml-auto'>
-            <InputField type='Search' placeholder='Search' icon='search' iconFirst iconClassName='text-primarygray' inputClass='border-surface' />
+            <InputField type='Search' placeholder='Search' icon='search' iconFirst iconClassName='text-primarygray' />
           </div>
           <div className='relative'>
-            <Button variant='none' title='Filter By' icon={
-              <Icon name='dropdownArrow' />
-            } className='rounded-lg border-primary border border-solid py-4 px-6'
+            <Button variant='none' title='Filter By'
+              icon={
+                <Icon name='dropdownArrow' />
+              }
+              className='rounded-lg border-primary border border-solid py-4 px-6'
               onClick={handleToggle}
             />
             {isVisible && (
@@ -50,6 +55,7 @@ const Appointment = () => {
             }
             isIconFirst
             className="rounded-lg"
+            onClick={() => navigate(ROUTES.BOOK_APPOINTMENT.path)}
           />
         </div>
         <div className="bg-Gray p-1.5 rounded-10px inline-flex items-center gap-2.5 mb-5" >
@@ -72,21 +78,14 @@ const Appointment = () => {
       </div>
 
 
-      {openAppointmentDetailModal &&
-        <Modal
-          title={'Appointment Detail'}
-          className={''}
-          parentClassName={''}
-          size={'sm'}
+      {openAppointmentDetailModal && (
+        <AppointmentDetailsModal
           isOpen={openAppointmentDetailModal}
           onClose={() => setOpenAppointmentDetailModal(false)}
           closeButton={true}
-        >
-          <div>
-            Content
-          </div>
-        </Modal>}
-
+        />
+      )
+      }
     </>
 
   );

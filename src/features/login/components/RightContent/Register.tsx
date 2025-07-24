@@ -20,7 +20,7 @@ const Register = () => {
     register,
     watch,
     handleSubmit,
-    formState: { errors ,isSubmitted }
+    formState: { errors, isSubmitted }
   } = useForm<regirationfromInterface>({
     mode: 'onSubmit',
     resolver: yupResolver(registrationSchema),
@@ -72,6 +72,7 @@ const Register = () => {
               label="First Name"
               icon="user"
               iconFirst
+              inputClass='!border-primarylight'
               placeholder="First Name"
               parentClassName="w-2/4"
               error={errors.firstName?.message}
@@ -82,6 +83,7 @@ const Register = () => {
               label="Last Name"
               icon="user"
               iconFirst
+              inputClass='!border-primarylight'
               placeholder="Last Name"
               parentClassName="w-2/4"
               error={errors.lastName?.message}
@@ -95,6 +97,7 @@ const Register = () => {
             label="Email"
             icon="mail"
             iconFirst
+            inputClass='!border-primarylight'
             placeholder="Enter your email"
             error={errors.email?.message}
           />
@@ -105,7 +108,7 @@ const Register = () => {
             placeholder="Create Password"
             icon="lock"
             iconFirst
-            error={isSubmitted&& createPassword.length <1 ? 'Password is required':''}
+            error={isSubmitted && createPassword.length < 1 ? 'Password is required' : ''}
           />
           <PasswordField
             {...register('confirmPassword')}
@@ -130,7 +133,7 @@ const Register = () => {
               onClick={() => navigate(ROUTES.FORGOT.path)}
             />
           </div>
-          <div className={`${createPassword.length>0 ? '!h-[130px]' : ' '} h-[0px] overflow-hidden transition-all ease-in-out duration-100`}>
+          <div className={`${createPassword.length > 0 ? '!h-[130px]' : ' '} h-[0px] overflow-hidden transition-all ease-in-out duration-100`}>
             <PasswordChecker password={createPassword} />
           </div>
         </div>

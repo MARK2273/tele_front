@@ -72,6 +72,7 @@ const ForgotPassword = () => {
             placeholder="Email"
             error={errors.email?.message}
             autoComplete="email"
+            inputClass='!border-primarylight'
           />
         </div>
         <div className="flex flex-col gap-4">
