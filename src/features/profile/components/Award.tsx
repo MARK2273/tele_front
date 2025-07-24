@@ -1,20 +1,18 @@
 import { Button } from '@/stories/Common';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
-
 import { dummyAwardsData } from './dummyData';
-
-import LongCard from '@/components/common/LongCard';
 import Modal from '@/stories/Common/Modal/Modal';
-import AwardLogo from '../../assets/svg/Awards.svg';
+import AwardLogo from '../../../assets/svg/Awards.svg';
 import { useForm, type FieldErrors, type Resolver } from 'react-hook-form';
 import type { FormDataAwards } from './types';
 import { InputField } from '@/stories/Common/Input';
 import FormSelect from '@/components/common/FormSelect';
-import { MONTHS, YEARS } from '@/constants/CommanConstan';
+import { MONTHS, YEARS } from '@/constants/CommanConstant';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { awardSchema } from './ProfileValidationSchema';
 import TextArea from '@/stories/Common/Textarea/Textarea';
+import LongCard from '@/stories/Common/LongCard';
 
 const Awards: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState<String>('');
@@ -42,7 +40,6 @@ const Awards: React.FC = () => {
   });
 
   const onSubmit = (data: FormDataAwards) => {
-    // Handle form submission (e.g., API call to save experience)
     console.log(data);
     setIsModalOpen('');
     reset();
@@ -84,37 +81,34 @@ const Awards: React.FC = () => {
       >
         <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Award Name
-            </label>
             <InputField
+              name="awardName"
+              register={register}
+              label='Award Name'
               type="text"
               placeholder="Enter Award Name"
-              {...register('awardName', { required: 'Award name is required' })}
               error={errors.awardName?.message}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Associated with
-            </label>
             <InputField
+              name="associatedWith"
+              register={register}
+              label="Associated with"
               type="text"
               placeholder="Enter associated field"
-              {...register('associatedWith')}
               error={errors.associatedWith?.message}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Issuer
-            </label>
             <InputField
+              name="issuer"
+              label="Issuer"
+              register={register}
               type="text"
               placeholder="Enter issuer name"
-              {...register('issuer')}
               error={errors.issuer?.message}
             />
           </div>
@@ -154,7 +148,8 @@ const Awards: React.FC = () => {
               Description
             </label>
             <TextArea
-              {...register('description')}
+              name="description"
+              register={register}
               rows={4}
               placeholder="Enter description (max 500 characters)"
               className={`w-full px-3 py-2 border-primarylight focus:outline-0  border rounded-10px ${errors.description ? 'border-red-500' : ''}`}

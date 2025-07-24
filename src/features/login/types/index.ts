@@ -52,7 +52,7 @@ export interface RefreshTokenResponse {
 }
 
 
-export interface regirationfromInterface {
+export interface RegistrationFormInterface {
   firstName: string;
   lastName: string;
   email: string;

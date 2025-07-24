@@ -2,17 +2,16 @@ import { Icon } from '@/stories/Common';
 import { Image } from '@/stories/Common';
 import { ROUTES } from '@/constants/routePath';
 import { currentUser } from '@/redux/ducks/user';
-import { useEffect, useRef, useState, type PropsWithChildren } from 'react';
+import { useEffect, useRef, useState, } from 'react';
 import { useSelector } from 'react-redux';
 import { matchPath, useLocation, useNavigate } from 'react-router-dom';
 import Switch from '@/stories/Common/Switch';
-import { tokenStorage } from '@/api/utils/tokenStorage';
-import { useAuth } from '@/features/login';
 
-const Header: React.FC<PropsWithChildren> = () => {
+interface Header { logout: () => void }
+
+const Header: React.FC<Header> = ({ logout }: Header) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { logout } = useAuth()
   const user = useSelector(currentUser);
   const routeData = Object.values(ROUTES).find((route) =>
     matchPath(route.path, location.pathname)

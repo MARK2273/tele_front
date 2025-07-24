@@ -4,24 +4,27 @@ import CheckboxField from '@/stories/Common/CheckBox';
 import { InputField } from '@/stories/Common/Input';
 import PasswordChecker from '@/stories/Common/PasswordChecker/PaswordChecker';
 import PasswordField from '@/stories/Common/PasswordField';
-import { useForm } from 'react-hook-form';
+import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup/src/yup.js';
-import { registrationSchema } from '../../validationSchema';
-import type { regirationfromInterface } from '../../types';
-import { useAuth } from '../../hooks';
+import type { AxiosError } from 'axios';
 
+import { registrationSchema } from '../../validationSchema';
+import type { ErrorResponse, RegistrationFormInterface } from '../../types';
+import type { RegisterCredentials } from '@/api/types';
+import { useRegister } from '@/api/auth';
+import { showToast } from '@/helper';
 
 const Register = () => {
   const navigate = useNavigate();
-  const { register: registerUser, isRegisterLoading } = useAuth(); // Renamed to avoid conflict
+  const { mutateAsync: registerMutation, isPending: isLoading } = useRegister();
 
   const {
-    register,
+    register: formRegister,
     watch,
     handleSubmit,
-    formState: { errors ,isSubmitted }
-  } = useForm<regirationfromInterface>({
+    formState: { errors, isSubmitted }
+  } = useForm<RegistrationFormInterface>({
     mode: 'onSubmit',
     resolver: yupResolver(registrationSchema),
     defaultValues: {
@@ -34,30 +37,75 @@ const Register = () => {
     },
   });
 
-  const handleFormSubmit = async (data: regirationfromInterface) => {
+
+  const createPassword = watch('createPassword');
+  const remember = watch('remember');
+  const hasPassword = createPassword.length > 0;
+
+  const registerUser = async (credentials: RegisterCredentials): Promise<void> => {
+    try {
+      const response = await registerMutation(credentials);
+      const { success, data } = response;
+
+      if (success && data) {
+        showToast("A verification OTP has been sent to your registered email address.");
+        navigate(ROUTES.VERIFICATION.path, {
+          state: {
+            email: credentials.email,
+            token: data.token,
+            key: 'REGISTER'
+          }
+        });
+      }
+    } catch (error) {
+      showToast(error as AxiosError<ErrorResponse>, 'ERROR');
+    }
+  };
+
+  const handleFormSubmit: SubmitHandler<RegistrationFormInterface> = async (data) => {
     await registerUser({
       first_name: data.firstName,
       last_name: data.lastName,
       email: data.email,
       password: data.createPassword,
       role: 'client',
-    })
+    });
   };
 
   const handleGoogleRegister = (): void => {
-    console.log('Google login clicked');
+    console.log('Google register clicked');
   };
 
   const handleFacebookRegister = (): void => {
-    console.log('Facebook login clicked');
+    console.log('Facebook register clicked');
   };
 
-  const createPassword = watch('createPassword');
+  const handleForgotPassword = (): void => {
+    navigate(ROUTES.FORGOT.path);
+  };
+
+  const handleSignInClick = (): void => {
+    navigate(ROUTES.LOGIN.path);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent): void => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      handleSignInClick();
+    }
+  };
+
+  const getPasswordError = (): string => {
+    if (isSubmitted && createPassword.length < 1) {
+      return 'Password is required';
+    }
+    return '';
+  };
 
   return (
     <>
       <form onSubmit={handleSubmit(handleFormSubmit)} className="flex flex-col gap-30px">
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
+
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">Get Started Now</h4>
           <p className="text-base font-normal text-primarygray">
@@ -67,101 +115,120 @@ const Register = () => {
         <div className="flex flex-col gap-4">
           <div className="flex items-start gap-4">
             <InputField
-              {...register('firstName')}
+              name='firstName'
+              register={formRegister}
               type="text"
               label="First Name"
               icon="user"
               iconFirst
+              inputClass='!border-primarylight'
               placeholder="First Name"
               parentClassName="w-2/4"
               error={errors.firstName?.message}
             />
             <InputField
-              {...register('lastName')}
+              name='lastName'
+              register={formRegister}
               type="text"
               label="Last Name"
               icon="user"
               iconFirst
+              inputClass='!border-primarylight'
               placeholder="Last Name"
               parentClassName="w-2/4"
               error={errors.lastName?.message}
             />
           </div>
 
-          {/* Added Email Field */}
           <InputField
-            {...register('email')}
+            name='email'
+            register={formRegister}
             type="email"
             label="Email"
             icon="mail"
             iconFirst
+            inputClass='!border-primarylight'
             placeholder="Enter your email"
             error={errors.email?.message}
           />
 
           <PasswordField
-            {...register('createPassword')}
+            name='createPassword'
+            register={formRegister}
             label="Create Password"
             placeholder="Create Password"
             icon="lock"
             iconFirst
-            error={isSubmitted&& createPassword.length <1 ? 'Password is required':''}
+            error={getPasswordError()}
           />
+
           <PasswordField
-            {...register('confirmPassword')}
+            name='confirmPassword'
+            register={formRegister}
             label="Confirm Password"
             placeholder="Confirm Password"
             icon="lock"
-            error={errors.confirmPassword?.message}
             iconFirst
+            error={errors.confirmPassword?.message}
           />
+
           <div className="flex items-center justify-between">
             <CheckboxField
-              {...register('remember')}
-              isChecked={watch('remember')}
+              name='remember'
+              register={formRegister}
+              isChecked={remember}
               id="remember"
               label="Remember Me"
               labelClass="whitespace-nowrap"
             />
             <Button
+              type="button"
               variant="none"
               title="Forgot Password?"
               className="font-bold text-primary !p-0"
-              onClick={() => navigate(ROUTES.FORGOT.path)}
+              onClick={handleForgotPassword}
             />
           </div>
-          <div className={`${createPassword.length>0 ? '!h-[130px]' : ' '} h-[0px] overflow-hidden transition-all ease-in-out duration-100`}>
+
+          <div
+            className={`${hasPassword ? '!h-[130px]' : 'h-[0px]'
+              } overflow-hidden transition-all ease-in-out duration-100`}
+          >
             <PasswordChecker password={createPassword} />
           </div>
         </div>
+
         <div className="flex flex-col gap-4">
           <Button
+            type="submit"
             variant="filled"
-            type='submit'
-            title={isRegisterLoading ? 'Signing Up...' : 'Sign Up'}
-            isLoading={isRegisterLoading}
-            isDisabled={isRegisterLoading}
+            title={isLoading ? 'Signing Up...' : 'Sign Up'}
+            isLoading={isLoading}
+            isDisabled={isLoading}
             className="w-full rounded-10px !font-bold !leading-5"
           />
+
           <div className="relative">
-            <div className="h-1px bg-primarylight w-full my-2.5"></div>
+            <div className="h-1px bg-primarylight w-full my-2.5" />
             <div className="absolute left-2/4 -translate-x-2/4 bg-white rounded-full px-3.5 -top-0.5">
               <span className="text-xl leading-4">or</span>
             </div>
           </div>
+
           <div className="flex items-center justify-between gap-4">
             <Button
+              type="button"
               variant="none"
               title="Google"
               icon={<Icon name="google" />}
               isIconFirst
-              type='button'
               onClick={handleGoogleRegister}
               parentClassName="w-2/4"
               className="w-full border border-solid border-primarylight rounded-10px !leading-5"
+              isDisabled={isLoading}
             />
             <Button
-              type='button'
+              type="button"
               variant="none"
               title="Facebook"
               icon={<Icon name="facebooklogo" />}
@@ -169,14 +236,22 @@ const Register = () => {
               onClick={handleFacebookRegister}
               parentClassName="w-2/4"
               className="w-full border border-solid border-primarylight rounded-10px !leading-5"
+              isDisabled={isLoading}
             />
           </div>
         </div>
       </form>
 
+
       <p className="text-center mt-6 text-blackdark text-sm font-normal">
         Already have an Account?{' '}
-        <span className="font-bold cursor-pointer" onClick={() => navigate(ROUTES.LOGIN.path)}>
+        <span
+          className="font-bold cursor-pointer hover:underline"
+          onClick={handleSignInClick}
+          onKeyDown={handleKeyDown}
+          role="button"
+          tabIndex={0}
+        >
           Sign In
         </span>
       </p>
@@ -185,3 +260,6 @@ const Register = () => {
 };
 
 export default Register;
+
+
+

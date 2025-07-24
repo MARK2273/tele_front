@@ -6,6 +6,7 @@ import {
   type InputHTMLAttributes,
 } from 'react';
 import Icon, { type IconNameType } from '@/stories/Common/Icon';
+import type { UseFormRegister } from 'react-hook-form';
 
 export interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   onChange?: ChangeEventHandler<HTMLInputElement>;
@@ -26,6 +27,9 @@ export interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   iconClassName?: string;
   iconFirst?: boolean;
   showErrorMessage?: boolean;
+  name?: string;
+  register?: UseFormRegister<HTMLInputElement>
+
 }
 
 export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
@@ -37,6 +41,8 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
       label,
       labelClass,
       isRequired,
+      register,
+      name,
       icon,
       onIconClick,
       inputClass,
@@ -54,6 +60,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
     },
     ref
   ) {
+
     return (
       <div className={clsx('relative', parentClassName)}>
         {label && (
@@ -75,11 +82,11 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
             placeholder={placeholder}
             value={value}
             autoComplete={autoComplete}
-
+            {...((register && name) ? register(name) : {})}
             onChange={onChange}
             {...otherProps}
             className={clsx(
-              'w-full p-3.5 border border-solid border-primarylight rounded-10px text-sm text-blackdark placeholder:text-primarygray focus:outline-1 focus:outline-primary transition-all ease-in-out duration-300',
+              'w-full p-3.5 border border-solid border-surface rounded-10px text-sm text-blackdark placeholder:text-primarygray focus:outline-1 focus:outline-primary transition-all ease-in-out duration-300',
               iconFirst ? 'pl-11' : '',
               inputClass,
               {

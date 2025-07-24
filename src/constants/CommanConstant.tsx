@@ -48,7 +48,7 @@ export const GENDER_OPTION = [
   { value: 'Other', label: 'Other', disabled: false },
 ];
 
-export const MARTIALSTATUS_OPTION = [
+export const MARTIAL_STATUS_OPTION = [
   { value: 'Single', label: 'Single', disabled: false },
   { value: 'Married', label: 'Married', disabled: false },
   { value: 'Divorced', label: 'Divorced', disabled: false },

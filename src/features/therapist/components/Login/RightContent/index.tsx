@@ -9,15 +9,15 @@ import Verification from './Verification';
 
 export const RightContent = () => {
   const location = useLocation();
-  const isLogin = location.pathname === ROUTES.THERAPISTLOGIN.path;
-  const isRegister = location.pathname === ROUTES.THERAPISTREGISTER.path;
-  const isForgot = location.pathname === ROUTES.THERAPISTFORGOT.path;
+  const isLogin = location.pathname === ROUTES.THERAPIST_LOGIN.path;
+  const isRegister = location.pathname === ROUTES.THERAPIST_REGISTER.path;
+  const isForgot = location.pathname === ROUTES.THERAPIST_FORGOT.path;
   const isResetPassword =
-    location.pathname === ROUTES.THERAPISTRESETPASSWORD.path;
+    location.pathname === ROUTES.THERAPIST_RESET_PASSWORD.path;
   const isVerification =
-    location.pathname === ROUTES.THERAPISTVERIFICATION.path;
+    location.pathname === ROUTES.THERAPIST_VERIFICATION.path;
   const isPasswordChanged =
-    location.pathname === ROUTES.THERAPISTPASSWORDCHANGED.path;
+    location.pathname === ROUTES.THERAPIST_PASSWORD_CHANGED.path;
   return (
     <div className="max-w-438px w-full mx-auto">
       {isLogin && <Signin />}

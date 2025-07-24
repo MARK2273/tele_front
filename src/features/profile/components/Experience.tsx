@@ -11,13 +11,13 @@ import {
   type Resolver,
 } from 'react-hook-form';
 import { dummyData } from './dummyData';
-import { MONTHS, YEARS } from '@/constants/CommanConstan';
+import { MONTHS, YEARS } from '@/constants/CommanConstant';
 import FormSelect from '@/components/common/FormSelect';
-import LongCard from '@/components/common/LongCard';
 import type { FormDataExperienc } from './types';
 import CheckboxField from '@/stories/Common/CheckBox';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { experienceSchema } from './ProfileValidationSchema';
+import LongCard from '@/stories/Common/LongCard';
 
 const Experience: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState<String>('');
@@ -146,37 +146,32 @@ const Experience: React.FC = () => {
       >
         <form onSubmit={handSubmitForm} className="grid gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Designation
-            </label>
             <InputField
+              name="designation"
+              register={register}
               type="text"
+              label="Designation"
               placeholder="Enter Designation "
-              {...register('designation', {
-                required: 'Designation is required',
-              })}
               error={errors.designation?.message}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Hospital Name
-            </label>
             <InputField
+              name="hospitalName"
+              register={register}
               type="text"
+              label="Hospital Name"
               placeholder="Enter Hospital name"
-              {...register('hospitalName')}
               error={errors.hospitalName?.message}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Location
-            </label>
             <InputField
+              name="location"
+              register={register}
               type="text"
+              label="Location"
               placeholder="Enter location"
-              {...register('location')}
               error={errors.location?.message}
             />
           </div>

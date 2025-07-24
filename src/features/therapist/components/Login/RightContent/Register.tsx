@@ -31,6 +31,7 @@ const Register = () => {
                   label="First Name"
                   icon="user"
                   iconFirst
+                  inputClass='!border-primarylight'
                   placeholder="First Name"
                   parentClassName="w-2/4"
                 />
@@ -39,6 +40,7 @@ const Register = () => {
                   label="Last Name"
                   icon="user"
                   iconFirst
+                  inputClass='!border-primarylight'
                   placeholder="Last Name"
                   parentClassName="w-2/4"
                 />
@@ -48,16 +50,16 @@ const Register = () => {
               type="email"
               label="Email"
               placeholder="Email"
-              inputClass="w-full"
+              inputClass="w-full !border-primarylight"
               icon="email"
               iconFirst
             />
-            <PhoneField label="Contact Number" placeholder="Phone Number" />
+            <PhoneField label="Contact Number" placeholder="Phone Number" inputClass="Register_Phone_Field" buttonClass='Register_Btn_Class' />
             <InputField
               type="email"
               label="Clinic Name"
               placeholder="Clinic Name"
-              inputClass="w-full"
+              inputClass="w-full !border-primarylight"
             />
           </>
         );
@@ -138,27 +140,27 @@ const Register = () => {
           <div className="flex items-center gap-6">
             <InputField
               type="text"
-              inputClass="text-center border-surface text-xl"
+              inputClass="text-center text-xl"
             />
             <InputField
               type="text"
-              inputClass="text-center border-surface text-xl"
+              inputClass="text-center text-xl"
             />
             <InputField
               type="text"
-              inputClass="text-center border-surface text-xl"
+              inputClass="text-center text-xl"
             />
             <InputField
               type="text"
-              inputClass="text-center border-surface text-xl"
+              inputClass="text-center text-xl"
             />
             <InputField
               type="text"
-              inputClass="text-center border-surface text-xl"
+              inputClass="text-center text-xl"
             />
             <InputField
               type="text"
-              inputClass="text-center border-surface text-xl"
+              inputClass="text-center text-xl"
             />
           </div>
         );
@@ -170,7 +172,7 @@ const Register = () => {
   return (
     <>
       <div className="flex flex-col gap-30px">
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
         {activeTab === 'General-Info' && (
           <div className="flex flex-col gap-2.5">
             <h4 className="text-2xl font-bold text-blackdark">
@@ -214,11 +216,11 @@ const Register = () => {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 parentClassName="w-full"
-                className={`w-full py-2.5 !text-base rounded-none border-b-4 border-surface ${
-                  activeTab === tab.id
-                    ? 'text-primary !font-bold !border-primary'
-                    : 'text-primarygray'
-                }`}
+                className={`w-full py-2.5 !text-base rounded-none border-b-4 border-surface ${activeTab === tab.id
+                  ? 'text-primary !font-bold !border-primary'
+                  : 'text-primarygray'
+                  }`}
+
               ></Button>
             ))}
           </div>

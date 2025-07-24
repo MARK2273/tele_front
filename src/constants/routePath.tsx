@@ -7,6 +7,9 @@ const Dashboard = React.lazy(() => import('@/pages/Dashboard'));
 const Profile = React.lazy(() => import('@/pages/Profile'));
 const Client = React.lazy(() => import('@/pages/Client'));
 const Appointment = React.lazy(() => import('@/pages/Appointment'));
+const BookAppointment = React.lazy(() => import('@/pages/Appointment/BookAppointment'))
+const BookSlot = React.lazy(() => import('@/pages/Appointment/BookSlot'))
+const BookAppointmentDetails = React.lazy(() => import('@/pages/Appointment/BookAppointmentDetails'))
 const Login = React.lazy(() => import('@/pages/Login'));
 const Register = React.lazy(() => import('@/pages/Login'));
 const Forgot = React.lazy(() => import('@/pages/Login'));
@@ -32,6 +35,9 @@ export type RoutesType = {
   | 'DASHBOARD'
   | 'PROFILE'
   | 'APPOINTMENT'
+  | 'BOOK_APPOINTMENT'
+  | 'BOOK_SLOT'
+  | 'BOOK_APPOINTMENTS_DETAILS'
   | 'CLIENT'
   | 'MY_CLIENT'
   | 'CALENDAR'
@@ -45,14 +51,14 @@ export type RoutesType = {
   | 'REGISTER'
   | 'FORGOT'
   | 'RESETPASSWORD'
-  | 'PASSWORDCHANGED'
+  | 'PASSWORD_CHANGED'
   | 'VERIFICATION'
-  | 'THERAPISTLOGIN'
-  | 'THERAPISTREGISTER'
-  | 'THERAPISTFORGOT'
-  | 'THERAPISTRESETPASSWORD'
-  | 'THERAPISTPASSWORDCHANGED'
-  | 'THERAPISTVERIFICATION'
+  | 'THERAPIST_LOGIN'
+  | 'THERAPIST_REGISTER'
+  | 'THERAPIST_FORGOT'
+  | 'THERAPIST_RESET_PASSWORD'
+  | 'THERAPIST_PASSWORD_CHANGED'
+  | 'THERAPIST_VERIFICATION'
   | 'NOT_FOUND']: {
     path: string;
     headerName?: string;
@@ -90,7 +96,7 @@ export const ROUTES: RoutesType = {
     routeType: 'un-authenticate',
     element: <ResetPassword />,
   },
-  PASSWORDCHANGED: {
+  PASSWORD_CHANGED: {
     path: '/password-changed',
     routeType: 'un-authenticate',
     element: <PasswordChanged />,
@@ -100,32 +106,32 @@ export const ROUTES: RoutesType = {
     routeType: 'un-authenticate',
     element: <Verification />,
   },
-  THERAPISTLOGIN: {
+  THERAPIST_LOGIN: {
     path: '/therapist/login',
     routeType: 'un-authenticate',
     element: <TherapistLogin />,
   },
-  THERAPISTREGISTER: {
+  THERAPIST_REGISTER: {
     path: '/therapist/register',
     routeType: 'un-authenticate',
     element: <TherapistRegister />,
   },
-  THERAPISTFORGOT: {
+  THERAPIST_FORGOT: {
     path: '/therapist/forgot',
     routeType: 'un-authenticate',
     element: <TherapistForgot />,
   },
-  THERAPISTRESETPASSWORD: {
+  THERAPIST_RESET_PASSWORD: {
     path: '/therapist/reset-password',
     routeType: 'un-authenticate',
     element: <TherapistResetPassword />,
   },
-  THERAPISTPASSWORDCHANGED: {
+  THERAPIST_PASSWORD_CHANGED: {
     path: '/therapist/password-changed',
     routeType: 'un-authenticate',
     element: <TherapistPasswordChanged />,
   },
-  THERAPISTVERIFICATION: {
+  THERAPIST_VERIFICATION: {
     path: '/therapist/verification',
     routeType: 'un-authenticate',
     element: <TherapistVerification />,
@@ -146,6 +152,24 @@ export const ROUTES: RoutesType = {
     routeType: 'authenticate',
     headerName: 'Appointment',
     element: <Appointment />,
+  },
+  BOOK_APPOINTMENT: {
+    path: '/book-appointment',
+    routeType: 'authenticate',
+    headerName: 'Book Appointment',
+    element: <BookAppointment />
+  },
+  BOOK_SLOT: {
+    path: '/book-slot',
+    routeType: 'authenticate',
+    headerName: 'Book Appointment',
+    element: <BookSlot />
+  },
+  BOOK_APPOINTMENTS_DETAILS: {
+    path: '/book-appointments-details',
+    routeType: 'authenticate',
+    headerName: 'Book Appointment',
+    element: <BookAppointmentDetails />,
   },
   CLIENT: {
     path: '/client',

@@ -7,8 +7,6 @@ export const signInSchema = yup.object().shape({
     password: yup.string().defined().required('Password is required'),
 });
 
-
-
 export const registrationSchema = yup.object({
     firstName: yup
         .string()
@@ -37,7 +35,6 @@ export const registrationSchema = yup.object({
         .oneOf([yup.ref('createPassword')], 'Passwords do not match'),
 });
 
-
 // Password validation schema
 export const validationSchema = yup.object().shape({
     newPassword: yup
@@ -52,4 +49,12 @@ export const validationSchema = yup.object().shape({
         .string().defined()
         .required('Please confirm your password')
         .oneOf([yup.ref('newPassword')], 'Passwords do not match'),
+});
+
+
+export const emailValidationSchema = yup.object().shape({
+    email: yup
+        .string()
+        .required('Email is required')
+        .email('Please enter a valid email address'),
 });

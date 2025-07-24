@@ -106,7 +106,7 @@ export const Pagination = <TData,>({
           }} />
         <div className='flex items-center gap-1'>
           <span className='text-sm font-normal leading-18px text-blackdark'>Go to</span>
-          <InputField type='text' inputClass='py-1.5 px-2 border-surface !rounded min-h-10' parentClassName='w-16' />
+          <InputField type='text' inputClass='py-1.5 px-2 !rounded min-h-10' parentClassName='w-16' />
         </div>
       </div>
     </div>

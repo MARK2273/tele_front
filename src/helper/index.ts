@@ -63,11 +63,13 @@ export const generateYears = (start = 1940, end = new Date().getFullYear()) => {
 
 
 
-export const showError = (error: AxiosError<ErrorResponse>) => {
-  if (isAxiosError<ErrorResponse>(error)) {
-    const message = error?.response?.data?.message;
+export const showToast = (value: AxiosError<ErrorResponse> | string, KEY: 'ERROR' | 'SUCCESS' = 'SUCCESS') => {
+  if (KEY == 'ERROR' && isAxiosError<ErrorResponse>(value)) {
+    const message = value?.response?.data?.message;
     if (message) {
       toast.error(message);
     }
+  } else {
+    toast.success(value as string);
   }
 };
