@@ -52,7 +52,7 @@ export interface RefreshTokenResponse {
 }
 
 
-export interface regirationfromInterface {
+export interface RegistrationFormInterface {
   firstName: string;
   lastName: string;
   email: string;
@@ -65,6 +65,61 @@ export interface regirationfromInterface {
 export interface ResetPasswordFormInterface {
   newPassword: string;
   confirmPassword: string;
-  oldPassword: string;
 
+}
+
+export interface ErrorResponse {
+  message: string;
+  success: boolean;
+}
+
+
+
+export interface ForgotPasswordCredentials {
+  email: string;
+}
+
+export interface ResetPasswordCredentials {
+  token: string;
+  newPassword: string;
+  confirmPassword?: string; // if needed
+}
+
+export interface ForgotPasswordResponse {
+  success: boolean;
+  message?: string;
+  data?: {
+    token: string;
+  };
+}
+
+export interface VerifyForgotPasswordOtpResponse {
+  success: boolean;
+  message?: string;
+  data?: any;
+}
+
+export interface ResetPasswordResponse {
+  success: boolean;
+  message?: string;
+  data?: any;
+}
+
+export interface OTPRequest {
+  otp: string;
+  token: string;
+}
+
+
+export interface OTPRequest {
+  otp: string;
+  token: string;
+}
+export interface OTPResponse {
+  success: boolean;
+  data?: {
+    message: string;
+    token: string;
+    [key: string]: string
+  }
 }

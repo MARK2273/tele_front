@@ -24,7 +24,7 @@ export const jwtUtils = {
     try {
       const payload = JSON.parse(atob(token.split('.')[1]));
       return {
-        user_id: payload.user_id,
+        id: payload.user_id,
         email: payload.email,
         name: payload.name,
         role: payload.role,

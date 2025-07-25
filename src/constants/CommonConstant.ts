@@ -50,6 +50,7 @@ export const GENDER_OPTION = [
 ];
 
 export const MARTIAL_STATUS_OPTION = [
+<<<<<<< HEAD:src/constants/CommonConstant.ts
   {
     value: MaritalStatusEnum.SINGLE,
     label: MaritalStatusEnum.SINGLE,
@@ -66,6 +67,12 @@ export const MARTIAL_STATUS_OPTION = [
     value: MaritalStatusEnum.WIDOWED,
     label: MaritalStatusEnum.WIDOWED,
   },
+=======
+  { value: 'Single', label: 'Single', disabled: false },
+  { value: 'Married', label: 'Married', disabled: false },
+  { value: 'Divorced', label: 'Divorced', disabled: false },
+  { value: 'Widowed', label: 'Widowed', disabled: false },
+>>>>>>> 248fc3dfa4fcc791e7d81ecd18aff18a38719840:src/constants/CommanConstant.tsx
 ];
 
 export const GENDERS: { [key in GenderEnum]: GenderEnum } = {

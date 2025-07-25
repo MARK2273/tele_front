@@ -1,18 +1,22 @@
 import { useMutation, useQuery } from '.';
 import { type UseMutationOptions } from '@tanstack/react-query';
-import { authService } from './service/auth.service';
 import { tokenStorage } from './utils/tokenStorage';
 import { jwtUtils } from './utils/jwtUtlis';
 import { authQueryKey } from './common/auth.queryKey';
+import { axiosPost, axiosGet } from './axios';
+
 import type { AxiosError } from 'axios';
-import type { LoginCredentials, RegisterCredentials } from './types';
-import { axiosPost } from './axios';
+import type { LoginCredentials, RegisterCredentials, User, AuthTokens, LoginResponse, RegisterResponse, MessageResponse, OTPResponse, BackendResponse } from './types';
 
 // For current user
 export const useCurrentUser = () => {
   return useQuery({
     queryKey: authQueryKey.getUserKey(),
-    queryFn: authService.getCurrentUser,
+    queryFn: async (): Promise<User> => {
+      const response = await axiosGet('/auth/me');
+      // Backend returns { success: true, data: User }
+      return response.data.data;
+    },
     enabled: !!tokenStorage.getAccessToken() && !jwtUtils.isTokenExpired(tokenStorage.getAccessToken()!),
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -26,82 +30,117 @@ export const useCurrentUser = () => {
 };
 
 // For login auth operations
-// export const useLogin = (
-//   options?: UseMutationOptions<AuthResponse, AxiosError, LoginCredentials>
-// ) => {
-//   const queryClient = useQueryClient();
-//   return useMutation({
-//     mutationFn: authService.login,
-//     onError: (error: AxiosError) => {
-//       console.error('Login failed:', error);
-//       tokenStorage.clearTokens();
-//       queryClient.removeQueries({ queryKey: userQueryKey.getUserKey() });
-//     },
-//     ...options
-//   });
-// };
-
-
-
-export const useLogin = () => {
-  return useMutation({
-    mutationKey: authQueryKey.login(),
-    mutationFn: async (data: LoginCredentials) => {
-      const res = await axiosPost('/auth/login', {
-        data,
-      });
-      return res?.data;
-    }
-  });
-};
-// For register auth operations
-export const useRegister = (
-  options?: UseMutationOptions<any, AxiosError, RegisterCredentials>
+export const useLogin = (
+  options?: UseMutationOptions<LoginResponse, AxiosError, LoginCredentials>
 ) => {
   return useMutation({
-    mutationFn: authService.register,
+    mutationKey: authQueryKey.login(),
+    mutationFn: async (credentials: LoginCredentials): Promise<LoginResponse> => {
+      const response = await axiosPost('/auth/login', { data: credentials });
+      return response.data;
+    },
+    ...options
+  });
+};
+
+// For register auth operations
+export const useRegister = (
+  options?: UseMutationOptions<RegisterResponse, AxiosError, RegisterCredentials>
+) => {
+  return useMutation({
+    mutationFn: async (credentials: RegisterCredentials): Promise<RegisterResponse> => {
+      const response = await axiosPost('/auth/register', { data: credentials });
+      return response.data;
+    },
+    ...options
+  });
+};
+
+export const useTherapistRegister = (
+  options?: UseMutationOptions<RegisterResponse, AxiosError, RegisterCredentials>
+) => {
+  return useMutation({
+    mutationFn: async (credentials: RegisterCredentials): Promise<RegisterResponse> => {
+      const response = await axiosPost('/auth/therapist-register', { data: credentials });
+      return response.data;
+    },
+    ...options
+  });
+};
+
+export const useTherapistOnboard = (
+  options?: UseMutationOptions<RegisterResponse, AxiosError, RegisterCredentials>
+) => {
+  return useMutation({
+    mutationFn: async (credentials: RegisterCredentials): Promise<RegisterResponse> => {
+      const response = await axiosPost('/auth/therapist-onboard', { data: credentials });
+      return response.data;
+    },
     ...options
   });
 };
 
 // For logout operations
 export const useLogout = (
-  options?: UseMutationOptions<void, AxiosError, void>
+  options?: UseMutationOptions<MessageResponse, AxiosError, void>
 ) => {
   return useMutation({
-    mutationFn: authService.logout,
+    mutationFn: async (): Promise<MessageResponse> => {
+      const refreshToken = tokenStorage.getRefreshToken();
+      if (refreshToken) {
+        const response = await axiosPost('/auth/logout', { data: { refreshToken } });
+        return response.data;
+      }
+      return { success: true, message: 'Logged out locally' };
+    },
     ...options
   });
 };
 
-export const useVerifyOTP = (
-  options?: UseMutationOptions<any, AxiosError, any>
+export const useVerifyOtp = (
+  options?: UseMutationOptions<OTPResponse, AxiosError, { otp: string; token: string }>
 ) => {
   return useMutation({
-    mutationFn: authService.verifyOtp,
+    mutationFn: async (data: { otp: string; token: string }): Promise<OTPResponse> => {
+      const response = await axiosPost('/auth/verify-login-otp', { data });
+      return response.data;
+    },
     ...options
   });
 };
-
 
 export const useVerifyForgotPasswordOtp = (
-  options?: UseMutationOptions<any, AxiosError, any>
+  options?: UseMutationOptions<OTPResponse, AxiosError, { otp: string; token: string }>
 ) => {
   return useMutation({
-    mutationFn: authService.verifyForgotPasswordOtp,
+    mutationFn: async (data: { otp: string; token: string }): Promise<OTPResponse> => {
+      const response = await axiosPost('/auth/verify-otp', { data });
+      return response.data;
+    },
     ...options
   });
 };
 
+export const useResendOtp = (
+  options?: UseMutationOptions<OTPResponse, AxiosError, { token: string }>
+) => {
+  return useMutation({
+    mutationFn: async (data: { token: string }): Promise<OTPResponse> => {
+      const response = await axiosPost('/auth/resend-otp', { data });
+      return response.data;
+    },
+    ...options
+  });
+};
 
 // Forgot Password
 export const useForgotPassword = (
-  options?: UseMutationOptions<any, AxiosError, any>
+  options?: UseMutationOptions<MessageResponse, AxiosError, { email: string }>
 ) => {
   return useMutation({
-    mutationFn: authService.forgotPassword,
-    onError: (error) => {
-      console.error('Forgot password failed:', error);
+    mutationFn: async (data: { email: string }): Promise<MessageResponse> => {
+      const response = await axiosPost('/auth/forgot-password', { data: { email: data.email } });
+      return response.data;
     },
     ...options,
   });
@@ -109,13 +148,31 @@ export const useForgotPassword = (
 
 // Reset Password
 export const useResetPassword = (
-  options?: UseMutationOptions<any, AxiosError, any>
+  options?: UseMutationOptions<MessageResponse, AxiosError, { token: string; newPassword: string }>
 ) => {
   return useMutation({
-    mutationFn: authService.resetPassword,
-    onError: (error) => {
-      console.error('Reset password failed:', error);
+    mutationFn: async ({ token, newPassword }: { token: string; newPassword: string }): Promise<MessageResponse> => {
+      const response = await axiosPost('/auth/reset-password', {
+        data: { token, new_password: newPassword }
+      });
+      return response.data;
     },
+
     ...options,
+  });
+};
+
+// Refresh Token (additional hook you might need)
+export const useRefreshToken = (
+  options?: UseMutationOptions<BackendResponse<AuthTokens>, AxiosError, string>
+) => {
+  return useMutation({
+    mutationFn: async (refreshToken: string): Promise<BackendResponse<AuthTokens>> => {
+      const response = await axiosPost('/auth/refresh', {
+        data: { refreshToken }
+      });
+      return response.data;
+    },
+    ...options
   });
 };

@@ -17,7 +17,7 @@ const ClientPage: React.FC = (
       <div className={`mb-4 flex flex-wrap items-center gap-4`}>
         <h4 className='text-lg font-bold leading-6 text-blackdark'>My Clients</h4>
         <div className='relative w-full sm:w-360px ml-auto'>
-          <InputField type='Search' placeholder='Search' icon='search' iconFirst iconClassName='text-primarygray' inputClass='border-surface' />
+          <InputField type='Search' placeholder='Search' icon='search' iconFirst iconClassName='text-primarygray' />
         </div>
         <div className='relative'>
           <Button variant='none' title='Filter By' icon={

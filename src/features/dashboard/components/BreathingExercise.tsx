@@ -109,7 +109,7 @@ export const BreathingExercise = ({ iterations = 1, xBase = 10, xGap = 40, yBase
                 </svg>
                 <div className='flex items-center justify-between mb-5 pl-1.5'>
                     {Array.from({ length: iterations + 1 }, (_, key) => (
-                        <span className='text-xs font-normal leading-4 text-primarygray'>
+                        <span key={key} className='text-xs font-normal leading-4 text-primarygray'>
                             {(duration / iterations) * key}s
                         </span>
                     ))}

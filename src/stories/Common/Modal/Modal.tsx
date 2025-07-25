@@ -1,17 +1,20 @@
 import clsx from 'clsx';
-import { X } from 'lucide-react';
-import React from 'react';
+import React, { type JSX } from 'react';
 import Button from '../Button';
+import Icon from '../Icon';
 
 type ModalProps = {
   title?: string;
   className?: string;
   parentClassName?: string;
+  contentClassName?: string;
   children?: React.ReactNode;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   isOpen: boolean;
   onClose: () => void;
   closeButton?: boolean;
+  footer?: JSX.Element;
+  footerClassName?: string;
 };
 
 const Modal = ({
@@ -22,13 +25,17 @@ const Modal = ({
   size = 'md',
   isOpen,
   onClose,
+  contentClassName,
   closeButton = true,
+  footer,
+  footerClassName,
 }: ModalProps) => {
   if (!isOpen) return null;
 
   // Explicit Tailwind width classes for each size
   const modalSize = {
-    sm: 'max-w-sm',
+    xs: 'sm:max-w-501px',
+    sm: 'md:max-w-699px',
     md: 'max-w-md',
     lg: 'max-w-3xl',
   }[size];
@@ -43,8 +50,7 @@ const Modal = ({
   return (
     <div
       className={clsx(
-        'fixed inset-0 z-[9999]   bg-black/60 flex items-center justify-center transition-opacity duration-300',
-        isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none',
+        'fixed inset-0 z-50 bg-blackdark/80 flex items-center justify-center',
         parentClassName
       )}
       onClick={handleBackdropClick}
@@ -53,28 +59,39 @@ const Modal = ({
     >
       <div
         className={clsx(
-          'bg-white rounded-lg shadow-xl lg:max-h-[90vh] w-full mx-4  overflow-visible',
+          'bg-white rounded-20px mx-4 md:mx-0 w-[calc(100%-32px)] transition-all duration-500 ease-in-out',
           modalSize,
           className
         )}
       >
         {(title || closeButton) && (
-          <div className="flex justify-between items-center mb-2 border-b border-b-gray-300 p-6 ">
+          <div className="flex justify-between items-center border-b border-surface p-30px pb-5">
             {title && (
-              <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
+              <h2 className="text-2xl font-bold text-blacldark">{title}</h2>
             )}
             {closeButton && (
               <Button
                 onClick={onClose}
                 variant="none"
-                className="text-gray-500 !p-0 hover:text-gray-700 focus:outline-none"
+                className="text-blackdark !p-0"
                 aria-label="Close modal"
-                icon={<X className="w-6 h-6" />}
+                icon={
+                  <Icon name='close' className='w-30px h-30px icon-wrapper' />
+                }
               />
             )}
           </div>
         )}
-        <div className=" px-6  pb-6">{children}</div>
+        <div className={clsx('p-30px pt-5 overflow-y-auto', contentClassName,
+          footer ? "max-h-[calc(100dvh-206px)]" : "max-h-[calc(100dvh-126px)]"
+        )}>
+          {children}
+        </div>
+        {footer && (
+          <div className={clsx('p-30px pt-0', footerClassName)}>
+            {footer}
+          </div>
+        )}
       </div>
     </div>
   );

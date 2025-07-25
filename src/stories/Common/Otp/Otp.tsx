@@ -15,7 +15,7 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
     const [OtpValue, setOtpValue] = useState(Array.from({ length }).fill(''))
 
     const handleCopiedOtp = (e: ClipboardEvent) => {
-        e.preventDefault();
+        // e.preventDefault();
         const pastedData = e.clipboardData
             ?.getData('text/plain')
             .replace(/\D/g, ''); // Remove non-digits
@@ -60,6 +60,19 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
     }
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
+
+
+        if (e.key === 'v' && e.ctrlKey) {
+            handleChangeNavigator().then(windowClipBoard => {
+                const newOtpValue = [...OtpValue]
+                const pastedData = windowClipBoard.replace(/\D/g, '')
+                for (let i = 0; i < Math.min(pastedData.length, length); i++) {
+                    newOtpValue[i] = pastedData[i]
+                }
+                setOtpValue(newOtpValue)
+            })
+            return
+        }
         // Handle backspace
         if (e.key === 'Backspace') {
             const newOtpValue = [...OtpValue]
@@ -91,7 +104,10 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
     }
 
     const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
-        e.preventDefault()
+
+        // console.log(e)
+        // e.preventDefault()
+
         const pastedData = e.clipboardData.getData('text/plain').replace(/\D/g, '') // Remove non-digits
 
         const newOtpValue = [...OtpValue]
@@ -106,12 +122,16 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
         const targetInput = document.getElementById(`otp-${focusIndex}`) as HTMLInputElement
         targetInput?.focus()
     }
-
+    const handleChangeNavigator = async () => {
+        const text = await navigator.clipboard.readText();
+        return text
+    }
     // This useEffect will call setValue whenever OtpValue changes
     useEffect(() => {
         const otpString = OtpValue.join('')
         setValue(otpString)
     }, [OtpValue, setValue])
+
 
     return (
         <>
@@ -125,11 +145,12 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
                         onPaste={handlePaste}
                         value={digit as string} // Changed from 'number' to 'string'
                         type="text"
-                        inputMode="numeric"
+                        inputMode="text"
                         pattern="[0-9]*"
                         maxLength={1}
-                        inputClass={`text-center border-surface text-xl !w-[50px] ${!isValid ? 'border-red-500' : ''}`}
+                        inputClass={`text-center text-xl !w-[50px] ${!isValid ? 'border-red-500' : ''}`}
                         autoComplete="one-time-code"
+
                     />
                 ))}
             </div>

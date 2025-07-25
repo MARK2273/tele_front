@@ -8,7 +8,7 @@ const Verification = () => {
   return (
     <>
       <div className="flex flex-col gap-30px">
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">
             Two-step Authentication
@@ -21,27 +21,27 @@ const Verification = () => {
         <div className="flex items-center gap-6">
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
           <InputField
             type="text"
-            inputClass="text-center border-surface text-xl"
+            inputClass="text-center text-xl"
           />
         </div>
         <div className="flex flex-col gap-4">
@@ -49,7 +49,7 @@ const Verification = () => {
             variant="filled"
             title="Verify Code"
             className="w-full rounded-10px !font-bold !leading-5"
-            onClick={() => navigate(ROUTES.THERAPISTRESETPASSWORD.path)}
+            onClick={() => navigate(ROUTES.THERAPIST_RESET_PASSWORD.path)}
           />
         </div>
       </div>

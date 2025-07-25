@@ -5,46 +5,78 @@ import { InputField } from '@/stories/Common/Input';
 import PasswordField from '@/stories/Common/PasswordField';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import type { SignInFormData, SignInProps } from '../../types';
-
-
+import { useDispatch } from 'react-redux';
 import { yupResolver } from '@hookform/resolvers/yup/src/yup.js';
-import { useAuth } from '../../hooks/useAuth';
+import type { AxiosError } from 'axios';
+
+import type { ErrorResponse, SignInFormData, SignInProps } from '../../types';
 import { signInSchema } from '../../validationSchema';
-import { toast } from 'react-toastify';
+import type { LoginCredentials } from '@/api/types';
+import { tokenStorage } from '@/api/utils/tokenStorage';
+import { setUser } from '@/redux/ducks/user';
+import { showToast } from '@/helper';
+import { useLogin } from '@/api/auth';
 
-
-
-const Signin: React.FC<SignInProps> = ({ }) => {
+const Signin: React.FC<SignInProps> = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { login, isLoginLoading: isLoading } = useAuth()
+  const { mutateAsync: loginMutation, isPending: isLoading } = useLogin();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-    watch,
+    getValues,
+    setValue
   } = useForm<SignInFormData>({
     resolver: yupResolver(signInSchema),
-    mode: 'onChange',
+    mode: 'onSubmit',
     defaultValues: {
       email: '',
       password: '',
       rememberMe: false,
-
     },
   });
+
+  const rememberMe =
+    getValues('rememberMe');
+
+  const login = async (credentials: LoginCredentials): Promise<void> => {
+    try {
+      const response = await loginMutation(credentials);
+      const { success, data } = response;
+
+      if (success && data) {
+        const { email_verified, token, refreshToken = '' } = data;
+
+        if (email_verified) {
+          const tokens = { accessToken: token, refreshToken };
+          tokenStorage.setTokens(tokens);
+
+          dispatch(setUser({ ...data, accessToken: token, refreshToken }));
+          navigate(ROUTES.DASHBOARD.path);
+        } else {
+          showToast("A verification OTP has been sent to your registered email address.");
+          navigate(ROUTES.VERIFICATION.path, {
+            state: { email: credentials.email, token },
+          });
+        }
+      }
+    } catch (error: unknown) {
+      showToast(error as AxiosError<ErrorResponse>, "ERROR");
+    }
+  };
 
   const handleFormSubmit: SubmitHandler<SignInFormData> = async (data) => {
     await login({
       email: data.email,
       password: data.password,
       role: 'client',
-    })
+    });
   };
 
   const handleForgotPassword = (): void => {
-    navigate(ROUTES?.FORGOT?.path);
+    navigate(ROUTES.FORGOT.path);
   };
 
   const handleGoogleLogin = (): void => {
@@ -54,14 +86,24 @@ const Signin: React.FC<SignInProps> = ({ }) => {
   const handleFacebookLogin = (): void => {
     console.log('Facebook login clicked');
   };
-  const rememberMe = watch('rememberMe');
+
+  const handleSignUpClick = (): void => {
+    navigate(ROUTES.REGISTER.path);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent): void => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      handleSignUpClick();
+    }
+  };
+
   return (
     <>
       <form
         onSubmit={handleSubmit(handleFormSubmit)}
         className="flex flex-col gap-30px"
       >
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
 
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">
@@ -74,37 +116,35 @@ const Signin: React.FC<SignInProps> = ({ }) => {
 
         <div className="flex flex-col gap-4">
           <InputField
-            {...register('email', {
-              required: 'Email is required',
-              pattern: {
-                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: 'Invalid email address',
-              },
-            })}
+            name="email"
+            register={register}
             type="email"
             label="Email"
             placeholder="Email"
             icon="email"
             iconFirst
+            inputClass='!border-primarylight'
             error={errors.email?.message}
-            autoComplete="email"
+
           />
 
           <PasswordField
-            {...register('password')}
+            name="password"
+            register={register}
             label="Password"
             placeholder="Password"
             icon="lock"
             iconFirst
             error={errors.password?.message}
-            autoComplete="current-password"
+
           />
 
           <div className="flex items-center justify-between">
             <CheckboxField
-              {...register('rememberMe')}
+              name="rememberMe"
               id="remember"
-              isChecked={rememberMe}
+              onChange={(rememberMe) => setValue('rememberMe', !rememberMe)}
+              isDefaultChecked={rememberMe}
               label="Remember Me"
               labelClass="whitespace-nowrap"
             />
@@ -129,7 +169,7 @@ const Signin: React.FC<SignInProps> = ({ }) => {
           />
 
           <div className="relative">
-            <div className="h-1px bg-primarylight w-full my-2.5"></div>
+            <div className="h-1px bg-primarylight w-full my-2.5" />
             <div className="absolute left-2/4 -translate-x-2/4 bg-white rounded-full px-3.5 -top-0.5">
               <span className="text-xl leading-4">or</span>
             </div>
@@ -166,7 +206,8 @@ const Signin: React.FC<SignInProps> = ({ }) => {
         Don't have an Account?
         <span
           className="font-bold cursor-pointer ml-1 hover:underline"
-          onClick={() => navigate(ROUTES.REGISTER.path)}
+          onClick={handleSignUpClick}
+          onKeyDown={handleKeyDown}
           role="button"
           tabIndex={0}
         >

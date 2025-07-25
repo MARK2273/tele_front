@@ -14,9 +14,9 @@ export const RightContent = () => {
   const isForgot = location.pathname === ROUTES.FORGOT.path;
   const isResetPassword = location.pathname === ROUTES.RESETPASSWORD.path;
   const isVerification = location.pathname === ROUTES.VERIFICATION.path;
-  const isPasswordChanged = location.pathname === ROUTES.PASSWORDCHANGED.path;
+  const isPasswordChanged = location.pathname === ROUTES.PASSWORD_CHANGED.path;
   return (
-    <div className="max-w-438px w-full mx-auto">
+    <div className="max-w-438px w-full m-auto">
       {isLogin && <Signin />}
       {isRegister && <Register />}
       {isForgot && <ForgotPassword />}

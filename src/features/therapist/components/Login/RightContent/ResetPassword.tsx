@@ -8,7 +8,7 @@ const ResetPassword = () => {
   return (
     <>
       <div className="flex flex-col gap-30px">
-        <Icon name="logosecondary" />
+        <Icon name="logo-secondary" />
         <div className="flex flex-col gap-2.5">
           <h4 className="text-2xl font-bold text-blackdark">
             Set New Password
@@ -64,7 +64,7 @@ const ResetPassword = () => {
             variant="filled"
             title="Reset Password"
             className="w-full rounded-10px !font-bold !leading-5"
-            onClick={() => navigate(ROUTES.THERAPISTPASSWORDCHANGED.path)}
+            onClick={() => navigate(ROUTES.THERAPIST_PASSWORD_CHANGED.path)}
           />
         </div>
       </div>

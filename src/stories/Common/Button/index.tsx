@@ -4,11 +4,11 @@ import { type ReactNode } from 'react';
 export interface ButtonProps {
   isLink?: boolean;
   href?:
-    | string
-    | {
-        pathname: string;
-        query: object;
-      };
+  | string
+  | {
+    pathname: string;
+    query: object;
+  };
   className?: string;
   title?: string;
   icon?: ReactNode;
@@ -52,7 +52,7 @@ export const Button = ({
       'select-none': isActive || isLoading,
       'bg-primary text-white hover:bg-primary/85 border border-primary hover:border-primary/75':
         variant === 'filled',
-      'border border-primarylight/30 text-primary bg-primarylight/30 hover:bg-primarylight hover:text-white hover:border-primarylight':
+      'border border-primarygray text-primarygray bg-white hover:bg-Gray':
         variant === 'outline',
       'opacity-50 cursor-not-allowed': isDisabled || isLoading,
     }

@@ -219,7 +219,7 @@ export const Select = forwardRef(
             <div className={clsx('relative flex flex-col gap-2.5', parentClassName)}>
                 {label && (
                     <label
-                        className={clsx('flex items-center gap-1 text-sm font-normal leading-5 whitespace-nowrap', labelClassName)}>
+                        className={clsx('flex items-center gap-1 text-blackdark text-sm font-normal leading-5 whitespace-nowrap', labelClassName)}>
                         {label}
                         {isRequired && <span className="text-red-500 font-medium">*</span>}
                     </label>

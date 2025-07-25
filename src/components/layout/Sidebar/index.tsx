@@ -5,12 +5,15 @@ import { currentUser } from '@/redux/ducks/user';
 import { getMenuItemsByRole } from '@/config/sidebarConfig';
 import clsx from 'clsx';
 
+
 interface SidebarProps {
   toggleSidebar: () => void;
   isSidebarOpen: boolean;
+  logout: () => void
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
+  logout,
   toggleSidebar,
   isSidebarOpen = window.innerWidth >= 1200,
 }) => {
@@ -24,6 +27,10 @@ const Sidebar: React.FC<SidebarProps> = ({
     ? 'w-full'
     : 'w-0 overflow-hidden';
   const justifyIfClosed = !isSidebarOpen ? 'justify-center' : '';
+
+  const handleLogout = () => {
+    logout()
+  }
 
   return (
     <div
@@ -46,7 +53,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             )}
           >
             <Icon
-              name="logosecondary"
+              name="logo-secondary"
               className="icon-wrapper h-8 min-w-52 whitespace-nowrap"
             />
           </div>
@@ -143,6 +150,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           </span>
         </li>
         <li
+          onClick={handleLogout}
           className={clsx(
             'flex items-center px-4 py-3 text-base font-medium rounded-lg transition-all duration-300 ease-in-out cursor-pointer text-red bg-redlight hover:bg-red hover:text-white whitespace-nowrap',
             justifyIfClosed,

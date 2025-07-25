@@ -51,7 +51,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
   
   // Transaction - Only for client and admin
   {
-    icon: 'statistics',
+    icon: 'transaction',
     label: 'Transaction',
     path: ROUTES.TRANSACTION.path,
     roles: ['client', 'admin'],

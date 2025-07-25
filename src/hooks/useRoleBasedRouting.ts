@@ -38,6 +38,10 @@ export const useRoleBasedRouting = () => {
         ROUTES.CHAT.path,
         ROUTES.SETTINGS.path,
         ROUTES.PROFILE.path,
+        ROUTES.BOOK_APPOINTMENT.path,
+        ROUTES.BOOK_SLOT.path,
+        ROUTES.BOOK_APPOINTMENTS_DETAILS.path,
+        ROUTES.APPOINTMENT_PAYMENT.path
       ],
       therapist: [
         ROUTES.DASHBOARD.path,

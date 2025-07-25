@@ -4,15 +4,15 @@
   gap: 6px;
 }
 .react-tel-input .flag-dropdown {
-  background-color: transparent;
+  background-color: white;
   border-radius: 10px;
   padding-left: 10px;
   padding-right: 10px;
-  border: 1px solid #baba9e;
+  border: 1px solid #E8ECF3;
   position: relative;
 }
 .react-tel-input .flag-dropdown.open {
-  border: 1px solid #baba9e;
+  border: 1px solid #E8ECF3;
   border-radius: 10px;
 }
 .react-tel-input .flag-dropdown:focus,
@@ -22,8 +22,21 @@
 
 .phonefield_input {
   padding-left: 14px !important;
-  border: 1px solid #baba9e !important;
+  border: 1px solid #E8ECF3 !important;
 }
 .phonefield_input:focus {
   outline: 1px solid #43573c !important;
+}
+
+.Register_Phone_Field .react-tel-input .flag-dropdown ,
+.Register_Btn_Class .react-tel-input .flag-dropdown {
+  border: 1px solid #baba9e;
+}
+.Register_Phone_Field .react-tel-input .flag-dropdown.open ,
+.Register_Btn_Class .react-tel-input .flag-dropdown.open {
+  border: 1px solid #baba9e;
+}
+.Register_Phone_Field ,
+.Register_Btn_Class {
+  border: 1px solid #baba9e !important;
 }

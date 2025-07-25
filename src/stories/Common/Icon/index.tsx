@@ -70,6 +70,9 @@ import Play from "@/assets/svg/Play.svg?react";
 import Pause from "@/assets/svg/Pause.svg?react";
 import Stop from "@/assets/svg/Stop.svg?react";
 import Location from "@/assets/svg/Location.svg?react";
+import DoubleMessage from "@/assets/svg/DoubleMessage.svg?react";
+import Transaction from "@/assets/svg/Transaction.svg?react";
+import Announcement from "@/assets/svg/Announcement.svg?react";
 
 export type IconNameType =
   | "notification"
@@ -92,7 +95,7 @@ export type IconNameType =
   | "facebook"
   | "instagram"
   | "arrow"
-  | "logosecondary"
+  | "logo-secondary"
   | "passwordEye"
   | "passwordVisible"
   | "email"
@@ -140,7 +143,10 @@ export type IconNameType =
   | "play"
   | "pause"
   | "stop"
-  | "location";
+  | "location"
+  | "doublemessage"
+  | "transaction"
+  | "announcement";
 
 type IconProps = {
   name: IconNameType;
@@ -216,7 +222,7 @@ export const Icon = ({
         return <Instagram {...iconProps} />;
       case 'arrow':
         return <Arrow {...iconProps} />;
-      case 'logosecondary':
+      case 'logo-secondary':
         return <LogoSecondary {...iconProps} />;
       case 'passwordEye':
         return <PasswordEye {...iconProps} />;
@@ -314,6 +320,12 @@ export const Icon = ({
         return <Stop {...iconProps} />;
       case "location":
         return <Location {...iconProps} />;
+      case "doublemessage":
+        return <DoubleMessage {...iconProps} />;
+      case "transaction":
+        return <Transaction {...iconProps} />;
+      case "announcement":
+        return <Announcement {...iconProps} />;
       default:
         return null;
     }

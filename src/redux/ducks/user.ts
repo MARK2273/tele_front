@@ -22,13 +22,14 @@ export type UserState = {
 };
 
 
+
 const getInitialUserState = (): UserState => {
   const accessToken = tokenStorage.getAccessToken();
   const refreshToken = tokenStorage.getRefreshToken();
   const decoded = jwtUtils.getUserFromToken(accessToken || '');
 
   return {
-    id: decoded?.user_id?.toString() || '',
+    id: decoded?.id?.toString() || '',
     email: decoded?.email?.toString() || '',
     name: decoded?.name?.toString() || '',
     role: decoded?.role?.toString() || '',

@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import React from 'react';
+import type { UseFormRegister } from 'react-hook-form';
 
 interface CheckboxProps {
   id: string;
@@ -14,6 +15,7 @@ interface CheckboxProps {
   labelClass?: string;
   parentClassName?: string;
   isDisabled?: boolean;
+  register?: UseFormRegister<HTMLInputElement>;
 }
 
 export const CheckboxField: React.FC<CheckboxProps> = ({
@@ -29,7 +31,7 @@ export const CheckboxField: React.FC<CheckboxProps> = ({
   value,
   labelClass,
   parentClassName,
-  ...rest
+  register,
 }) => {
   const renderLabel = () =>
     label ? (
@@ -56,6 +58,7 @@ export const CheckboxField: React.FC<CheckboxProps> = ({
         disabled={isDisabled}
         checked={isChecked}
         onChange={onChange}
+        {...(register && name ? register(name) : {})}
         className={clsx(
           'checkbox_icon h-18px w-18px appearance-none border-2 border-primary rounded cursor-pointer checked:bg-primary checked:border-primary relative checked:before:absolute checked:before:left-1/2 checked:before:top-1/2 checked:before:-translate-x-1/2 checked:before:-translate-y-1/2 checked:before:text-lg',
           className,
