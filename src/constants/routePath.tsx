@@ -10,6 +10,7 @@ const Appointment = React.lazy(() => import('@/pages/Appointment'));
 const BookAppointment = React.lazy(() => import('@/pages/Appointment/BookAppointment'))
 const BookSlot = React.lazy(() => import('@/pages/Appointment/BookSlot'))
 const BookAppointmentDetails = React.lazy(() => import('@/pages/Appointment/BookAppointmentDetails'))
+const Appointmentpayment = React.lazy(() => import('@/pages/Appointment/AppointmentPayment'))
 const Login = React.lazy(() => import('@/pages/Login'));
 const Register = React.lazy(() => import('@/pages/Login'));
 const Forgot = React.lazy(() => import('@/pages/Login'));
@@ -38,6 +39,7 @@ export type RoutesType = {
   | 'BOOK_APPOINTMENT'
   | 'BOOK_SLOT'
   | 'BOOK_APPOINTMENTS_DETAILS'
+  | 'APPOINTMENT_PAYMENT'
   | 'CLIENT'
   | 'MY_CLIENT'
   | 'CALENDAR'
@@ -170,6 +172,12 @@ export const ROUTES: RoutesType = {
     routeType: 'authenticate',
     headerName: 'Book Appointment',
     element: <BookAppointmentDetails />,
+  },
+  APPOINTMENT_PAYMENT: {
+    path: '/appointment-payment',
+    routeType: 'authenticate',
+    headerName: 'Book Appointment',
+    element: <Appointmentpayment />,
   },
   CLIENT: {
     path: '/client',
