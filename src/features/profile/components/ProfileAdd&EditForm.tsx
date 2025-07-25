@@ -13,7 +13,6 @@ import { useUpdateUser, useUploadUserProfilePicture } from '@/api/user';
 import { getAddedAndRemovedItems } from '@/api/utils';
 import { tokenStorage } from '@/api/utils/tokenStorage';
 import FormSelect from '@/components/common/FormSelect';
-import { SectionLoader } from '@/components/common/Loader';
 import {
   GENDER_OPTION,
   MARTIAL_STATUS_OPTION,
@@ -43,12 +42,13 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { schema } from './ProfileValidationSchema';
+import SectionLoader from '@/stories/Common/Loader/Spinner';
 import {
   FieldOptionEnum,
   SessionTypeEnum,
   SessionTypeLabelEnum,
-} from './enums';
-import type { FormData } from './types';
+} from '@/pages/Profile/enums';
+import type { FormData } from '../types';
 
 interface OldDataRefType
   extends Omit<GetTherapistBasicDetailsResponseType['data'], 'session_types'> {
