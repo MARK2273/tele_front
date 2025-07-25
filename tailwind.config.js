@@ -50,6 +50,7 @@ export default {
         '60px': '60px',
         '30px': '30px',
         '35px': '35px',
+        '18px': '18px'
       },
       borderRadius: {
         '20px': '20px',
@@ -99,7 +100,9 @@ export default {
       },
       maxWidth: {
         '438px': '438px',
-        '699px': '699px'
+        '699px': '699px',
+        '640px': '640px',
+        '501px': '501px'
       },
       gap: {
         '30px': '30px',

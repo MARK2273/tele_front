@@ -72,6 +72,7 @@ import Stop from "@/assets/svg/Stop.svg?react";
 import Location from "@/assets/svg/Location.svg?react";
 import DoubleMessage from "@/assets/svg/DoubleMessage.svg?react";
 import Transaction from "@/assets/svg/Transaction.svg?react";
+import Announcement from "@/assets/svg/Announcement.svg?react";
 
 export type IconNameType =
   | "notification"
@@ -144,7 +145,8 @@ export type IconNameType =
   | "stop"
   | "location"
   | "doublemessage"
-  | "transaction";
+  | "transaction"
+  | "announcement";
 
 type IconProps = {
   name: IconNameType;
@@ -322,6 +324,8 @@ export const Icon = ({
         return <DoubleMessage {...iconProps} />;
       case "transaction":
         return <Transaction {...iconProps} />;
+      case "announcement":
+        return <Announcement {...iconProps} />;
       default:
         return null;
     }

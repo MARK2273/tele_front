@@ -9,7 +9,7 @@ type ModalProps = {
   parentClassName?: string;
   contentClassName?: string;
   children?: React.ReactNode;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   isOpen: boolean;
   onClose: () => void;
   closeButton?: boolean;
@@ -34,6 +34,7 @@ const Modal = ({
 
   // Explicit Tailwind width classes for each size
   const modalSize = {
+    xs: 'sm:max-w-501px',
     sm: 'md:max-w-699px',
     md: 'max-w-md',
     lg: 'max-w-3xl',

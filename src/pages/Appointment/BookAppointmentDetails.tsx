@@ -345,7 +345,7 @@ const BookAppointmentDetails = () => {
                         variant="filled"
                         title="Continue"
                         className="rounded-10px px-6 !font-bold"
-                        onClick={() => navigate(ROUTES.BOOK_APPOINTMENTS_DETAILS.path)}
+                        onClick={() => navigate(ROUTES.APPOINTMENT_PAYMENT.path)}
                     />
                 </div>
             </div>
