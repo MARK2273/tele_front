@@ -8,7 +8,7 @@ import Modal from '@/stories/Common/Modal/Modal';
 import FileUpload from '@/stories/Common/FileUpload/FileUpload';
 import LongCard from '@/stories/Common/LongCard';
 
-const License: React.FC = () => {
+export const License: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState<String>('');
   const [isFileUploadModalOpen, setIsFileUploadModalOpen] = useState(false);
 
@@ -58,4 +58,4 @@ const License: React.FC = () => {
   );
 };
 
-export default License;
+

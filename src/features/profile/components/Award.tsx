@@ -5,7 +5,6 @@ import { dummyAwardsData } from './dummyData';
 import Modal from '@/stories/Common/Modal/Modal';
 import AwardLogo from '../../../assets/svg/Awards.svg';
 import { useForm, type FieldErrors, type Resolver } from 'react-hook-form';
-import type { FormDataAwards } from './types';
 import { InputField } from '@/stories/Common/Input';
 import FormSelect from '@/components/common/FormSelect';
 import { MONTHS, YEARS } from '@/constants/CommanConstant';
@@ -13,8 +12,9 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { awardSchema } from './ProfileValidationSchema';
 import TextArea from '@/stories/Common/Textarea/Textarea';
 import LongCard from '@/stories/Common/LongCard';
+import type { FormDataAwards } from '../types';
 
-const Awards: React.FC = () => {
+export const Awards: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState<String>('');
   const formResolver: Resolver<FormDataAwards> = yupResolver(awardSchema);
   const {
@@ -175,4 +175,3 @@ const Awards: React.FC = () => {
   );
 };
 
-export default Awards;

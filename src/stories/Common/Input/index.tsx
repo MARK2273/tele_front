@@ -29,7 +29,6 @@ export interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   showErrorMessage?: boolean;
   name?: string;
   register?: UseFormRegister<HTMLInputElement>
-
 }
 
 export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
@@ -82,9 +81,9 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
             placeholder={placeholder}
             value={value}
             autoComplete={autoComplete}
-            {...((register && name) ? register(name) : {})}
             onChange={onChange}
             {...otherProps}
+            {...((register && name) ? register(name) : {})}
             className={clsx(
               'w-full p-3.5 border border-solid border-surface rounded-10px text-sm text-blackdark placeholder:text-primarygray focus:outline-1 focus:outline-primary transition-all ease-in-out duration-300',
               iconFirst ? 'pl-11' : '',

@@ -25,7 +25,7 @@ import CheckboxField from '@/stories/Common/CheckBox';
 import CustomDatePicker from '@/stories/Common/CustomDatePicker/CustomDatePicker';
 import TextArea from '@/stories/Common/Textarea/Textarea';
 
-const ProfileForm = () => {
+export const ProfileForm = () => {
   const [isFileUploadModalOpen, setIsFileUploadModalOpen] = useState(false);
 
   const formResolver: Resolver<FormData> = yupResolver(schema);
@@ -472,4 +472,3 @@ const ProfileForm = () => {
   );
 };
 
-export default ProfileForm;

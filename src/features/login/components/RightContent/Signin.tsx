@@ -26,7 +26,8 @@ const Signin: React.FC<SignInProps> = () => {
     register,
     handleSubmit,
     formState: { errors },
-    watch,
+    getValues,
+    setValue
   } = useForm<SignInFormData>({
     resolver: yupResolver(signInSchema),
     mode: 'onSubmit',
@@ -37,7 +38,8 @@ const Signin: React.FC<SignInProps> = () => {
     },
   });
 
-  const rememberMe = watch('rememberMe');
+  const rememberMe =
+    getValues('rememberMe');
 
   const login = async (credentials: LoginCredentials): Promise<void> => {
     try {
@@ -140,9 +142,9 @@ const Signin: React.FC<SignInProps> = () => {
           <div className="flex items-center justify-between">
             <CheckboxField
               name="rememberMe"
-              register={register}
               id="remember"
-              isChecked={rememberMe}
+              onChange={(rememberMe) => setValue('rememberMe', !rememberMe)}
+              isDefaultChecked={rememberMe}
               label="Remember Me"
               labelClass="whitespace-nowrap"
             />

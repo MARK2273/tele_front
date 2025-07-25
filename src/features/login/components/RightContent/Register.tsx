@@ -23,6 +23,8 @@ const Register = () => {
     register: formRegister,
     watch,
     handleSubmit,
+    getValues,
+    setValue,
     formState: { errors, isSubmitted }
   } = useForm<RegistrationFormInterface>({
     mode: 'onSubmit',
@@ -39,7 +41,9 @@ const Register = () => {
 
 
   const createPassword = watch('createPassword');
-  const remember = watch('remember');
+  const remember = getValues('remember');
+
+
   const hasPassword = createPassword.length > 0;
 
   const registerUser = async (credentials: RegisterCredentials): Promise<void> => {
@@ -159,7 +163,7 @@ const Register = () => {
             placeholder="Create Password"
             icon="lock"
             iconFirst
-            error={getPasswordError()}
+            error={isSubmitted && createPassword.length < 1 ? 'Password is required' : ''}
           />
 
           <PasswordField
@@ -175,8 +179,8 @@ const Register = () => {
           <div className="flex items-center justify-between">
             <CheckboxField
               name='remember'
-              register={formRegister}
-              isChecked={remember}
+              onChange={(remember) => setValue('remember', !remember)}
+              isDefaultChecked={remember}
               id="remember"
               label="Remember Me"
               labelClass="whitespace-nowrap"
@@ -189,11 +193,7 @@ const Register = () => {
               onClick={handleForgotPassword}
             />
           </div>
-
-          <div
-            className={`${hasPassword ? '!h-[130px]' : 'h-[0px]'
-              } overflow-hidden transition-all ease-in-out duration-100`}
-          >
+          <div className={`${createPassword.length > 0 ? '!h-[130px]' : ' '} h-[0px] overflow-hidden transition-all ease-in-out duration-100`}>
             <PasswordChecker password={createPassword} />
           </div>
         </div>
