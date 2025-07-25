@@ -13,15 +13,14 @@ import {
 import { dummyData } from './dummyData';
 import { MONTHS, YEARS } from '@/constants/CommanConstant';
 import FormSelect from '@/components/common/FormSelect';
-import type { FormDataExperienc } from './types';
 import CheckboxField from '@/stories/Common/CheckBox';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { experienceSchema } from './ProfileValidationSchema';
 import LongCard from '@/stories/Common/LongCard';
+import type { FormDataExperienc } from '../types';
 
-const Experience: React.FC = () => {
+export const Experience: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState<String>('');
-
   const formResolver: Resolver<FormDataExperienc> =
     yupResolver(experienceSchema);
   const {

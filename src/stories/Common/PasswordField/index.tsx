@@ -14,6 +14,7 @@ interface PasswordFieldProps extends InputFieldProps {
   parentClassName?: string;
   lastIconparentClassName?: string;
   lastIconClassName?: string;
+  register?: UseFormRegister<HTMLInputElement>
 }
 
 export const PasswordField = (props: Omit<PasswordFieldProps, 'type'>) => {

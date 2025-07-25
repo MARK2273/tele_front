@@ -1,15 +1,15 @@
 import React from 'react';
-import type { UseFormRegisterReturn } from 'react-hook-form';
+import type { UseFormRegister } from 'react-hook-form';
+
 
 interface TextAreaProps {
   label?: string;
   placeholder?: string;
   error?: string;
-  register?: UseFormRegisterReturn;
+  register?: UseFormRegister<HTMLFormElement>;
   rows?: number;
   className?: string;
   name?: string;
-  register?: UseFormRegisterReturn;
 }
 
 const TextArea: React.FC<TextAreaProps> = ({
