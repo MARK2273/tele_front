@@ -33,3 +33,17 @@ export const useUpdateTherapistBasicDetails = (
     ...options,
   });
 };
+
+
+export const useUploadTherapistProfilePicture = (
+  options?: UseMutationOptions<any, AxiosError, {id:string, credentials:any}>
+) => {
+  return useMutation({
+    mutationFn: async ({ id, credentials }) =>
+      therapistService.uploadProfilePic(id, credentials),
+    onError: (error) => {
+      console.error('Therapist Basic Details Updating Failed', error);
+    },
+    ...options,
+  });
+};

@@ -5,6 +5,7 @@ import { useGetLanguages } from '@/api/language';
 import {
   useGetTherapistBasicDetails,
   useUpdateTherapistBasicDetails,
+  useUploadTherapistProfilePicture,
 } from '@/api/therapist';
 import type {
   GetFieldOptionByTypeResponseType,
@@ -16,6 +17,8 @@ import { SectionLoader } from '@/components/common/Loader';
 import {
   GENDER_OPTION,
   MARTIAL_STATUS_OPTION,
+  THERAPIST_ID,
+  USER_ID,
 } from '@/constants/CommonConstant';
 import { GenderEnum, MaritalStatusEnum } from '@/enums';
 import { Button } from '@/stories/Common';
@@ -36,22 +39,25 @@ import {
   type FieldErrors,
   type Resolver,
 } from 'react-hook-form';
-import temp from '../../assets/images/businesswoman-greeting-coworker.png';
+import { schema } from './ProfileValidationSchema';
 import {
   FieldOptionEnum,
   SessionTypeEnum,
   SessionTypeLabelEnum,
 } from './enums';
-import { schema } from './ProfileValidationSchema';
 import type { FormData } from './types';
+
 
 interface OldDataRefType
   extends Omit<GetTherapistBasicDetailsResponseType['data'], 'session_types'> {
   video_session: boolean;
   clinic_session: boolean;
 }
+
+const SERVER_URL = 'http://localhost:3000'
 const ProfileForm = () => {
   const [isFileUpladeModalOpen, setIsFileUpladeModalOpen] = useState(false);
+  const [profileImage, setProfileImage] = useState('')
 
   const formResolver: Resolver<FormData> = yupResolver(schema);
   const {
@@ -123,6 +129,10 @@ const ProfileForm = () => {
     error: logoutError,
   } = useLogout();
 
+  const {  mutateAsync: uploadProfilePicMutation,
+    isPending: isUploadProfilePicLoading,
+    error: uploadProfilePicError,} = useUploadTherapistProfilePicture()
+
   const calculateAge = (birth_date: Date) => {
     const dob = new Date(birth_date);
     const today = new Date();
@@ -176,6 +186,7 @@ const ProfileForm = () => {
           }),
       };
       reset(modifiedObj);
+      setProfileImage(`${SERVER_URL}${profile_image}`)
       return modifiedObj;
     }
   };
@@ -183,7 +194,7 @@ const ProfileForm = () => {
   const fetchBasicDetails = async () => {
     const { data: details }: GetTherapistBasicDetailsResponseType =
       await getBasicDetailsMutation({
-        id: 'fbc9e5db-e8a2-40ca-b3cf-7b1b422c96a3',
+        id: THERAPIST_ID,
       });
     if (!getBasicDetailsError) {
       const initialData = handleReset(details);
@@ -255,6 +266,15 @@ const ProfileForm = () => {
     }
   }, [formWatchElement.age]);
   console.log({ errors });
+
+  const uploadProfilePic = async(file:File)=>{
+    const formData = new FormData();
+    formData.append('profile', file)
+    const {data} = await uploadProfilePicMutation({id:USER_ID, credentials:formData})
+console.log({data});
+setProfileImage(`${SERVER_URL}${data.path}`)
+  }
+console.log({profileImage});
 
   const onSubmit = async () => {
     const vals = getValues();
@@ -329,9 +349,9 @@ const ProfileForm = () => {
         languages: langs,
         profile_image,
         // remove
-        user_id: '44dd7afb-4afb-4970-8328-c5927ece244e',
+        user_id: USER_ID,
       },
-      id: 'fbc9e5db-e8a2-40ca-b3cf-7b1b422c96a3',
+      id: THERAPIST_ID,
     });
 
     if (!updateBasicDetailsError) {
@@ -384,7 +404,7 @@ const ProfileForm = () => {
               <div className="flex items-center gap-4  border rounded-10px  p-3.5 border-gray-200   ">
                 <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center overflow-hidden">
                   <img
-                    src={temp}
+                    src={profileImage}
                     alt="Profile"
                     className="w-full h-full object-cover"
                   />
@@ -717,16 +737,19 @@ const ProfileForm = () => {
             title="Upload Profile Image"
             size="sm"
             closeButton={true}
+            
           >
             <FileUpload
               multiple={false}
               handelSubmit={(files) => {
                 const selectedFile = files[0]?.file;
-                console.log({ files, selectedFile });
+                selectedFile && uploadProfilePic(selectedFile)
+                setIsFileUpladeModalOpen(false)
               }}
               accept={'*/*'}
               className={''}
               NumberOfFileAllowed={2}
+              isSubmitting={isUploadProfilePicLoading}
             />
           </Modal>
         </>
