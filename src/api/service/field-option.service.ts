@@ -1,3 +1,4 @@
+import { TENANT_ID } from '@/constants/CommonConstant';
 import { axiosGet } from '../axios';
 import type { AuthTokens, GetFieldOptionByTypeResponseType } from '../types';
 
@@ -11,7 +12,7 @@ export const fieldOptionService = {
     tokens: AuthTokens;
   }> => {
     const response = await axiosGet(`${BASE_PATH}/type`, {
-      headers: { tenant_id: '406bd299-1a5c-498e-9014-80efbaa63005' },
+      headers: { tenant_id: TENANT_ID },
       params: { type: data.type },
     });
     return response.data;

@@ -1,17 +1,17 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import { useLogout } from '@/api/auth';
 import { useGetFieldOptionsByType } from '@/api/field-option';
 import { useGetLanguages } from '@/api/language';
 import {
   useGetTherapistBasicDetails,
   useUpdateTherapistBasicDetails,
-  useUploadTherapistProfilePicture,
 } from '@/api/therapist';
 import type {
   GetFieldOptionByTypeResponseType,
   GetLanguagesResponseType,
   GetTherapistBasicDetailsResponseType,
 } from '@/api/types';
+import { useUpdateUser, useUploadUserProfilePicture } from '@/api/user';
+import { getAddedAndRemovedItems } from '@/api/utils';
+import { tokenStorage } from '@/api/utils/tokenStorage';
 import FormSelect from '@/components/common/FormSelect';
 import { SectionLoader } from '@/components/common/Loader';
 import {
@@ -20,6 +20,7 @@ import {
   THERAPIST_ID,
   USER_ID,
 } from '@/constants/CommonConstant';
+import { ROUTES } from '@/constants/routePath';
 import { GenderEnum, MaritalStatusEnum } from '@/enums';
 import { Button } from '@/stories/Common';
 import CheckboxField from '@/stories/Common/CheckBox';
@@ -30,15 +31,17 @@ import Modal from '@/stories/Common/Modal/Modal';
 import PhoneField from '@/stories/Common/PhoneNumberInput/PhonNumberInput';
 import TextArea from '@/stories/Common/Textarea/Textarea';
 import { yupResolver } from '@hookform/resolvers/yup';
+import type { AxiosError } from 'axios';
 import { differenceInYears } from 'date-fns';
-import _ from 'lodash';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Controller,
   useForm,
   type FieldErrors,
   type Resolver,
 } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import { schema } from './ProfileValidationSchema';
 import {
   FieldOptionEnum,
@@ -47,19 +50,24 @@ import {
 } from './enums';
 import type { FormData } from './types';
 
-
 interface OldDataRefType
   extends Omit<GetTherapistBasicDetailsResponseType['data'], 'session_types'> {
   video_session: boolean;
   clinic_session: boolean;
 }
 
-const SERVER_URL = 'http://localhost:3000'
+const SERVER_URL = 'http://localhost:3000';
 const ProfileForm = () => {
+  // *** States ***
   const [isFileUpladeModalOpen, setIsFileUpladeModalOpen] = useState(false);
-  const [profileImage, setProfileImage] = useState('')
+  const [profileImage, setProfileImage] = useState('');
 
+  // *** Hooks ***
+  const navigate = useNavigate();
+
+  // *** Hook Form ***
   const formResolver: Resolver<FormData> = yupResolver(schema);
+
   const {
     register,
     handleSubmit,
@@ -92,13 +100,17 @@ const ProfileForm = () => {
     },
   });
 
+  // *** Refs ***
   const languagesOptionsRef = useRef<{ label: string; value: string }[]>([]);
   const specializationOptionsRef = useRef<{ label: string; value: string }[]>(
     []
   );
   const oldValuesRef = useRef<OldDataRefType>(null);
 
+  // *** Watch ***
   const formWatchElement = watch();
+
+  // *** Services ***
   const {
     mutateAsync: getBasicDetailsMutation,
     isPending: isGetBasicDetailsApiPending,
@@ -108,31 +120,25 @@ const ProfileForm = () => {
   const {
     mutateAsync: updateBasicDetailsMutation,
     isPending: isUpdateBasicDetailsApiPending,
-    error: updateBasicDetailsError,
   } = useUpdateTherapistBasicDetails();
 
-  const {
-    mutateAsync: getLanguagesMutation,
-    isPending: isGetLanguageApiPending,
-    error: getLanguagesError,
-  } = useGetLanguages();
+  const { mutateAsync: getLanguagesMutation, error: getLanguagesError } =
+    useGetLanguages();
 
   const {
     mutateAsync: getFieldOptionsByTypeMutation,
-    isPending: isGetFieldOptionApiPending,
     error: getFieldOptionsError,
   } = useGetFieldOptionsByType();
 
   const {
-    mutateAsync: logoutMutation,
-    isPending: isLogoutPending,
-    error: logoutError,
-  } = useLogout();
-
-  const {  mutateAsync: uploadProfilePicMutation,
+    mutateAsync: uploadProfilePicMutation,
     isPending: isUploadProfilePicLoading,
-    error: uploadProfilePicError,} = useUploadTherapistProfilePicture()
+  } = useUploadUserProfilePicture();
 
+  const { mutateAsync: updateUser, isPending: isUpdateUserApiPending } =
+    useUpdateUser();
+
+  // *** Helpers ***
   const calculateAge = (birth_date: Date) => {
     const dob = new Date(birth_date);
     const today = new Date();
@@ -141,7 +147,6 @@ const ProfileForm = () => {
     return age;
   };
 
-  // TOOD= GetTherapistBasicDetailsResponseType
   const handleReset = (data?: GetTherapistBasicDetailsResponseType['data']) => {
     const detailsData = data || oldValuesRef.current;
     if (detailsData && Object.keys(detailsData).length) {
@@ -160,6 +165,10 @@ const ProfileForm = () => {
         profile_image,
         phone,
       } = detailsData;
+
+      const sessionTypes = (
+        detailsData as GetTherapistBasicDetailsResponseType['data']
+      ).session_types;
       const modifiedObj = {
         first_name,
         last_name,
@@ -175,106 +184,115 @@ const ProfileForm = () => {
         marital_status: marital_status || MaritalStatusEnum.SINGLE,
         age: dob ? calculateAge(dob) : null,
         profile_image,
-        ...(detailsData.session_types &&
-          detailsData.session_types.length && {
-            video_session: detailsData.session_types.includes(
-              SessionTypeEnum.VIRTUAL
-            ),
-            clinic_session: detailsData.session_types.includes(
-              SessionTypeEnum.CLINIC
-            ),
+        ...(sessionTypes &&
+          sessionTypes.length && {
+            video_session: sessionTypes.includes(SessionTypeEnum.VIRTUAL),
+            clinic_session: sessionTypes.includes(SessionTypeEnum.CLINIC),
           }),
       };
       reset(modifiedObj);
-      setProfileImage(`${SERVER_URL}${profile_image}`)
+      if (profile_image) {
+        setProfileImage(`${SERVER_URL}${profile_image}`);
+      }
       return modifiedObj;
     }
   };
 
   const fetchBasicDetails = async () => {
-    const { data: details }: GetTherapistBasicDetailsResponseType =
-      await getBasicDetailsMutation({
-        id: THERAPIST_ID,
-      });
-    if (!getBasicDetailsError) {
-      const initialData = handleReset(details);
-      if (initialData) {
-        oldValuesRef.current = initialData;
+    try {
+      const { data: details }: GetTherapistBasicDetailsResponseType =
+        await getBasicDetailsMutation({
+          id: THERAPIST_ID,
+        });
+      if (!getBasicDetailsError) {
+        const initialData = handleReset(details);
+        if (initialData) {
+          oldValuesRef.current = initialData;
+        }
       }
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      const message =
+        axiosError.response?.data?.message || 'Something went wrong';
+      toast.error(message);
     }
   };
-  console.log(getValues());
 
   const fetchLanguages = async () => {
-    const { data: languages }: GetLanguagesResponseType =
-      await getLanguagesMutation();
-    console.log({ languages });
-
-    if (!getLanguagesError) {
-      languagesOptionsRef.current = languages.map((language) => ({
-        label: language.name,
-        value: language.id,
-      }));
+    try {
+      const { data: languages }: GetLanguagesResponseType =
+        await getLanguagesMutation();
+      if (!getLanguagesError) {
+        languagesOptionsRef.current = languages.map((language) => ({
+          label: language.name,
+          value: language.id,
+        }));
+      }
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      const message =
+        axiosError.response?.data?.message || 'Something went wrong';
+      toast.error(message);
     }
-    console.log({ lang: languagesOptionsRef.current });
   };
 
   const fetchSpecializations = async () => {
-    const { data: specializations }: GetFieldOptionByTypeResponseType =
-      await getFieldOptionsByTypeMutation({
-        type: FieldOptionEnum.AREA_OF_FOCUS,
-      });
-    console.log({ specializations, getFieldOptionsError });
+    try {
+      const { data: specializations }: GetFieldOptionByTypeResponseType =
+        await getFieldOptionsByTypeMutation({
+          type: FieldOptionEnum.AREA_OF_FOCUS,
+        });
 
-    if (!getFieldOptionsError) {
-      specializationOptionsRef.current = specializations.data.map((option) => ({
-        label: option.name,
-        value: option.id,
-      }));
+      if (!getFieldOptionsError) {
+        specializationOptionsRef.current = specializations.data.map(
+          (option) => ({
+            label: option.name,
+            value: option.id,
+          })
+        );
+      }
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      const message =
+        axiosError.response?.data?.message || 'Something went wrong';
+      toast.error(message);
     }
-    console.log({ sp: specializationOptionsRef.current });
   };
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        await Promise.all([fetchLanguages(), fetchSpecializations()]);
-        await fetchBasicDetails();
-      } catch (error) {
-        console.error('Error while fetching initial data:', error);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  useMemo(() => {
-    if (formWatchElement.dob) {
-      const age = calculateAge(formWatchElement.dob);
-      if (age > 0) {
-        setValue('age', age);
-      }
-      console.log({ age });
-      console.log({ dob: formWatchElement.dob });
-    }
-  }, [formWatchElement.dob]);
-
-  useMemo(() => {
-    if (formWatchElement.dob) {
-      const age = calculateAge(formWatchElement.dob);
-      setValue('age', age);
-    }
-  }, [formWatchElement.age]);
-  console.log({ errors });
-
-  const uploadProfilePic = async(file:File)=>{
+  const uploadProfilePic = async (file: File) => {
     const formData = new FormData();
-    formData.append('profile', file)
-    const {data} = await uploadProfilePicMutation({id:USER_ID, credentials:formData})
-console.log({data});
-setProfileImage(`${SERVER_URL}${data.path}`)
-  }
-console.log({profileImage});
+    formData.append('profile', file);
+    try {
+      const { data, message } = await uploadProfilePicMutation({
+        id: USER_ID,
+        credentials: formData,
+      });
+      setProfileImage(`${SERVER_URL}${data.path}`);
+      toast.success(message);
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      const message =
+        axiosError.response?.data?.message || 'Something went wrong';
+      toast.error(message);
+    }
+  };
+
+  const onDeleteProfilePic = async () => {
+    try {
+      await updateUser({
+        id: USER_ID,
+        credentials: { profile_image: null },
+      });
+      toast.success('Profile Image updated successfully');
+      setProfileImage('');
+      setValue('profile_image', null);
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      const message =
+        axiosError.response?.data?.message || 'Something went wrong';
+      toast.error(message);
+    }
+  };
 
   const onSubmit = async () => {
     const vals = getValues();
@@ -296,22 +314,14 @@ console.log({profileImage});
       video_session,
     } = vals;
 
-    const langs = {
-      new: _.difference(languages, oldValuesRef.current?.languages || []),
-      deleted: _.difference(oldValuesRef.current?.languages || [], languages),
-    };
-
-    const specializations = {
-      new: _.difference(
-        area_of_focus,
-        oldValuesRef.current?.area_of_focus || []
-      ),
-      deleted: _.difference(
-        oldValuesRef.current?.area_of_focus || [],
-        area_of_focus
-      ),
-    };
-    console.log({ video_session, clinic_session });
+    const langs = getAddedAndRemovedItems(
+      languages,
+      oldValuesRef.current?.languages
+    );
+    const specializations = getAddedAndRemovedItems(
+      area_of_focus,
+      oldValuesRef.current?.area_of_focus
+    );
 
     const newSessionTypesArr: SessionTypeEnum[] = [];
     if (video_session) {
@@ -328,65 +338,82 @@ console.log({profileImage});
       oldSessionTypeArr.push(SessionTypeEnum.CLINIC);
     }
 
-    const sessionTypes = {
-      new: _.difference(newSessionTypesArr, oldSessionTypeArr),
-      deleted: _.difference(oldSessionTypeArr, newSessionTypesArr),
-    };
-    await updateBasicDetailsMutation({
-      credentials: {
-        first_name,
-        last_name,
-        address,
-        bio,
-        clinic_address,
-        area_of_focus: specializations,
-        email,
-        dob,
-        gender,
-        marital_status,
-        phone,
-        session_type: sessionTypes,
-        languages: langs,
-        profile_image,
-        // remove
-        user_id: USER_ID,
-      },
-      id: THERAPIST_ID,
-    });
+    const sessionTypes = getAddedAndRemovedItems(
+      newSessionTypesArr,
+      oldSessionTypeArr
+    );
+    try {
+      const { message: successMessage } = await updateBasicDetailsMutation({
+        credentials: {
+          first_name,
+          last_name,
+          address,
+          bio,
+          clinic_address,
+          area_of_focus: specializations,
+          email,
+          dob,
+          gender,
+          marital_status,
+          phone,
+          session_type: sessionTypes,
+          languages: langs,
+          profile_image,
+          // remove
+          user_id: USER_ID,
+        },
+        id: THERAPIST_ID,
+      });
 
-    if (!updateBasicDetailsError) {
       if (oldValuesRef.current?.email !== email) {
-        await logoutMutation();
+        tokenStorage.clearTokens();
+        navigate(ROUTES.LOGIN.path);
+      } else {
+        toast.success(successMessage);
+        oldValuesRef.current = vals;
       }
+    } catch (err) {
+      handleReset();
+      const axiosError = err as AxiosError;
+      const message =
+        axiosError.response?.data?.message || 'Something went wrong';
+      toast.error(message);
     }
   };
-
-  //   const uploudImagefile = (fileArray)=>{
-  //     const formData = new FormData()
-  //      console.log(fileArray)
-  //      if(fileArray.length > 1){
-  //      fileArray.forEach(element => {
-  //        formData.append('file', element)
-  //      });
-
-  //      }else{
-  //  formData.append('file',fileArray[0])
-  //      }
-
-  //      axios.post("",formData,{
-  //       headers: {
-  //         "Content-Type": "multipart/form-data",
-  //       },
-
-  //     })
-
-  //   }
 
   const onCancel = () => {
     handleReset();
   };
 
-  console.log({ errors });
+  // *** Effects ***
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        await Promise.all([fetchLanguages(), fetchSpecializations()]);
+        await fetchBasicDetails();
+      } catch (error) {
+        console.error('Error while fetching initial data:', error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    if (formWatchElement.dob) {
+      const age = calculateAge(formWatchElement.dob);
+      if (age > 0) {
+        setValue('age', age);
+      }
+    }
+  }, [formWatchElement.dob, setValue]);
+
+  useEffect(() => {
+    if (formWatchElement.dob) {
+      const age = calculateAge(formWatchElement.dob);
+      setValue('age', age);
+    }
+  }, [formWatchElement.age, setValue]);
 
   return (
     <>
@@ -421,12 +448,16 @@ console.log({profileImage});
                       type="button"
                       onClick={() => setIsFileUpladeModalOpen(true)}
                     />
-                    <Button
-                      variant="none"
-                      title="Delete"
-                      className="px-3 py-1 text-red-600 hover:bg-red-50 rounded text-sm"
-                      type="button"
-                    />
+                    {Boolean(profileImage) && (
+                      <Button
+                        variant="none"
+                        title="Delete"
+                        className="px-3 py-1 text-red-600 hover:bg-red-50 rounded text-sm"
+                        type="button"
+                        onClick={onDeleteProfilePic}
+                        isDisabled={isUpdateUserApiPending}
+                      />
+                    )}
                   </div>
                   <p className="text-xs text-gray-500">
                     Your image should be below 2 MB, accepted formats: jpg, png.
@@ -699,52 +730,21 @@ console.log({profileImage});
               </div>
             </form>
           </div>
-          {/* Confirmation Modal */}
-          {/* <Modal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title="Confirm Save"
-        size="sm"
-        closeButton={true}
-      >
-        <div className="text-center">
-          <p className="mb-4">Are you sure you want to save the changes?</p>
-          <div className="flex gap-4 justify-center">
-            <Button
-              variant="none"
-              title="Cancel"
-              className="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50"
-              type="button"
-              onClick={() => setIsModalOpen(false)}
-            />
-            <Button
-              variant="filled"
-              title="Confirm"
-              className="px-4 py-2 bg-green-700 text-white rounded-md hover:bg-green-800"
-              type="button"
-              onClick={() => {
-                console.log('Form Data:', formData);
-                setIsModalOpen(false);
-                reset();
-              }}
-            />
-          </div>
-        </div>
-      </Modal> */}
           <Modal
             isOpen={isFileUpladeModalOpen}
             onClose={() => setIsFileUpladeModalOpen(false)}
             title="Upload Profile Image"
             size="sm"
             closeButton={true}
-            
           >
             <FileUpload
               multiple={false}
               handelSubmit={(files) => {
                 const selectedFile = files[0]?.file;
-                selectedFile && uploadProfilePic(selectedFile)
-                setIsFileUpladeModalOpen(false)
+                if (selectedFile) {
+                  uploadProfilePic(selectedFile);
+                }
+                setIsFileUpladeModalOpen(false);
               }}
               accept={'*/*'}
               className={''}

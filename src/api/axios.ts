@@ -3,7 +3,7 @@ import { tokenStorage } from './utils/tokenStorage';
 import { ROUTES } from '@/constants/routePath';
 import { redirectTo } from '@/helper/redirect';
 
-const BASE_URL = 'http://192.168.14.161:3000/api';
+const BASE_URL = 'http://localhost:3000/api';
 
 console.log(BASE_URL);
 

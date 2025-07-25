@@ -19,7 +19,7 @@ export const schema = yup.object().shape({
     .email('Invalid email address')
     .required('Email is required'),
   phone: yup.string().label('Phone').required(),
-  dob: yup.date().label('Date of birth').nullable().defined(),
+  dob: yup.date().label('Date of birth').defined(),
   gender: yup.string().label('Gender').required(),
   age: yup
     .number()
