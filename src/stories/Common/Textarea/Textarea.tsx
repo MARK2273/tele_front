@@ -15,9 +15,9 @@ const TextArea: React.FC<TextAreaProps> = ({
   label,
   placeholder = '',
   error,
+  register,
   rows = 4,
   className = '',
-  ...rest
 }) => {
   return (
     <div className="w-full">
@@ -29,7 +29,6 @@ const TextArea: React.FC<TextAreaProps> = ({
         rows={rows}
         placeholder={placeholder}
         className={`w-full px-3 py-2 border rounded-10px border-primarylight ${error ? 'border-red-500' : ''} ${className}`}
-        {...rest}
       />
       {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
     </div>
