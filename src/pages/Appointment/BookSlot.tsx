@@ -2,9 +2,15 @@ import { Button, Icon, Image } from "@/stories/Common";
 import rectangle1 from '@/assets/images/Rectangle1.png';
 import { ROUTES } from "@/constants/routePath";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import CustomDatePicker from "@/stories/Common/CustomDatePicker/CustomDatePicker";
 
 const BookSlot = () => {
     const navigate = useNavigate();
+
+    const [selectedTime, setSelectedTime] = useState<string | null>(null);
+
+    const times = ["9:00 AM", "11:00 AM", "11:30 AM", "12:30 PM", "3:30 PM"];
 
     return (
         <div className="bg-white rounded-20px border border-solid border-surface p-5">
@@ -36,9 +42,28 @@ const BookSlot = () => {
                 </div>
                 <div className="flex items-start gap-5">
                     <div className="p-5 w-2/4 bg-surfacelight">
-                        Select Date</div>
+                        <h4 className="text-lg font-bold leading-6 text-blackdark mb-5">Select Date</h4>
+                        <CustomDatePicker
+                            selected={null}
+                            onChange={function (date: Date | null): void {
+                            }}
+                            inline
+                        />
+                    </div>
                     <div className="p-5 w-2/4 bg-surfacelight">
-                        Available Times</div>
+                        <h4 className="text-lg leading-6 font-bold text-blackdark">Available Times on <span> May 22, 2025 </span></h4>
+                        <div className="flex flex-wrap gap-3 mt-5">
+                            {times.map((time) => (
+                                <Button
+                                    key={time}
+                                    onClick={() => setSelectedTime(time)}
+                                    variant={`${selectedTime === time ? "filled" : "outline"}`}
+                                    title={time}
+                                    className="px-5 py-2.5 rounded-10px !leading-22px"
+                                />
+                            ))}
+                        </div>
+                    </div>
                 </div>
                 <div className="flex items-center justify-end gap-5 pt-30px border-t border-solid border-surface">
                     <Button

@@ -2,6 +2,7 @@ import React from 'react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import './datePicker.css';
+import { Icon } from "@/stories/Common";
 
 export interface CustomDatePickerProps {
   selected: Date | null;
@@ -21,6 +22,11 @@ export interface CustomDatePickerProps {
   name?: string;
   id?: string;
   error?: string;
+  inline?: boolean;
+  label?: string;
+  labelClass?: string;
+  isRequired?: boolean;
+  parentClassName?: string;
 }
 
 const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
@@ -41,32 +47,51 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
   name,
   id,
   error,
+  inline,
+  label,
+  labelClass,
+  isRequired,
+  parentClassName,
   ...props
 }) => {
   return (
-    <>
-      <DatePicker
-        selected={selected}
-        onChange={onChange}
-        minDate={minDate}
-        showIcon={true}
-        maxDate={maxDate}
-        dateFormat={dateFormat}
-        placeholderText={placeholderText}
-        showTimeSelect={showTimeSelect}
-        showMonthDropdown={showMonthDropdown}
-        showYearDropdown={showYearDropdown}
-        scrollableYearDropdown={scrollableYearDropdown}
-        dropdownMode={dropdownMode}
-        className={className}
-        isClearable={isClearable}
-        disabled={disabled}
-        name={name}
-        id={id}
-        {...props}
-      />
+    <div className={`w-full ${parentClassName}`}>
+      {label && (
+        <label
+          className={`flex items-center gap-1 text-blackdark text-base font-normal leading-5 whitespace-nowrap mb-2.5 ${labelClass}`}>
+          {label}{' '}
+          {isRequired && <span className="text-red-500 font-medium">*</span>}
+        </label>
+      )}
+      <div className="relative" >
+        <DatePicker
+          selected={selected}
+          onChange={onChange}
+          minDate={minDate}
+          showIcon={true}
+          maxDate={maxDate}
+          dateFormat={dateFormat}
+          placeholderText={placeholderText}
+          showTimeSelect={showTimeSelect}
+          showMonthDropdown={showMonthDropdown}
+          showYearDropdown={showYearDropdown}
+          scrollableYearDropdown={scrollableYearDropdown}
+          dropdownMode={dropdownMode}
+          className={className}
+          isClearable={isClearable}
+          disabled={disabled}
+          name={name}
+          inline={inline}
+          id={id}
+          showPopperArrow={false}
+          {...props}
+        />
+        <div className="absolute top-2/4 -translate-y-2/4 right-3.5 cursor-pointer">
+          <Icon name="calendar" />
+        </div>
+      </div>
       {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
-    </>
+    </div>
   );
 };
 

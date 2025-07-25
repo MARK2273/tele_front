@@ -38,10 +38,16 @@ const BookAppointmentDetails = () => {
                             }),
                         }}
                     />
-                    <CustomDatePicker selected={null} onChange={function (date: Date | null): void {
-                    }} />
-                    <CustomDatePicker selected={null} onChange={function (date: Date | null): void {
-                    }} />
+                    <CustomDatePicker
+                        selected={null}
+                        onChange={function (date: Date | null): void { }}
+                        label='Select Date'
+                    />
+                    <CustomDatePicker
+                        selected={null}
+                        onChange={function (date: Date | null): void { }}
+                        label='Select Time'
+                    />
                     <Select
                         label="Select Therapy Type"
                         labelClassName="!text-base"
