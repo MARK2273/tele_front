@@ -1,9 +1,6 @@
 import { useMemo, useState } from 'react';
 import TabNavigation from '@/stories/Common/TabNavigation/TabNavigation';
-import ProfileForm from '@/features/profile/components/ProfileAdd&EditForm';
-import Experience from '@/features/profile/components/Experience';
-import License from '@/features/profile/components/License';
-import Awards from '@/features/profile/components/Award';
+import { ProfileForm, Awards, License, Experience } from '@/features/profile'
 
 // Main Profile component
 const Profile: React.FC = () => {

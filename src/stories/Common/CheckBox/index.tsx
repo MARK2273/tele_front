@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import React from 'react';
+import type { UseFormRegister } from 'react-hook-form';
 
 interface CheckboxProps {
   id: string;
@@ -14,7 +15,7 @@ interface CheckboxProps {
   labelClass?: string;
   parentClassName?: string;
   isDisabled?: boolean;
-  register?: UseFormRegisterReturn;
+  register?: UseFormRegister<HTMLInputElement>
 }
 
 export const CheckboxField: React.FC<CheckboxProps> = ({
