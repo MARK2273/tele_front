@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import ClinicLogo from "@/assets/images/clinic_logo.png"
 import PhoneField from "@/stories/Common/PhoneNumberInput/PhonNumberInput";
 import { useState } from "react";
+import TimeSelect from "@/stories/Common/TimeSelect";
 
 const BookAppointmentDetails = () => {
 
@@ -45,10 +46,8 @@ const BookAppointmentDetails = () => {
                         onChange={setDate}
                         label='Select Date'
                     />
-                    <CustomDatePicker
-                        selected={date}
-                        onChange={setDate}
-                        label='Select Time'
+                    <TimeSelect
+                        label="Select Time"
                     />
                     <Select
                         label="Select Therapy Type"

@@ -114,7 +114,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
 
   // Function to get custom class for a specific date
   const getCustomDateClass = (date: Date): string => {
-    const customClass = customDateClasses.find(customDate => 
+    const customClass = customDateClasses.find(customDate =>
       customDate.date.getDate() === date.getDate() &&
       customDate.date.getMonth() === date.getMonth() &&
       customDate.date.getFullYear() === date.getFullYear()

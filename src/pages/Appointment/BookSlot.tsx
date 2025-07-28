@@ -19,7 +19,7 @@ const BookSlot = () => {
         { date: new Date(2025, 6, 8), className: 'custom-date-event' },
         { date: new Date(2025, 6, 18), className: 'custom-date-event' },
         { date: new Date(2025, 6, 28), className: 'custom-date-event' },
-      ];
+    ];
 
     return (
         <div className="bg-white rounded-20px border border-solid border-surface p-5">
