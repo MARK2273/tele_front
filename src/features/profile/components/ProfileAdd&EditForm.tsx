@@ -533,7 +533,7 @@ export const ProfileForm = () => {
                       placeholder="Enter first name"
                       register={register}
                       name="first_name"
-                      error={errors.first_name}
+                      error={errors.first_name?.message}
                     />
                   </div>
                   <div>
@@ -545,7 +545,7 @@ export const ProfileForm = () => {
                       placeholder="Enter last name"
                       register={register}
                       name="last_name"
-                      error={errors.last_name}
+                      error={errors.last_name?.message}
                     />
                   </div>
                   <div>
@@ -558,7 +558,7 @@ export const ProfileForm = () => {
                       register={register}
                       name="email"
                       className={errors.email ? 'border-red-500' : ''}
-                      error={errors.email && errors.email.message}
+                      error={errors.email?.message}
                     />
                   </div>
                 </div>
@@ -641,7 +641,7 @@ export const ProfileForm = () => {
                       register={register}
                       name="age"
                       className={errors.age ? 'border-red-500' : ''}
-                      error={errors.age}
+                      error={errors.age?.message}
                     />
                   </div>
                   <div>
@@ -735,7 +735,7 @@ export const ProfileForm = () => {
                     placeholder="Enter clinic address"
                     register={register}
                     parentClassName={`${errors.clinic_address ? 'border-red-500' : ''} !bg-white`}
-                    error={errors.clinic_address}
+                    error={errors.clinic_address?.message}
                     name="clinic_address"
                   />
                 </div>
@@ -750,7 +750,7 @@ export const ProfileForm = () => {
                     placeholder="Enter personal address"
                     register={register}
                     parentClassName={`${errors.address ? 'border-red-500' : ''} !bg-white`}
-                    error={errors.address}
+                    error={errors.address?.message}
                     name="address"
                   />
                 </div>
