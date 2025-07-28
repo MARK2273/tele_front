@@ -107,9 +107,9 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
             </div>
           )}
         </div>
-        {error?.message && showErrorMessage && (
+        {error && showErrorMessage && (
           <p className={clsx('text-xs text-red-500 mt-1.5', errorClass)}>
-            {error?.message}
+            {error}
           </p>
         )}
       </div>
