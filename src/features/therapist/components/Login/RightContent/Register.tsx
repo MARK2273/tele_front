@@ -32,7 +32,7 @@ const TABS = [
 
 const TOTAL_STEPS = TABS.length;
 const OTP_LENGTH = 6;
-const RESEND_COOLDOWN = 60; // seconds
+const RESEND_COOL_DOWN = 60; // seconds
 
 const Register = () => {
   const navigate = useNavigate();
@@ -120,7 +120,7 @@ const Register = () => {
     };
   }, [resendTimer]);
 
-  const verifyOtp = useCallback(async (credentials: VerifyOtpCredentials): Promise<void> => {
+  const verifyOtp = async (credentials: VerifyOtpCredentials): Promise<void> => {
     try {
       // Replace with your actual OTP verification API call
       // const response = await verifyOtpMutation(credentials);
@@ -139,14 +139,14 @@ const Register = () => {
       setOtpValue('');
       showToast(axiosError, 'ERROR');
     }
-  }, [navigate]);
+  }
 
-  const startResendTimer = useCallback(() => {
+  const startResendTimer = () => {
     setCanResend(false);
-    setResendTimer(RESEND_COOLDOWN);
-  }, []);
+    setResendTimer(RESEND_COOL_DOWN);
+  }
 
-  const handleResendOtp = useCallback(async () => {
+  const handleResendOtp =async () => {
     if (!canResend || !tokenFromUrl) return;
 
     try {
@@ -160,9 +160,9 @@ const Register = () => {
     } catch (error) {
       showToast('Failed to resend OTP. Please try again.', 'ERROR');
     }
-  }, [canResend, tokenFromUrl, startResendTimer]);
+  }
 
-  const handleFormSubmit: SubmitHandler<RegistrationFormInterface> = useCallback(async (data) => {
+  const handleFormSubmit: SubmitHandler<RegistrationFormInterface> = async (data) => {
     // This handles the registration (General Info + Password completion)
     const credentials: RegisterCredentials = {
       first_name: data.firstName,
@@ -174,9 +174,9 @@ const Register = () => {
     };
 
     return await registerUser(credentials);
-  }, [registerUser, tokenFromUrl]);
+  }
 
-  const handleOtpSubmit = useCallback(async () => {
+  const handleOtpSubmit = async () => {
     if (otpValue.length !== OTP_LENGTH) {
       setOtpError('Please enter a valid 6-digit OTP code.');
       setIsOtpValid(false);
@@ -189,15 +189,15 @@ const Register = () => {
     };
 
     return await verifyOtp(credentials);
-  }, [otpValue, tokenFromUrl, verifyOtp]);
+  }
 
-  const handleOtpChange = useCallback((value: string) => {
+  const handleOtpChange = (value: string) => {
     setOtpValue(value);
     setOtpError('');
     setIsOtpValid(true);
-  }, []);
+  }
 
-  const isFormValid =useCallback(() => {
+  const isFormValid =() => {
     const { firstName, lastName, email, clinicName, phone, password, confirmPassword, acceptTerms } = watch();
     switch (activeTab) {
       case 'General-Info':
@@ -209,7 +209,7 @@ const Register = () => {
       default:
         return false;
     }
-  },[watch ,activeTab ,otpValue])
+  }
 
   const handleNext =(e?: React.MouseEvent) => {
     e?.preventDefault();
@@ -396,7 +396,7 @@ const Register = () => {
     </div>
   ), [isOtpValid, handleOtpChange, otpValue, otpError, maskEmail]);
 
-  const renderContent = useCallback(() => {
+  const renderContent = () => {
     switch (activeTab) {
       case 'General-Info':
         return renderGeneralInfo;
@@ -407,14 +407,12 @@ const Register = () => {
       default:
         return null;
     }
-  }, [activeTab, renderGeneralInfo, renderPassword, renderVerification]);
+  }
 
-  const currentStep = useMemo(() =>
-      TABS.findIndex((tab) => tab.id === activeTab) + 1,
-    [activeTab]
-  );
+  const currentStep = () =>
+      TABS.findIndex((tab) => tab.id === activeTab) + 1
 
-  const headerContent = useMemo(() => {
+  const headerContent = () => {
     const headers = {
       'General-Info': {
         title: 'Get Started Now',
@@ -431,7 +429,7 @@ const Register = () => {
     };
 
     return headers[activeTab];
-  }, [activeTab, maskEmail]);
+  }
 
   const handleTabClick = (tabId: TabId) => {
       if (isFormValid()) {
@@ -439,22 +437,10 @@ const Register = () => {
       }
   }
 
-  const getButtonTitle = useMemo(() => {
-    switch (activeTab) {
-      case 'General-Info':
-        return 'Continue';
-      case 'Password':
-        return 'Register';
-      case 'Verification':
-        return 'Verify Code';
-      default:
-        return 'Continue';
-    }
-  }, [activeTab]);
 
-  const shouldShowForm = useMemo(() => {
+  const shouldShowForm = () => {
     return activeTab === 'General-Info' || activeTab === 'Password';
-  }, [activeTab]);
+  }
 
   useEffect(() => {
     if (tokenFromUrl) {
@@ -472,16 +458,16 @@ const Register = () => {
 
       <div className="flex flex-col gap-2.5">
         <h4 className="text-2xl font-bold text-blackdark">
-          {headerContent.title}
+          {headerContent().title}
         </h4>
         <p className="text-base font-normal text-primarygray">
-          {headerContent.subtitle}
+          {headerContent().subtitle}
         </p>
       </div>
 
       <div className="flex flex-col gap-3.5">
         <h5 className="text-xl font-normal text-blackdark">
-          Step {currentStep} of {TOTAL_STEPS}
+          Step {currentStep()} of {TOTAL_STEPS}
         </h5>
         {/* set col to 3 for enabling  otp view */}
         <div className="grid grid-cols-2 items-center gap-4">
@@ -511,7 +497,7 @@ const Register = () => {
       </div>
 
       <div className="relative">
-        {shouldShowForm ? (
+        {shouldShowForm() ? (
           <form onSubmit={handleSubmit(handleFormSubmit)}>
             {activeTab === 'Password' ? (
               <Button
@@ -519,7 +505,7 @@ const Register = () => {
                 type="submit"
                 isLoading={isRegisterLoading}
                 isDisabled={!isFormValid()}
-                title={getButtonTitle}
+                title={'Register'}
                 
                 className="w-full rounded-10px !font-bold !leading-5"
               />
@@ -528,7 +514,7 @@ const Register = () => {
                 variant="filled"
                 type="button"
                 isDisabled={!isFormValid()}
-                title={getButtonTitle}
+                title={"Continue"}
                 className="w-full rounded-10px !font-bold !leading-5"
                 onClick={handleNext}
               />
@@ -541,7 +527,7 @@ const Register = () => {
             type="button"
             // isLoading={isVerifyingOtp} 
             isDisabled={!isFormValid()}
-            title={getButtonTitle}
+            title={"Verify Code"}
             className="w-full rounded-10px !font-bold !leading-5"
             onClick={handleOtpSubmit}
           />
