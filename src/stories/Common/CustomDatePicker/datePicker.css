@@ -117,3 +117,24 @@
 .react-datepicker__day--weekend {
   background: #E8ECF3;
 }
+
+/* Custom date classes */
+.custom-date-holiday {
+  background: #FFE6E6 !important;
+  color: #D32F2F !important;
+  font-weight: 600 !important;
+}
+
+.custom-date-holiday:hover {
+  background: #FFCDD2 !important;
+}
+
+.custom-date-event {
+  background: #E3F2FD !important;
+  color: #1976D2 !important;
+  font-weight: 600 !important;
+}
+
+.custom-date-event:hover {
+  background: #BBDEFB !important;
+}

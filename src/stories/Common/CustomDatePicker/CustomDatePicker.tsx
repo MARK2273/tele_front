@@ -6,6 +6,10 @@ import { Button, Icon, type IconNameType } from "@/stories/Common";
 import clsx from 'clsx';
 import Select from '../CustomSelect/Select';
 
+export interface CustomDateClass {
+  date: Date;
+  className: string;
+}
 export interface CustomDatePickerProps {
   selected: Date | null;
   onChange: (date: Date | null) => void;
@@ -35,6 +39,7 @@ export interface CustomDatePickerProps {
   headerClassName?: string;
   legendIndicator?: boolean;
   placement?: "bottom-start" | "bottom-end" | "top-start" | "top-end";
+  customDateClasses?: CustomDateClass[];
 }
 
 const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
@@ -66,6 +71,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
   headerClassName,
   legendIndicator = false,
   placement = "bottom-start",
+  customDateClasses = [],
   ...props
 }) => {
 
@@ -105,6 +111,16 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
   >(placement);
 
   const datePickerRef = useRef<DatePicker | null>(null);
+
+  // Function to get custom class for a specific date
+  const getCustomDateClass = (date: Date): string => {
+    const customClass = customDateClasses.find(customDate => 
+      customDate.date.getDate() === date.getDate() &&
+      customDate.date.getMonth() === date.getMonth() &&
+      customDate.date.getFullYear() === date.getFullYear()
+    );
+    return customClass?.className || '';
+  };
 
   useEffect(() => {
     if (datePickerRef.current) {
@@ -166,6 +182,9 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
             inline={inline}
             id={id}
             showPopperArrow={false}
+            locale="en-GB"
+            calendarStartDay={1}
+            dayClassName={getCustomDateClass}
             {...props}
             renderCustomHeader={({
               date,

@@ -3,7 +3,7 @@ import rectangle1 from '@/assets/images/Rectangle1.png';
 import { ROUTES } from "@/constants/routePath";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import CustomDatePicker from "@/stories/Common/CustomDatePicker/CustomDatePicker";
+import CustomDatePicker, { type CustomDateClass } from "@/stories/Common/CustomDatePicker/CustomDatePicker";
 
 const BookSlot = () => {
     const navigate = useNavigate();
@@ -11,6 +11,15 @@ const BookSlot = () => {
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
     const times = ["9:00 AM", "11:00 AM", "11:30 AM", "12:30 PM", "3:30 PM"];
+    const customDateClasses: CustomDateClass[] = [
+        // Holiday dates (red background)
+        { date: new Date(2025, 6, 15), className: 'custom-date-holiday' },
+        { date: new Date(2025, 6, 25), className: 'custom-date-holiday' },
+        // Event dates (blue background)
+        { date: new Date(2025, 6, 8), className: 'custom-date-event' },
+        { date: new Date(2025, 6, 18), className: 'custom-date-event' },
+        { date: new Date(2025, 6, 28), className: 'custom-date-event' },
+      ];
 
     return (
         <div className="bg-white rounded-20px border border-solid border-surface p-5">
@@ -55,6 +64,7 @@ const BookSlot = () => {
                             parentClassName="bg-surfacelight p-5 rounded-2xl"
                             label="Select Date"
                             labelClass="mb-5 text-lg !font-bold !leading-6"
+                            customDateClasses={customDateClasses}
                         />
                     </div>
                     <div className="p-5 w-2/4 bg-surfacelight rounded-2xl">
