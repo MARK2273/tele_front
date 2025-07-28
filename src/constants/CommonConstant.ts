@@ -82,8 +82,3 @@ export const MARITAL_STATUS = {
 };
 
 export const YEARS = generateYears(1960);
-
-//REMOVE
-export const USER_ID = '8abe9f96-a865-4fc3-8901-5129ca894695';
-export const TENANT_ID = '6e48d215-2b20-4f21-9cd5-ec8db9036061';
-export const THERAPIST_ID = 'cc1bace8-6ef5-4a45-9776-9a77de520efe';

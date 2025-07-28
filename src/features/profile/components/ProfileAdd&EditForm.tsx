@@ -16,8 +16,6 @@ import FormSelect from '@/components/common/FormSelect';
 import {
   GENDER_OPTION,
   MARTIAL_STATUS_OPTION,
-  THERAPIST_ID,
-  USER_ID,
 } from '@/constants/CommonConstant';
 import { ROUTES } from '@/constants/routePath';
 import { GenderEnum, MaritalStatusEnum } from '@/enums';
@@ -27,6 +25,7 @@ import CustomDatePicker from '@/stories/Common/CustomDatePicker/CustomDatePicker
 import FileUpload from '@/stories/Common/FileUpload/FileUpload';
 import { InputField } from '@/stories/Common/Input';
 import Modal from '@/stories/Common/Modal/Modal';
+import DeleteModal from '@/stories/Common/DeleteModal';
 import PhoneField from '@/stories/Common/PhoneNumberInput/PhonNumberInput';
 import TextArea from '@/stories/Common/Textarea/Textarea';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -50,6 +49,10 @@ import {
 } from '@/pages/Profile/enums';
 import type { FormData } from '../types';
 import _ from 'lodash';
+import { useSelector, useDispatch } from 'react-redux';
+import { currentUser } from '@/redux/ducks/user';
+import { Image } from '@/stories/Common';
+import { setUser } from '@/redux/ducks/user';
 
 interface OldDataRefType
   extends Omit<
@@ -61,14 +64,30 @@ interface OldDataRefType
   languages: string[];
 }
 
+interface ModalType {
+  fileUpload: boolean;
+  deleteProfile: boolean;
+}
+
 const SERVER_URL = import.meta.env.VITE_BASE_URL;
 export const ProfileForm = () => {
   // *** States ***
-  const [isFileUpladeModalOpen, setIsFileUpladeModalOpen] = useState(false);
+  const [openModal, setOpenModal] = useState<ModalType>({
+    fileUpload: false,
+    discard: false,
+  });
   const [profileImage, setProfileImage] = useState<string | null>(null);
+
+  // ** Redux **
+  const currentUserData = useSelector(currentUser);
+
+  // ** Vars **
+  const { therapist_id, tenant_id, first_name, last_name } = currentUserData;
+  const user_id = currentUserData.id;
 
   // *** Hooks ***
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   // *** Hook Form ***
   const formResolver: Resolver<FormData> = yupResolver(schema);
@@ -212,7 +231,8 @@ export const ProfileForm = () => {
     try {
       const { data: details }: GetTherapistBasicDetailsResponseType =
         await getBasicDetailsMutation({
-          id: THERAPIST_ID,
+          id: therapist_id,
+          tenant_id,
         });
       if (!getBasicDetailsError) {
         const initialData = handleReset(details);
@@ -244,12 +264,12 @@ export const ProfileForm = () => {
       toast.error(message);
     }
   };
-
   const fetchSpecializations = async () => {
     try {
       const { data: specializations }: GetFieldOptionByTypeResponseType =
         await getFieldOptionsByTypeMutation({
           type: FieldOptionEnum.AREA_OF_FOCUS,
+          tenant_id,
         });
 
       if (!getFieldOptionsError) {
@@ -273,11 +293,13 @@ export const ProfileForm = () => {
     formData.append('profile', file);
     try {
       const { data, message } = await uploadProfilePicMutation({
-        id: USER_ID,
+        id: user_id,
         credentials: formData,
       });
-      setProfileImage(`${SERVER_URL}${data.path}`);
+      const profileImgPath = `${SERVER_URL}${data.path}`;
+      setProfileImage(profileImgPath);
       toast.success(message);
+      dispatch(setUser({ profile_image: profileImgPath }));
     } catch (error) {
       const axiosError = error as AxiosError;
       const message =
@@ -289,18 +311,30 @@ export const ProfileForm = () => {
   const onDeleteProfilePic = async () => {
     try {
       await updateUser({
-        id: USER_ID,
+        id: user_id,
         credentials: { profile_image: null },
       });
       toast.success('Profile Image updated successfully');
       setProfileImage(null);
       setValue('profile_image', null);
+      openCloseModal('deleteProfile', false);
+      dispatch(setUser({ profile_image: null }));
     } catch (error) {
       const axiosError = error as AxiosError;
       const message =
         axiosError.response?.data?.message || 'Something went wrong';
       toast.error(message);
     }
+  };
+
+  const openCloseModal = (
+    modalName: keyof typeof ModalType,
+    actionBool: boolean
+  ) => {
+    setOpenModal((prev) => ({
+      ...prev,
+      [modalName]: actionBool,
+    }));
   };
 
   const onSubmit = async () => {
@@ -368,10 +402,11 @@ export const ProfileForm = () => {
           session_type: sessionTypes,
           languages: langs,
           profile_image,
-          // remove
-          user_id: USER_ID,
+          // REMOVE
+          user_id,
         },
-        id: THERAPIST_ID,
+        id: therapist_id,
+        tenant_id,
       });
 
       if (oldValuesRef.current?.email !== email) {
@@ -381,6 +416,7 @@ export const ProfileForm = () => {
         toast.success(successMessage);
         oldValuesRef.current = { ...vals, email_verified: true };
       }
+      dispatch(setUser({ first_name, last_name, email }));
     } catch (err) {
       handleReset();
       const axiosError = err as AxiosError;
@@ -406,7 +442,7 @@ export const ProfileForm = () => {
     };
 
     fetchData();
-  }, []);
+  }, [currentUser]);
 
   useEffect(() => {
     if (formWatchElement.dob) {
@@ -439,10 +475,14 @@ export const ProfileForm = () => {
               </h3>
               <div className="flex items-center gap-4  border rounded-10px  p-3.5 border-gray-200   ">
                 <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center overflow-hidden">
-                  <img
-                    src={profileImage}
+                  <Image
+                    imgPath={profileImage || ''}
+                    firstName={first_name}
+                    lastName={last_name}
                     alt="Profile"
-                    className="w-full h-full object-cover"
+                    imageClassName="rounded-full object-cover object-center w-full h-full"
+                    className="w-full h-full bg-surface"
+                    initialClassName="!text-base"
                   />
                 </div>
                 <div>
@@ -455,7 +495,7 @@ export const ProfileForm = () => {
                       title="Upload Image"
                       className="px-3 py-1 bg-green-700 text-white rounded text-sm"
                       type="button"
-                      onClick={() => setIsFileUpladeModalOpen(true)}
+                      onClick={() => openCloseModal('fileUpload', true)}
                     />
                     {Boolean(profileImage) && (
                       <Button
@@ -463,7 +503,7 @@ export const ProfileForm = () => {
                         title="Delete"
                         className="px-3 py-1 text-red-600 hover:bg-red-50 rounded text-sm"
                         type="button"
-                        onClick={onDeleteProfilePic}
+                        onClick={() => openCloseModal('deleteProfile', true)}
                         isDisabled={isUpdateUserApiPending}
                       />
                     )}
@@ -747,11 +787,10 @@ export const ProfileForm = () => {
             </form>
           </div>
           <Modal
-            isOpen={isFileUpladeModalOpen}
-            onClose={() => setIsFileUpladeModalOpen(false)}
+            isOpen={openModal.fileUpload}
+            onClose={() => openCloseModal('fileUpload', false)}
             title="Upload Profile Image"
             size="sm"
-            closeButton={true}
           >
             <FileUpload
               multiple={false}
@@ -760,7 +799,7 @@ export const ProfileForm = () => {
                 if (selectedFile) {
                   uploadProfilePic(selectedFile);
                 }
-                setIsFileUpladeModalOpen(false);
+                openCloseModal('fileUpload', false);
               }}
               accept={'*/*'}
               className={''}
@@ -768,6 +807,13 @@ export const ProfileForm = () => {
               isSubmitting={isUploadProfilePicLoading}
             />
           </Modal>
+          <DeleteModal
+            isOpen={openModal.deleteProfile}
+            onClose={() => openCloseModal('deleteProfile')}
+            onSubmit={onDeleteProfilePic}
+            isSubmitLoading={openModal.deleteProfile && isUpdateUserApiPending}
+            moduleName="profile pic"
+          />
         </>
       )}
     </>
