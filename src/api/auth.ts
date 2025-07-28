@@ -9,7 +9,7 @@ import type { AxiosError } from 'axios';
 import type { LoginCredentials, RegisterCredentials, User, AuthTokens, LoginResponse, RegisterResponse, MessageResponse, OTPResponse, BackendResponse } from './types';
 
 // For current user
-export const useCurrentUser = () => {
+export const useGetUser = () => {
   return useQuery({
     queryKey: authQueryKey.getUserKey(),
     queryFn: async (): Promise<User> => {
@@ -28,6 +28,7 @@ export const useCurrentUser = () => {
     },
   });
 };
+
 
 // For login auth operations
 export const useLogin = (
@@ -68,17 +69,8 @@ export const useTherapistRegister = (
   });
 };
 
-export const useTherapistOnboard = (
-  options?: UseMutationOptions<RegisterResponse, AxiosError, RegisterCredentials>
-) => {
-  return useMutation({
-    mutationFn: async (credentials: RegisterCredentials): Promise<RegisterResponse> => {
-      const response = await axiosPost('/auth/therapist-onboard', { data: credentials });
-      return response.data;
-    },
-    ...options
-  });
-};
+
+
 
 // For logout operations
 export const useLogout = (
