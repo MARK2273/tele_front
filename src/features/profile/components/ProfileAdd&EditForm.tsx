@@ -49,18 +49,23 @@ import {
   SessionTypeLabelEnum,
 } from '@/pages/Profile/enums';
 import type { FormData } from '../types';
+import _ from 'lodash';
 
 interface OldDataRefType
-  extends Omit<GetTherapistBasicDetailsResponseType['data'], 'session_types'> {
+  extends Omit<
+    GetTherapistBasicDetailsResponseType['data'],
+    'session_types' | 'languages'
+  > {
   video_session: boolean;
   clinic_session: boolean;
+  languages: string[];
 }
 
-const SERVER_URL = 'http://localhost:3000';
+const SERVER_URL = import.meta.env.VITE_BASE_URL;
 export const ProfileForm = () => {
   // *** States ***
   const [isFileUpladeModalOpen, setIsFileUpladeModalOpen] = useState(false);
-  const [profileImage, setProfileImage] = useState('');
+  const [profileImage, setProfileImage] = useState<string | null>(null);
 
   // *** Hooks ***
   const navigate = useNavigate();
@@ -147,6 +152,11 @@ export const ProfileForm = () => {
     return age;
   };
 
+  const extractIds = (items: { id: string; name: string }[] | string[]) =>
+    _.isArray(items) && _.isObject(items[0])
+      ? items.map((item: { id: string; name: string }) => item.id)
+      : items;
+
   const handleReset = (data?: GetTherapistBasicDetailsResponseType['data']) => {
     const detailsData = data || oldValuesRef.current;
     if (detailsData && Object.keys(detailsData).length) {
@@ -178,8 +188,8 @@ export const ProfileForm = () => {
         email,
         phone,
         dob: dob ? new Date(dob) : null,
-        languages,
-        area_of_focus,
+        languages: extractIds(languages),
+        area_of_focus: extractIds(area_of_focus),
         gender: gender || GenderEnum.MALE,
         marital_status: marital_status || MaritalStatusEnum.SINGLE,
         age: dob ? calculateAge(dob) : null,
@@ -217,7 +227,6 @@ export const ProfileForm = () => {
       toast.error(message);
     }
   };
-
   const fetchLanguages = async () => {
     try {
       const { data: languages }: GetLanguagesResponseType =
@@ -284,7 +293,7 @@ export const ProfileForm = () => {
         credentials: { profile_image: null },
       });
       toast.success('Profile Image updated successfully');
-      setProfileImage('');
+      setProfileImage(null);
       setValue('profile_image', null);
     } catch (error) {
       const axiosError = error as AxiosError;
@@ -316,7 +325,7 @@ export const ProfileForm = () => {
 
     const langs = getAddedAndRemovedItems(
       languages,
-      oldValuesRef.current?.languages
+      oldValuesRef.current?.languages as string[]
     );
     const specializations = getAddedAndRemovedItems(
       area_of_focus,
@@ -370,7 +379,7 @@ export const ProfileForm = () => {
         navigate(ROUTES.LOGIN.path);
       } else {
         toast.success(successMessage);
-        oldValuesRef.current = vals;
+        oldValuesRef.current = { ...vals, email_verified: true };
       }
     } catch (err) {
       handleReset();
@@ -482,7 +491,8 @@ export const ProfileForm = () => {
                     <InputField
                       type="text"
                       placeholder="Enter first name"
-                      {...register('first_name')}
+                      register={register}
+                      name="first_name"
                       error={errors.first_name}
                     />
                   </div>
@@ -493,7 +503,8 @@ export const ProfileForm = () => {
                     <InputField
                       type="text"
                       placeholder="Enter last name"
-                      {...register('last_name')}
+                      register={register}
+                      name="last_name"
                       error={errors.last_name}
                     />
                   </div>
@@ -504,7 +515,8 @@ export const ProfileForm = () => {
                     <InputField
                       type="email"
                       placeholder="Enter email address"
-                      {...register('email')}
+                      register={register}
+                      name="email"
                       className={errors.email ? 'border-red-500' : ''}
                       error={errors.email}
                     />
@@ -586,7 +598,8 @@ export const ProfileForm = () => {
                     <InputField
                       type="number"
                       placeholder="Enter age"
-                      {...register('age')}
+                      register={register}
+                      name="age"
                       className={errors.age ? 'border-red-500' : ''}
                       error={errors.age}
                     />
@@ -648,7 +661,7 @@ export const ProfileForm = () => {
                     <CheckboxField
                       id="profile-checkbox-videoSessions"
                       label={SessionTypeLabelEnum.VIRTUAL}
-                      {...register('video_session')}
+                      register={register}
                       labelPlacement={'end'}
                       name="video_session"
                     />
@@ -656,9 +669,9 @@ export const ProfileForm = () => {
                     <CheckboxField
                       id="profile-checkbox-atClinic"
                       label={SessionTypeLabelEnum.CLINIC}
-                      {...register('clinic_session')}
                       labelPlacement={'end'}
                       name="clinic_session"
+                      register={register}
                     />
                     {/* DESIGN IMPROVEMENT*/}
                     <p className="text-red-800">
@@ -675,9 +688,10 @@ export const ProfileForm = () => {
                   <InputField
                     type="text"
                     placeholder="Enter clinic address"
-                    {...register('clinic_address')}
+                    register={register}
                     parentClassName={`${errors.clinic_address ? 'border-red-500' : ''} !bg-white`}
                     error={errors.clinic_address}
+                    name="clinic_address"
                   />
                 </div>
 
@@ -689,9 +703,10 @@ export const ProfileForm = () => {
                   <InputField
                     type="text"
                     placeholder="Enter personal address"
-                    {...register('address')}
+                    register={register}
                     parentClassName={`${errors.address ? 'border-red-500' : ''} !bg-white`}
                     error={errors.address}
+                    name="address"
                   />
                 </div>
 
@@ -701,7 +716,8 @@ export const ProfileForm = () => {
                     Bio
                   </label>
                   <TextArea
-                    {...register('bio')}
+                    register={register}
+                    name="bio"
                     rows={4}
                     placeholder="Enter your bio (max 500 characters)"
                     className={`w-full px-3 py-2 border-primarylight  border rounded-10px ${errors.bio ? 'border-red-500' : ''}`}

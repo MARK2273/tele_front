@@ -146,9 +146,10 @@ export interface UpdateTherapistBasicDetailsCredentials
 }
 
 export interface GetTherapistBasicDetailsResponseType {
-  data: Omit<FormData, 'video_session' | 'clinic_session'> & {
+  data: Omit<FormData, 'video_session' | 'clinic_session' | 'languages'> & {
     email_verified: boolean;
     session_types: string[];
+    languages: { id: string; name: string }[];
   };
 }
 
