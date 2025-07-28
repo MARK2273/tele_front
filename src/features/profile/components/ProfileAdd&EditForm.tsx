@@ -483,7 +483,7 @@ export const ProfileForm = () => {
                       type="text"
                       placeholder="Enter first name"
                       {...register('first_name')}
-                      error={errors.first_name}
+                      error={errors.first_name &&errors.first_name.message}
                     />
                   </div>
                   <div>
@@ -494,7 +494,7 @@ export const ProfileForm = () => {
                       type="text"
                       placeholder="Enter last name"
                       {...register('last_name')}
-                      error={errors.last_name}
+                      error={errors.last_name &&errors.last_name.message}
                     />
                   </div>
                   <div>
@@ -506,7 +506,7 @@ export const ProfileForm = () => {
                       placeholder="Enter email address"
                       {...register('email')}
                       className={errors.email ? 'border-red-500' : ''}
-                      error={errors.email}
+                      error={errors.email&& errors.email.message}
                     />
                   </div>
                 </div>
@@ -529,7 +529,7 @@ export const ProfileForm = () => {
                               labelClass="block text-sm font-medium text-gray-700 mb-1"
                               isRequired={true}
                               parentClassName="w-full border-primarylight"
-                              inputClass={`w-full rounded-l-none ${errors.phone ? 'border-red-500' : ''} `}
+                              inputClass={`w-full rounded-l-none ${errors.phone&& errors.phone.message ? 'border-red-500' : ''} `}
                               country="us"
                               enableSearch={true}
                               error={errors.phone && errors.phone.message}
@@ -554,7 +554,7 @@ export const ProfileForm = () => {
                         <CustomDatePicker
                           {...field}
                           placeholderText="Select date of birth"
-                          error={errors.dob?.message}
+                          error={errors.dob && errors.dob?.message}
                           selected={field.value}
                           onChange={(date) => field.onChange(date)}
                           maxDate={new Date()}
@@ -587,8 +587,8 @@ export const ProfileForm = () => {
                       type="number"
                       placeholder="Enter age"
                       {...register('age')}
-                      className={errors.age ? 'border-red-500' : ''}
-                      error={errors.age}
+                      className={errors.age && errors.age.message ? 'border-red-500' : ''}
+                      error={errors.age && errors.age.message}
                     />
                   </div>
                   <div>
@@ -601,7 +601,7 @@ export const ProfileForm = () => {
                       options={MARTIAL_STATUS_OPTION}
                       placeholder="Select marital status"
                       error={
-                        errors.marital_status?.message as FieldErrors<FormData>
+                       errors.marital_status && errors.marital_status?.message as FieldErrors<FormData>
                       }
                     />
                   </div>
@@ -617,7 +617,7 @@ export const ProfileForm = () => {
                     control={control}
                     options={languagesOptionsRef.current}
                     placeholder="Select languages"
-                    error={errors.languages?.message as FieldErrors<FormData>}
+                    error={errors.languages && errors.languages?.message as FieldErrors<FormData>}
                     isMulti
                   />
                 </div>
@@ -676,8 +676,8 @@ export const ProfileForm = () => {
                     type="text"
                     placeholder="Enter clinic address"
                     {...register('clinic_address')}
-                    parentClassName={`${errors.clinic_address ? 'border-red-500' : ''} !bg-white`}
-                    error={errors.clinic_address}
+                    parentClassName={`${errors.clinic_address &&errors.clinic_address.message ? 'border-red-500' : ''} !bg-white`}
+                    error={errors.clinic_address &&errors.clinic_address.message}
                   />
                 </div>
 
@@ -690,8 +690,8 @@ export const ProfileForm = () => {
                     type="text"
                     placeholder="Enter personal address"
                     {...register('address')}
-                    parentClassName={`${errors.address ? 'border-red-500' : ''} !bg-white`}
-                    error={errors.address}
+                    parentClassName={`${errors.address && errors.address.message ? 'border-red-500' : ''} !bg-white`}
+                    error={ errors.address && errors.address.message}
                   />
                 </div>
 
