@@ -3,6 +3,7 @@ import type { AxiosError } from 'axios';
 import { useMutation } from '.';
 import { therapistService } from './service/therapist.service';
 import type { UpdateTherapistBasicDetailsCredentials } from './types';
+import { axiosPost, axiosGet } from './axios';
 
 type TherapistBasicDetailsParams = {
   id: string;
@@ -34,5 +35,18 @@ export const useUpdateTherapistBasicDetails = (
     mutationFn: async ({ id, credentials, tenant_id }) =>
       therapistService.updateBasicDetails(id, credentials, tenant_id),
     ...options,
+  });
+};
+
+
+export const useGetTherapistByToken = (
+  options?: UseMutationOptions<OnboardUserResponse, AxiosError, { token: string }>
+) => {
+  return useMutation({
+    mutationFn: async (token: string): Promise<OnboardUserResponse> => {
+      const response = await axiosGet(`user/get-therapist-details?token=${token}`);
+      return response.data;
+    },
+    ...options
   });
 };
