@@ -7,10 +7,16 @@ const Dashboard = React.lazy(() => import('@/pages/Dashboard'));
 const Profile = React.lazy(() => import('@/pages/Profile'));
 const Client = React.lazy(() => import('@/pages/Client'));
 const Appointment = React.lazy(() => import('@/pages/Appointment'));
-const BookAppointment = React.lazy(() => import('@/pages/Appointment/BookAppointment'))
-const BookSlot = React.lazy(() => import('@/pages/Appointment/BookSlot'))
-const BookAppointmentDetails = React.lazy(() => import('@/pages/Appointment/BookAppointmentDetails'))
-const Appointmentpayment = React.lazy(() => import('@/pages/Appointment/AppointmentPayment'))
+const BookAppointment = React.lazy(
+  () => import('@/pages/Appointment/BookAppointment')
+);
+const BookSlot = React.lazy(() => import('@/pages/Appointment/BookSlot'));
+const BookAppointmentDetails = React.lazy(
+  () => import('@/pages/Appointment/BookAppointmentDetails')
+);
+const Appointmentpayment = React.lazy(
+  () => import('@/pages/Appointment/AppointmentPayment')
+);
 const Login = React.lazy(() => import('@/pages/Login'));
 const Register = React.lazy(() => import('@/pages/Login'));
 const Forgot = React.lazy(() => import('@/pages/Login'));
@@ -32,36 +38,36 @@ const TherapistVerification = React.lazy(
 
 export type RoutesType = {
   [key in
-  | 'DEFAULT'
-  | 'DASHBOARD'
-  | 'PROFILE'
-  | 'APPOINTMENT'
-  | 'BOOK_APPOINTMENT'
-  | 'BOOK_SLOT'
-  | 'BOOK_APPOINTMENTS_DETAILS'
-  | 'APPOINTMENT_PAYMENT'
-  | 'CLIENT'
-  | 'MY_CLIENT'
-  | 'CALENDAR'
-  | 'CHAT'
-  | 'SETTINGS'
-  | 'TRANSACTION'
-  | 'USER_MANAGEMENT'
-  | 'THERAPIST_MANAGEMENT'
-  | 'MANAGEMENT'
-  | 'LOGIN'
-  | 'REGISTER'
-  | 'FORGOT'
-  | 'RESETPASSWORD'
-  | 'PASSWORD_CHANGED'
-  | 'VERIFICATION'
-  | 'THERAPIST_LOGIN'
-  | 'THERAPIST_REGISTER'
-  | 'THERAPIST_FORGOT'
-  | 'THERAPIST_RESET_PASSWORD'
-  | 'THERAPIST_PASSWORD_CHANGED'
-  | 'THERAPIST_VERIFICATION'
-  | 'NOT_FOUND']: {
+    | 'DEFAULT'
+    | 'DASHBOARD'
+    | 'PROFILE'
+    | 'APPOINTMENT'
+    | 'BOOK_APPOINTMENT'
+    | 'BOOK_SLOT'
+    | 'BOOK_APPOINTMENTS_DETAILS'
+    | 'APPOINTMENT_PAYMENT'
+    | 'CLIENT'
+    | 'MY_CLIENT'
+    | 'CALENDAR'
+    | 'CHAT'
+    | 'SETTINGS'
+    | 'TRANSACTION'
+    | 'USER_MANAGEMENT'
+    | 'THERAPIST_MANAGEMENT'
+    | 'MANAGEMENT'
+    | 'LOGIN'
+    | 'REGISTER'
+    | 'FORGOT'
+    | 'RESETPASSWORD'
+    | 'PASSWORD_CHANGED'
+    | 'VERIFICATION'
+    | 'THERAPIST_LOGIN'
+    | 'THERAPIST_REGISTER'
+    | 'THERAPIST_FORGOT'
+    | 'THERAPIST_RESET_PASSWORD'
+    | 'THERAPIST_PASSWORD_CHANGED'
+    | 'THERAPIST_VERIFICATION'
+    | 'NOT_FOUND']: {
     path: string;
     headerName?: string;
     routeType: 'public' | 'un-authenticate' | 'authenticate';
@@ -139,7 +145,7 @@ export const ROUTES: RoutesType = {
     element: <TherapistVerification />,
   },
   PROFILE: {
-    path: '/profile',
+    path: '/therapist/profile',
     routeType: 'authenticate',
     element: <Profile />,
   },
@@ -159,13 +165,13 @@ export const ROUTES: RoutesType = {
     path: '/book-appointment',
     routeType: 'authenticate',
     headerName: 'Book Appointment',
-    element: <BookAppointment />
+    element: <BookAppointment />,
   },
   BOOK_SLOT: {
     path: '/book-slot',
     routeType: 'authenticate',
     headerName: 'Book Appointment',
-    element: <BookSlot />
+    element: <BookSlot />,
   },
   BOOK_APPOINTMENTS_DETAILS: {
     path: '/book-appointments-details',

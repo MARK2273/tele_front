@@ -84,7 +84,7 @@ export const Awards: React.FC = () => {
             <InputField
               name="awardName"
               register={register}
-              label='Award Name'
+              label="Award Name"
               type="text"
               placeholder="Enter Award Name"
               error={errors.awardName?.message}
@@ -174,4 +174,3 @@ export const Awards: React.FC = () => {
     </div>
   );
 };
-

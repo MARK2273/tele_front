@@ -22,6 +22,7 @@ interface FileUploadProps {
   className?: string;
   existingFiles?: FileItem[]; // Already uploaded files
   onFileRemove?: (fileId: string) => void; // Callback for removing existing files
+  isSubmitting?:boolean
 }
 
 const fileICON = {
@@ -48,6 +49,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
   noLimit = true,
   existingFiles = [],
   onFileRemove,
+  isSubmitting = false
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [selectedFiles, setSelectedFiles] = useState<FileItem[]>([]);
@@ -287,6 +289,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             className="rounded-10px w-30"
             type="submit"
             onClick={() => handelSubmit(selectedFiles)}
+            isLoading={isSubmitting}
           />
         </div>
       )}

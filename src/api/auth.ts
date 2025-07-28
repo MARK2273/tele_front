@@ -56,6 +56,30 @@ export const useRegister = (
   });
 };
 
+export const useTherapistRegister = (
+  options?: UseMutationOptions<RegisterResponse, AxiosError, RegisterCredentials>
+) => {
+  return useMutation({
+    mutationFn: async (credentials: RegisterCredentials): Promise<RegisterResponse> => {
+      const response = await axiosPost('/auth/therapist-register', { data: credentials });
+      return response.data;
+    },
+    ...options
+  });
+};
+
+export const useTherapistOnboard = (
+  options?: UseMutationOptions<RegisterResponse, AxiosError, RegisterCredentials>
+) => {
+  return useMutation({
+    mutationFn: async (credentials: RegisterCredentials): Promise<RegisterResponse> => {
+      const response = await axiosPost('/auth/therapist-onboard', { data: credentials });
+      return response.data;
+    },
+    ...options
+  });
+};
+
 // For logout operations
 export const useLogout = (
   options?: UseMutationOptions<MessageResponse, AxiosError, void>

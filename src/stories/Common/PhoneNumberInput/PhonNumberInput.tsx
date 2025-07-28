@@ -8,12 +8,7 @@ import 'react-phone-input-2/lib/style.css';
 import './styles.css';
 
 interface PhoneInputEventProps {
-  onChange: (
-    value: string,
-    data: CountryData | object,
-    event: React.ChangeEvent<HTMLInputElement>,
-    formattedValue: string
-  ) => void;
+  onChange: (formattedValue: string) => void;
   onMount: (
     value: string,
     data: CountryData | object,
@@ -54,6 +49,7 @@ export const PhoneField: React.FC<PhoneFieldProps> = ({
   portalId = '',
   dropdownClass,
   isModal = false,
+  value,
   ...props
 }) => {
   const [dropDownPosition, setDropDownPosition] = useState<number>(0);
@@ -100,7 +96,7 @@ export const PhoneField: React.FC<PhoneFieldProps> = ({
     }
   }, [portalId, isReadOnly]);
 
-  if (isReadOnly && (!props.value || props.value === '-')) {
+  if (isReadOnly && (!value || value === '-')) {
     return <span className="text-sm text-primarygray">-</span>;
   }
 
@@ -124,6 +120,7 @@ export const PhoneField: React.FC<PhoneFieldProps> = ({
       )}
       <div ref={phoneDivRef} className={clsx('relative', inputParentClassName)}>
         <PhoneInput
+          value={value}
           dropdownStyle={portalId ? { top: dropDownPosition } : undefined}
           country={country}
           enableAreaCodes={true}
@@ -151,7 +148,10 @@ export const PhoneField: React.FC<PhoneFieldProps> = ({
           )}
           searchClass=""
           onMount={onMount}
-          onChange={onChange}
+          // TO_SEE
+          onChange={(value, data, event, formattedValue) => {
+            onChange?.(formattedValue); // ✅ pass formatted value back up
+          }}
           disabled={isReadOnly || disabled}
         />
         {error && (

@@ -1,3 +1,6 @@
+import type { FormData } from '@/pages/Profile/types';
+
+// Core User and Auth Types
 // ==========================================
 // User and Role Types
 // ==========================================
@@ -55,8 +58,6 @@ export interface OTPRequest {
   token: string;
 }
 
-
-
 // ==========================================
 // API Response Types
 // ==========================================
@@ -100,6 +101,68 @@ export interface BackendLoginData {
   user: User;
 }
 
+// Context Type
+export interface AuthContextType {
+  // Data from React Query
+  user: User | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  error: string | null;
+
+  // Mutations
+  login: (credentials: LoginCredentials) => Promise<void>;
+  register: (credentials: RegisterCredentials) => Promise<void>;
+  logout: () => void;
+  refreshAuthToken: () => Promise<void>;
+
+  // Mutation states
+  isLoginLoading: boolean;
+  isRegisterLoading: boolean;
+  isLogoutLoading: boolean;
+  loginError: string | null;
+  registerError: string | null;
+
+  // Utilities
+  clearError: () => void;
+}
+
+export interface UpdateTherapistBasicDetailsCredentials
+  extends Omit<
+    FormData,
+    | 'gender'
+    | 'languages'
+    | 'marital_status'
+    | 'area_of_focus'
+    | 'video_session'
+    | 'clinic_session'
+    | 'age'
+  > {
+  gender: string;
+  marital_status: string;
+  languages: { new: string[]; deleted: string[] };
+  area_of_focus: { new: string[]; deleted: string[] };
+  session_type: { new: string[]; deleted: string[] };
+  user_id: string;
+}
+
+export interface GetTherapistBasicDetailsResponseType {
+  data: Omit<FormData, 'video_session' | 'clinic_session'> & {
+    email_verified: boolean;
+    session_types: string[];
+  };
+}
+
+export interface GetLanguagesResponseType {
+  data: {
+    id: string;
+    code: string;
+    name: string;
+  }[];
+}
+
+export interface GetFieldOptionByTypeResponseType {
+  data: { data: { id: string; name: string }[] };
+}
 export interface BackendRegisterData {
   token: string;
   user: User;
@@ -133,7 +196,9 @@ export interface APIError {
 // Type Guards
 // ==========================================
 
-export const isAuthenticatedUser = (user: User | null): user is AuthenticatedUser => {
+export const isAuthenticatedUser = (
+  user: User | null
+): user is AuthenticatedUser => {
   return Boolean(user && 'accessToken' in user && 'id' in user);
 };
 
@@ -146,7 +211,9 @@ export const isAPIError = (response: unknown): response is APIError => {
   );
 };
 
-export const isBackendResponse = <T>(response: unknown): response is BackendResponse<T> => {
+export const isBackendResponse = <T>(
+  response: unknown
+): response is BackendResponse<T> => {
   return (
     typeof response === 'object' &&
     response !== null &&
@@ -154,5 +221,3 @@ export const isBackendResponse = <T>(response: unknown): response is BackendResp
     typeof (response as BackendResponse<T>).success === 'boolean'
   );
 };
-
-
