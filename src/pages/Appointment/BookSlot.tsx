@@ -41,16 +41,23 @@ const BookSlot = () => {
                     </div>
                 </div>
                 <div className="flex items-start gap-5">
-                    <div className="p-5 w-2/4 bg-surfacelight">
-                        <h4 className="text-lg font-bold leading-6 text-blackdark mb-5">Select Date</h4>
+                    <div className="w-2/4">
                         <CustomDatePicker
                             selected={null}
                             onChange={function (date: Date | null): void {
                             }}
                             inline
+                            showIcon={false}
+                            showMonthDropdown={false}
+                            showYearDropdown={false}
+                            headerClassName="rounded-10px"
+                            legendIndicator
+                            parentClassName="bg-surfacelight p-5 rounded-2xl"
+                            label="Select Date"
+                            labelClass="mb-5 text-lg !font-bold !leading-6"
                         />
                     </div>
-                    <div className="p-5 w-2/4 bg-surfacelight">
+                    <div className="p-5 w-2/4 bg-surfacelight rounded-2xl">
                         <h4 className="text-lg leading-6 font-bold text-blackdark">Available Times on <span> May 22, 2025 </span></h4>
                         <div className="flex flex-wrap gap-3 mt-5">
                             {times.map((time) => (
