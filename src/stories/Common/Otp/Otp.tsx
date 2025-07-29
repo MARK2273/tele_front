@@ -9,9 +9,10 @@ interface OtpProps {
     autoFocus?: boolean;
     placeholder?: string;
     className?: string;
+    value?:string
 }
 
-const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
+const Otp = ({ setValue, length = 6, isValid, value }: OtpProps) => {
     const [OtpValue, setOtpValue] = useState(Array.from({ length }).fill(''))
 
     const handleCopiedOtp = (e: ClipboardEvent) => {
@@ -27,6 +28,14 @@ const Otp = ({ setValue, length = 6, isValid }: OtpProps) => {
         }
         setOtpValue(newOtpValue);
     };
+   
+    useEffect(() => {
+     if(!value){
+        setOtpValue(Array.from({ length }).fill(''))
+     }
+    },[value])
+
+    
 
     useEffect(() => {
         const input = document.getElementById('input-otp-div')

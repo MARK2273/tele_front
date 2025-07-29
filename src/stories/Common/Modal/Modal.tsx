@@ -3,13 +3,15 @@ import React, { type JSX } from 'react';
 import Button from '../Button';
 import Icon from '../Icon';
 
+export type ModalSizeType = 'xs' | 'sm' | 'md' | 'lg';
+
 type ModalProps = {
   title?: string;
   className?: string;
   parentClassName?: string;
   contentClassName?: string;
   children?: React.ReactNode;
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: ModalSizeType;
   isOpen: boolean;
   onClose: () => void;
   closeButton?: boolean;
@@ -76,21 +78,23 @@ const Modal = ({
                 className="text-blackdark !p-0"
                 aria-label="Close modal"
                 icon={
-                  <Icon name='close' className='w-30px h-30px icon-wrapper' />
+                  <Icon name="close" className="w-30px h-30px icon-wrapper" />
                 }
               />
             )}
           </div>
         )}
-        <div className={clsx('p-30px pt-5 overflow-y-auto', contentClassName,
-          footer ? "max-h-[calc(100dvh-206px)]" : "max-h-[calc(100dvh-126px)]"
-        )}>
+        <div
+          className={clsx(
+            'p-30px pt-5 overflow-y-auto',
+            contentClassName,
+            footer ? 'max-h-[calc(100dvh-206px)]' : 'max-h-[calc(100dvh-126px)]'
+          )}
+        >
           {children}
         </div>
         {footer && (
-          <div className={clsx('p-30px pt-0', footerClassName)}>
-            {footer}
-          </div>
+          <div className={clsx('p-30px pt-0', footerClassName)}>{footer}</div>
         )}
       </div>
     </div>

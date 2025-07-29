@@ -33,18 +33,19 @@ const SignIn = () => {
         if (email_verified) {
           const tokens = { accessToken: token, refreshToken };
           tokenStorage.setTokens(tokens);
-
           dispatch(setUser({ ...data, accessToken: token, refreshToken }));
           navigate(ROUTES.DASHBOARD.path);
         } else {
-          showToast("A verification OTP has been sent to your registered email address.");
+          showToast(
+            'A verification OTP has been sent to your registered email address.'
+          );
           navigate(ROUTES.VERIFICATION.path, {
             state: { email: credentials.email, token },
           });
         }
       }
     } catch (error: unknown) {
-      showToast(error as AxiosError<ErrorResponse>, "ERROR");
+      showToast(error as AxiosError<ErrorResponse>, 'ERROR');
     }
   };
 
@@ -59,7 +60,7 @@ const SignIn = () => {
     defaultValues: {
       email: '',
       password: '',
-      rememberMe: false
+      rememberMe: false,
     },
   });
 
@@ -101,7 +102,7 @@ const SignIn = () => {
             placeholder="Email"
             icon="email"
             iconFirst
-            inputClass='!border-primarylight'
+            inputClass="!border-primarylight"
             error={errors.email?.message}
             autoComplete="email"
           />

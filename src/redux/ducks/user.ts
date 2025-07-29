@@ -1,4 +1,3 @@
-import { jwtUtils } from '@/api/utils/jwtUtlis';
 import { tokenStorage } from '@/api/utils/tokenStorage';
 import { storageHelper } from '@/helper';
 import { type PayloadAction, createSlice } from '@reduxjs/toolkit';
@@ -19,20 +18,23 @@ export type UserState = {
   tokenInfo?: {
     [key: string]: number | string | (string | number)[];
   };
+  profile_image: string | null;
 };
-
-
 
 const getInitialUserState = (): UserState => {
   const accessToken = tokenStorage.getAccessToken();
   const refreshToken = tokenStorage.getRefreshToken();
-  const decoded = jwtUtils.getUserFromToken(accessToken || '');
-
+  const userData = localStorage.getItem('user');
+  if (userData) {
+    const parsedData = JSON.parse(userData);
+    return {
+      ...parsedData,
+      accessToken,
+      refreshToken,
+      tokenInfo: undefined,
+    };
+  }
   return {
-    id: decoded?.id?.toString() || '',
-    email: decoded?.email?.toString() || '',
-    name: decoded?.name?.toString() || '',
-    role: decoded?.role?.toString() || '',
     accessToken,
     refreshToken,
     tokenInfo: undefined,
@@ -46,6 +48,14 @@ const user = createSlice({
   initialState,
   reducers: {
     setUser: (state, action: PayloadAction<Partial<UserState>>) => {
+      const userDataExists = localStorage.getItem('user');
+      if (userDataExists) {
+        const parsedData = JSON.parse(userDataExists);
+        const userObj = { ...parsedData, ...action.payload };
+        localStorage.setItem('user', JSON.stringify(userObj));
+      } else {
+        localStorage.setItem('user', JSON.stringify(action.payload));
+      }
       return { ...state, ...action.payload };
     },
     clearUser: (

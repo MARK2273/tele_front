@@ -1,11 +1,11 @@
 {
-  "name": "cyti_phycological",
+  "name": "telehealth",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc --noEmit  && vite build",
     "preview": "vite preview",
     "preview:build": "npm run build && npm run preview",
     "lint": "eslint .",

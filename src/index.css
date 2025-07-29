@@ -43,6 +43,3 @@ input[type="range"]::-moz-range-thumb {
   background: transparent;
   border: none;
 }
-.time_picker_parent .react-datepicker__time-list::-webkit-scrollbar {
-  display: none;
-}
