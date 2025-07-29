@@ -75,6 +75,7 @@ import Transaction from "@/assets/svg/Transaction.svg?react";
 import Announcement from "@/assets/svg/Announcement.svg?react";
 import CalendarLeftArrow from "@/assets/svg/CalendarLeftArrow.svg?react";
 import CalendarRightArrow from "@/assets/svg/CalendarRightArrow.svg?react";
+import SmallLogo from "@/assets/svg/SmallLogo.svg?react";
 
 export type IconNameType =
   | "notification"
@@ -150,7 +151,8 @@ export type IconNameType =
   | "transaction"
   | "announcement"
   | "calendarLeftArrow"
-  | "calendarRightArrow";
+  | "calendarRightArrow"
+  | "smallLogo";
 
 type IconProps = {
   name: IconNameType;
@@ -334,6 +336,8 @@ export const Icon = ({
         return <CalendarLeftArrow {...iconProps} />;
       case "calendarRightArrow":
         return <CalendarRightArrow {...iconProps} />;
+      case "smallLogo":
+        return <SmallLogo {...iconProps} />;
       default:
         return null;
     }
