@@ -153,7 +153,7 @@ export const TimeSelect: React.FC<DatePickerProps & TimeSelectProps> = (
                         onClick={handleIconClick}
                         className={`absolute right-3 top-2/4 -translate-y-2/4 ${isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
                             }`}>
-                        <Icon name="todotimer" />
+                        <Icon name="todotimer" className="text-blackdark" />
                     </div>
                 </div>
             </div>

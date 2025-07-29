@@ -119,22 +119,48 @@
 }
 
 /* Custom date classes */
-.custom-date-holiday {
-  background: #FFE6E6 !important;
-  color: #D32F2F !important;
-  font-weight: 600 !important;
-}
-
-.custom-date-holiday:hover {
-  background: #FFCDD2 !important;
-}
 
 .custom-date-event {
-  background: #E3F2FD !important;
-  color: #1976D2 !important;
-  font-weight: 600 !important;
+  position: relative;
 }
-
-.custom-date-event:hover {
-  background: #BBDEFB !important;
+.custom-date-event::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: #08A045;
+  bottom: 5px;
+}
+.time_picker_parent .react-datepicker__time-list::-webkit-scrollbar {
+  display: none;
+}
+.time_picker_parent .react-datepicker,
+.time_picker_parent {
+  width: auto;  
+}
+.time_picker_parent .react-datepicker__header {
+  padding-top: 8px;
+  background: #43573C;  
+}
+.time_picker_parent .react-datepicker-time__header {
+  color: white;
+}
+.time_picker_parent .react-datepicker__time-list-item  {
+  height: auto !important;
+  padding: 10px !important;
+}
+.time_picker_parent .react-datepicker__time-container {
+  border: 1px solid #43573C;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.react-datepicker__time-list-item--selected {
+  background-color: #43573C !important;
+}
+.react-datepicker__time-list-item:hover {
+  background-color: #BAD4B7 !important;
+}
+.react-datepicker__time-list-item--selected:hover {
+  background-color: #43573C !important;
 }
