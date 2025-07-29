@@ -4,7 +4,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 import './datePicker.css';
 import { Button, Icon, type IconNameType } from "@/stories/Common";
 import clsx from 'clsx';
-import Select from '../CustomSelect/Select';
+import Select from '../Select';
 
 export interface CustomDateClass {
   date: Date;
