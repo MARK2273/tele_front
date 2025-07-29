@@ -3,7 +3,7 @@ import React, { forwardRef, type JSX } from 'react';
 import ReactSelect, { type GroupBase, type SelectInstance, type StylesConfig, components as defaultComponents } from 'react-select';
 import CreatableSelect from 'react-select/creatable';
 import SectionLoader from '../Loader/Spinner';
-import Icon from '../Icon';
+import Icon, { type IconNameType } from '../Icon';
 export type OptionTypeGlobal = { label?: string; value: string };
 
 export type SelectGroup = GroupBase<OptionTypeGlobal>;
@@ -12,6 +12,15 @@ export type DefaultStylesConfig<OptionType> = StylesConfig<
     boolean,
     GroupBase<OptionType>
 >;
+
+
+export type SelectOption = {
+  value: string | number;
+  label: string;
+  disabled?: boolean;
+  icon?: IconNameType;
+};
+
 export interface SelectProps<
     Option,
     IsMulti extends boolean,
