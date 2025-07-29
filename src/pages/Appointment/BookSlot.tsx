@@ -2,9 +2,24 @@ import { Button, Icon, Image } from "@/stories/Common";
 import rectangle1 from '@/assets/images/Rectangle1.png';
 import { ROUTES } from "@/constants/routePath";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import CustomDatePicker, { type CustomDateClass } from "@/stories/Common/CustomDatePicker/CustomDatePicker";
 
 const BookSlot = () => {
     const navigate = useNavigate();
+
+    const [selectedTime, setSelectedTime] = useState<string | null>(null);
+
+    const times = ["9:00 AM", "11:00 AM", "11:30 AM", "12:30 PM", "3:30 PM"];
+    const customDateClasses: CustomDateClass[] = [
+        // Holiday dates (red background)
+        { date: new Date(2025, 6, 15), className: 'custom-date-holiday' },
+        { date: new Date(2025, 6, 25), className: 'custom-date-holiday' },
+        // Event dates (blue background)
+        { date: new Date(2025, 6, 8), className: 'custom-date-event' },
+        { date: new Date(2025, 6, 18), className: 'custom-date-event' },
+        { date: new Date(2025, 6, 28), className: 'custom-date-event' },
+    ];
 
     return (
         <div className="bg-white rounded-20px border border-solid border-surface p-5">
@@ -35,10 +50,37 @@ const BookSlot = () => {
                     </div>
                 </div>
                 <div className="flex items-start gap-5">
-                    <div className="p-5 w-2/4 bg-surfacelight">
-                        Select Date</div>
-                    <div className="p-5 w-2/4 bg-surfacelight">
-                        Available Times</div>
+                    <div className="w-2/4">
+                        <CustomDatePicker
+                            selected={null}
+                            onChange={function (date: Date | null): void {
+                            }}
+                            inline
+                            showIcon={false}
+                            showMonthDropdown={false}
+                            showYearDropdown={false}
+                            headerClassName="rounded-10px"
+                            legendIndicator
+                            parentClassName="bg-surfacelight p-5 rounded-2xl"
+                            label="Select Date"
+                            labelClass="mb-5 text-lg !font-bold !leading-6"
+                            customDateClasses={customDateClasses}
+                        />
+                    </div>
+                    <div className="p-5 w-2/4 bg-surfacelight rounded-2xl">
+                        <h4 className="text-lg leading-6 font-bold text-blackdark">Available Times on <span> May 22, 2025 </span></h4>
+                        <div className="flex flex-wrap gap-3 mt-5">
+                            {times.map((time) => (
+                                <Button
+                                    key={time}
+                                    onClick={() => setSelectedTime(time)}
+                                    variant={`${selectedTime === time ? "filled" : "outline"}`}
+                                    title={time}
+                                    className="px-5 py-2.5 rounded-10px !leading-22px"
+                                />
+                            ))}
+                        </div>
+                    </div>
                 </div>
                 <div className="flex items-center justify-end gap-5 pt-30px border-t border-solid border-surface">
                     <Button

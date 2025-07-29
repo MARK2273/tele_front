@@ -8,13 +8,19 @@ import { axiosPost, axiosGet } from './axios';
 type TherapistBasicDetailsParams = {
   id: string;
   credentials: UpdateTherapistBasicDetailsCredentials;
+  tenant_id: string;
 };
 
 export const useGetTherapistBasicDetails = (
-  options?: UseMutationOptions<any, AxiosError, { id: string }>
+  options?: UseMutationOptions<
+    any,
+    AxiosError,
+    { id: string; tenant_id: string }
+  >
 ) => {
   return useMutation({
-    mutationFn: async ({ id }) => therapistService.getBasicDetails(id),
+    mutationFn: async ({ id, tenant_id }) =>
+      therapistService.getBasicDetails(id, tenant_id),
     onError: (error) => {
       console.error('Therapist Basic Details Fetching Failed', error);
     },
@@ -26,8 +32,8 @@ export const useUpdateTherapistBasicDetails = (
   options?: UseMutationOptions<any, AxiosError, TherapistBasicDetailsParams>
 ) => {
   return useMutation({
-    mutationFn: async ({ id, credentials }) =>
-      therapistService.updateBasicDetails(id, credentials),
+    mutationFn: async ({ id, credentials, tenant_id }) =>
+      therapistService.updateBasicDetails(id, credentials, tenant_id),
     ...options,
   });
 };

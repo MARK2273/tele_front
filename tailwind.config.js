@@ -11,6 +11,7 @@ export default {
         primarylight: '#BABA9E',
         primary: '#43573C',
         primarydarklight: '#8AAC97',
+        greendarklight: '#BAD4B7',
         primarygray: '#6B6B6B',
         surface: '#E8ECF3',
         surfacelight: '#F8FBFF',

@@ -16,8 +16,6 @@ import FormSelect from '@/components/common/FormSelect';
 import {
   GENDER_OPTION,
   MARTIAL_STATUS_OPTION,
-  THERAPIST_ID,
-  USER_ID,
 } from '@/constants/CommonConstant';
 import { ROUTES } from '@/constants/routePath';
 import { GenderEnum, MaritalStatusEnum } from '@/enums';
@@ -27,6 +25,7 @@ import CustomDatePicker from '@/stories/Common/CustomDatePicker/CustomDatePicker
 import FileUpload from '@/stories/Common/FileUpload/FileUpload';
 import { InputField } from '@/stories/Common/Input';
 import Modal from '@/stories/Common/Modal/Modal';
+import DeleteModal from '@/stories/Common/DeleteModal';
 import PhoneField from '@/stories/Common/PhoneNumberInput/PhonNumberInput';
 import TextArea from '@/stories/Common/Textarea/Textarea';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -49,21 +48,46 @@ import {
   SessionTypeLabelEnum,
 } from '@/pages/Profile/enums';
 import type { FormData } from '../types';
+import _ from 'lodash';
+import { useSelector, useDispatch } from 'react-redux';
+import { currentUser } from '@/redux/ducks/user';
+import { Image } from '@/stories/Common';
+import { setUser } from '@/redux/ducks/user';
 
 interface OldDataRefType
-  extends Omit<GetTherapistBasicDetailsResponseType['data'], 'session_types'> {
+  extends Omit<
+    GetTherapistBasicDetailsResponseType['data'],
+    'session_types' | 'languages'
+  > {
   video_session: boolean;
   clinic_session: boolean;
+  languages: string[];
 }
 
-const SERVER_URL = 'http://localhost:3000';
+interface ModalType {
+  fileUpload: boolean;
+  deleteProfile: boolean;
+}
+
+const SERVER_URL = import.meta.env.VITE_BASE_URL;
 export const ProfileForm = () => {
   // *** States ***
-  const [isFileUpladeModalOpen, setIsFileUpladeModalOpen] = useState(false);
-  const [profileImage, setProfileImage] = useState('');
+  const [openModal, setOpenModal] = useState<ModalType>({
+    fileUpload: false,
+    discard: false,
+  });
+  const [profileImage, setProfileImage] = useState<string | null>(null);
+
+  // ** Redux **
+  const currentUserData = useSelector(currentUser);
+
+  // ** Vars **
+  const { therapist_id, tenant_id, first_name, last_name } = currentUserData;
+  const user_id = currentUserData.id;
 
   // *** Hooks ***
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   // *** Hook Form ***
   const formResolver: Resolver<FormData> = yupResolver(schema);
@@ -147,6 +171,11 @@ export const ProfileForm = () => {
     return age;
   };
 
+  const extractIds = (items: { id: string; name: string }[] | string[]) =>
+    _.isArray(items) && _.isObject(items[0])
+      ? items.map((item: { id: string; name: string }) => item.id)
+      : items;
+
   const handleReset = (data?: GetTherapistBasicDetailsResponseType['data']) => {
     const detailsData = data || oldValuesRef.current;
     if (detailsData && Object.keys(detailsData).length) {
@@ -178,8 +207,8 @@ export const ProfileForm = () => {
         email,
         phone,
         dob: dob ? new Date(dob) : null,
-        languages,
-        area_of_focus,
+        languages: extractIds(languages),
+        area_of_focus: extractIds(area_of_focus),
         gender: gender || GenderEnum.MALE,
         marital_status: marital_status || MaritalStatusEnum.SINGLE,
         age: dob ? calculateAge(dob) : null,
@@ -202,7 +231,8 @@ export const ProfileForm = () => {
     try {
       const { data: details }: GetTherapistBasicDetailsResponseType =
         await getBasicDetailsMutation({
-          id: THERAPIST_ID,
+          id: therapist_id,
+          tenant_id,
         });
       if (!getBasicDetailsError) {
         const initialData = handleReset(details);
@@ -217,7 +247,6 @@ export const ProfileForm = () => {
       toast.error(message);
     }
   };
-
   const fetchLanguages = async () => {
     try {
       const { data: languages }: GetLanguagesResponseType =
@@ -235,12 +264,12 @@ export const ProfileForm = () => {
       toast.error(message);
     }
   };
-
   const fetchSpecializations = async () => {
     try {
       const { data: specializations }: GetFieldOptionByTypeResponseType =
         await getFieldOptionsByTypeMutation({
           type: FieldOptionEnum.AREA_OF_FOCUS,
+          tenant_id,
         });
 
       if (!getFieldOptionsError) {
@@ -264,11 +293,13 @@ export const ProfileForm = () => {
     formData.append('profile', file);
     try {
       const { data, message } = await uploadProfilePicMutation({
-        id: USER_ID,
+        id: user_id,
         credentials: formData,
       });
-      setProfileImage(`${SERVER_URL}${data.path}`);
+      const profileImgPath = `${SERVER_URL}${data.path}`;
+      setProfileImage(profileImgPath);
       toast.success(message);
+      dispatch(setUser({ profile_image: profileImgPath }));
     } catch (error) {
       const axiosError = error as AxiosError;
       const message =
@@ -280,18 +311,30 @@ export const ProfileForm = () => {
   const onDeleteProfilePic = async () => {
     try {
       await updateUser({
-        id: USER_ID,
+        id: user_id,
         credentials: { profile_image: null },
       });
       toast.success('Profile Image updated successfully');
-      setProfileImage('');
+      setProfileImage(null);
       setValue('profile_image', null);
+      openCloseModal('deleteProfile', false);
+      dispatch(setUser({ profile_image: null }));
     } catch (error) {
       const axiosError = error as AxiosError;
       const message =
         axiosError.response?.data?.message || 'Something went wrong';
       toast.error(message);
     }
+  };
+
+  const openCloseModal = (
+    modalName: keyof typeof ModalType,
+    actionBool: boolean
+  ) => {
+    setOpenModal((prev) => ({
+      ...prev,
+      [modalName]: actionBool,
+    }));
   };
 
   const onSubmit = async () => {
@@ -316,7 +359,7 @@ export const ProfileForm = () => {
 
     const langs = getAddedAndRemovedItems(
       languages,
-      oldValuesRef.current?.languages
+      oldValuesRef.current?.languages as string[]
     );
     const specializations = getAddedAndRemovedItems(
       area_of_focus,
@@ -359,10 +402,11 @@ export const ProfileForm = () => {
           session_type: sessionTypes,
           languages: langs,
           profile_image,
-          // remove
-          user_id: USER_ID,
+          // REMOVE
+          user_id,
         },
-        id: THERAPIST_ID,
+        id: therapist_id,
+        tenant_id,
       });
 
       if (oldValuesRef.current?.email !== email) {
@@ -370,8 +414,9 @@ export const ProfileForm = () => {
         navigate(ROUTES.LOGIN.path);
       } else {
         toast.success(successMessage);
-        oldValuesRef.current = vals;
+        oldValuesRef.current = { ...vals, email_verified: true };
       }
+      dispatch(setUser({ first_name, last_name, email }));
     } catch (err) {
       handleReset();
       const axiosError = err as AxiosError;
@@ -397,7 +442,7 @@ export const ProfileForm = () => {
     };
 
     fetchData();
-  }, []);
+  }, [currentUser]);
 
   useEffect(() => {
     if (formWatchElement.dob) {
@@ -430,10 +475,14 @@ export const ProfileForm = () => {
               </h3>
               <div className="flex items-center gap-4  border rounded-10px  p-3.5 border-gray-200   ">
                 <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center overflow-hidden">
-                  <img
-                    src={profileImage}
+                  <Image
+                    imgPath={profileImage || ''}
+                    firstName={first_name}
+                    lastName={last_name}
                     alt="Profile"
-                    className="w-full h-full object-cover"
+                    imageClassName="rounded-full object-cover object-center w-full h-full"
+                    className="w-full h-full bg-surface"
+                    initialClassName="!text-base"
                   />
                 </div>
                 <div>
@@ -446,7 +495,7 @@ export const ProfileForm = () => {
                       title="Upload Image"
                       className="px-3 py-1 bg-green-700 text-white rounded text-sm"
                       type="button"
-                      onClick={() => setIsFileUpladeModalOpen(true)}
+                      onClick={() => openCloseModal('fileUpload', true)}
                     />
                     {Boolean(profileImage) && (
                       <Button
@@ -454,7 +503,7 @@ export const ProfileForm = () => {
                         title="Delete"
                         className="px-3 py-1 text-red-600 hover:bg-red-50 rounded text-sm"
                         type="button"
-                        onClick={onDeleteProfilePic}
+                        onClick={() => openCloseModal('deleteProfile', true)}
                         isDisabled={isUpdateUserApiPending}
                       />
                     )}
@@ -482,8 +531,9 @@ export const ProfileForm = () => {
                     <InputField
                       type="text"
                       placeholder="Enter first name"
-                      {...register('first_name')}
-                      error={errors.first_name &&errors.first_name.message}
+                      register={register}
+                      name="first_name"
+                      error={errors.first_name?.message}
                     />
                   </div>
                   <div>
@@ -493,8 +543,9 @@ export const ProfileForm = () => {
                     <InputField
                       type="text"
                       placeholder="Enter last name"
-                      {...register('last_name')}
-                      error={errors.last_name &&errors.last_name.message}
+                      register={register}
+                      name="last_name"
+                      error={errors.last_name?.message}
                     />
                   </div>
                   <div>
@@ -504,9 +555,10 @@ export const ProfileForm = () => {
                     <InputField
                       type="email"
                       placeholder="Enter email address"
-                      {...register('email')}
+                      register={register}
+                      name="email"
                       className={errors.email ? 'border-red-500' : ''}
-                      error={errors.email&& errors.email.message}
+                      error={errors.email?.message}
                     />
                   </div>
                 </div>
@@ -529,7 +581,7 @@ export const ProfileForm = () => {
                               labelClass="block text-sm font-medium text-gray-700 mb-1"
                               isRequired={true}
                               parentClassName="w-full border-primarylight"
-                              inputClass={`w-full rounded-l-none ${errors.phone&& errors.phone.message ? 'border-red-500' : ''} `}
+                              inputClass={`w-full rounded-l-none ${errors.phone && errors.phone.message ? 'border-red-500' : ''} `}
                               country="us"
                               enableSearch={true}
                               error={errors.phone && errors.phone.message}
@@ -586,9 +638,10 @@ export const ProfileForm = () => {
                     <InputField
                       type="number"
                       placeholder="Enter age"
-                      {...register('age')}
-                      className={errors.age && errors.age.message ? 'border-red-500' : ''}
-                      error={errors.age && errors.age.message}
+                      register={register}
+                      name="age"
+                      className={errors.age ? 'border-red-500' : ''}
+                      error={errors.age?.message}
                     />
                   </div>
                   <div>
@@ -601,7 +654,9 @@ export const ProfileForm = () => {
                       options={MARTIAL_STATUS_OPTION}
                       placeholder="Select marital status"
                       error={
-                       errors.marital_status && errors.marital_status?.message as FieldErrors<FormData>
+                        errors.marital_status &&
+                        (errors.marital_status
+                          ?.message as FieldErrors<FormData>)
                       }
                     />
                   </div>
@@ -617,7 +672,10 @@ export const ProfileForm = () => {
                     control={control}
                     options={languagesOptionsRef.current}
                     placeholder="Select languages"
-                    error={errors.languages && errors.languages?.message as FieldErrors<FormData>}
+                    error={
+                      errors.languages &&
+                      (errors.languages?.message as FieldErrors<FormData>)
+                    }
                     isMulti
                   />
                 </div>
@@ -648,7 +706,7 @@ export const ProfileForm = () => {
                     <CheckboxField
                       id="profile-checkbox-videoSessions"
                       label={SessionTypeLabelEnum.VIRTUAL}
-                      {...register('video_session')}
+                      register={register}
                       labelPlacement={'end'}
                       name="video_session"
                     />
@@ -656,9 +714,9 @@ export const ProfileForm = () => {
                     <CheckboxField
                       id="profile-checkbox-atClinic"
                       label={SessionTypeLabelEnum.CLINIC}
-                      {...register('clinic_session')}
                       labelPlacement={'end'}
                       name="clinic_session"
+                      register={register}
                     />
                     {/* DESIGN IMPROVEMENT*/}
                     <p className="text-red-800">
@@ -675,9 +733,10 @@ export const ProfileForm = () => {
                   <InputField
                     type="text"
                     placeholder="Enter clinic address"
-                    {...register('clinic_address')}
-                    parentClassName={`${errors.clinic_address &&errors.clinic_address.message ? 'border-red-500' : ''} !bg-white`}
-                    error={errors.clinic_address &&errors.clinic_address.message}
+                    register={register}
+                    parentClassName={`${errors.clinic_address ? 'border-red-500' : ''} !bg-white`}
+                    error={errors.clinic_address?.message}
+                    name="clinic_address"
                   />
                 </div>
 
@@ -689,9 +748,10 @@ export const ProfileForm = () => {
                   <InputField
                     type="text"
                     placeholder="Enter personal address"
-                    {...register('address')}
-                    parentClassName={`${errors.address && errors.address.message ? 'border-red-500' : ''} !bg-white`}
-                    error={ errors.address && errors.address.message}
+                    register={register}
+                    parentClassName={`${errors.address ? 'border-red-500' : ''} !bg-white`}
+                    error={errors.address?.message}
+                    name="address"
                   />
                 </div>
 
@@ -701,7 +761,8 @@ export const ProfileForm = () => {
                     Bio
                   </label>
                   <TextArea
-                    {...register('bio')}
+                    register={register}
+                    name="bio"
                     rows={4}
                     placeholder="Enter your bio (max 500 characters)"
                     className={`w-full px-3 py-2 border-primarylight  border rounded-10px ${errors.bio ? 'border-red-500' : ''}`}
@@ -731,11 +792,10 @@ export const ProfileForm = () => {
             </form>
           </div>
           <Modal
-            isOpen={isFileUpladeModalOpen}
-            onClose={() => setIsFileUpladeModalOpen(false)}
+            isOpen={openModal.fileUpload}
+            onClose={() => openCloseModal('fileUpload', false)}
             title="Upload Profile Image"
             size="sm"
-            closeButton={true}
           >
             <FileUpload
               multiple={false}
@@ -744,7 +804,7 @@ export const ProfileForm = () => {
                 if (selectedFile) {
                   uploadProfilePic(selectedFile);
                 }
-                setIsFileUpladeModalOpen(false);
+                openCloseModal('fileUpload', false);
               }}
               accept={'*/*'}
               className={''}
@@ -752,6 +812,13 @@ export const ProfileForm = () => {
               isSubmitting={isUploadProfilePicLoading}
             />
           </Modal>
+          <DeleteModal
+            isOpen={openModal.deleteProfile}
+            onClose={() => openCloseModal('deleteProfile')}
+            onSubmit={onDeleteProfilePic}
+            isSubmitLoading={openModal.deleteProfile && isUpdateUserApiPending}
+            moduleName="profile pic"
+          />
         </>
       )}
     </>
