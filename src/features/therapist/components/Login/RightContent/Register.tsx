@@ -91,7 +91,7 @@ const Register = () => {
         showToast('Registration successful!');
         // setActiveTab('Verification');
         // startResendTimer();
-        navigate(ROUTES.LOGIN.path)
+        navigate(ROUTES.THERAPIST_LOGIN.path);
       }
     } catch (error) {
       const axiosError = error as AxiosError<ErrorResponse>;
@@ -130,7 +130,7 @@ const Register = () => {
 
       if (response.success) {
         showToast('Email verified successfully! Registration completed.');
-        navigate(ROUTES.LOGIN.path);
+        navigate(ROUTES.THERAPIST_LOGIN.path);
       }
     } catch (error) {
       const axiosError = error as AxiosError<ErrorResponse>;
