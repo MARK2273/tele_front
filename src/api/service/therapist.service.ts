@@ -3,9 +3,11 @@ import type {
   AuthTokens,
   GetTherapistBasicDetailsResponseType,
   UpdateTherapistBasicDetailsCredentials,
+  GetTherapistExperienceResponseType,
 } from '../types';
 
 const BASE_PATH = '/therapist';
+const THERAPIST_EXPERIENCE_PATH = `${BASE_PATH}/experience`;
 
 export const therapistService = {
   getBasicDetails: async (
@@ -34,6 +36,18 @@ export const therapistService = {
       data: credentials,
       headers: { tenant_id },
     });
+    return response.data;
+  },
+  getTherapistExperience: async (
+    therapist_id: string
+  ): Promise<{
+    therapistData: GetTherapistExperienceResponseType;
+    tokens: AuthTokens;
+  }> => {
+    console.log(therapist_id);
+    const response = await axiosGet(
+      `${THERAPIST_EXPERIENCE_PATH}/${therapist_id}`
+    );
     return response.data;
   },
 };

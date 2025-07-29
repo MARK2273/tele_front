@@ -145,7 +145,7 @@ export const ROUTES: RoutesType = {
     element: <TherapistVerification />,
   },
   PROFILE: {
-    path: '/therapist/profile',
+    path: '/profile',
     routeType: 'authenticate',
     element: <Profile />,
   },
