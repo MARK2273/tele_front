@@ -5,6 +5,8 @@ import Select from "@/stories/Common/CustomSelect/Select";
 import { useNavigate } from "react-router-dom";
 import ClinicLogo from "@/assets/images/clinic_logo.png"
 import PhoneField from "@/stories/Common/PhoneNumberInput/PhonNumberInput";
+import { useState } from "react";
+import TimeSelect from "@/stories/Common/TimeSelect";
 
 const BookAppointmentDetails = () => {
 
@@ -21,6 +23,7 @@ const BookAppointmentDetails = () => {
     ]
 
     const navigate = useNavigate();
+    const [date, setDate] = useState<Date | null>(new Date());
 
     return (
         <div className="bg-white rounded-20px border border-solid border-surface p-5">
@@ -38,10 +41,14 @@ const BookAppointmentDetails = () => {
                             }),
                         }}
                     />
-                    <CustomDatePicker selected={null} onChange={function (date: Date | null): void {
-                    }} />
-                    <CustomDatePicker selected={null} onChange={function (date: Date | null): void {
-                    }} />
+                    <CustomDatePicker
+                        selected={date}
+                        onChange={setDate}
+                        label='Select Date'
+                    />
+                    <TimeSelect
+                        label="Select Time"
+                    />
                     <Select
                         label="Select Therapy Type"
                         labelClassName="!text-base"

@@ -73,6 +73,8 @@ import Location from "@/assets/svg/Location.svg?react";
 import DoubleMessage from "@/assets/svg/DoubleMessage.svg?react";
 import Transaction from "@/assets/svg/Transaction.svg?react";
 import Announcement from "@/assets/svg/Announcement.svg?react";
+import CalendarLeftArrow from "@/assets/svg/CalendarLeftArrow.svg?react";
+import CalendarRightArrow from "@/assets/svg/CalendarRightArrow.svg?react";
 
 export type IconNameType =
   | "notification"
@@ -146,7 +148,9 @@ export type IconNameType =
   | "location"
   | "doublemessage"
   | "transaction"
-  | "announcement";
+  | "announcement"
+  | "calendarLeftArrow"
+  | "calendarRightArrow";
 
 type IconProps = {
   name: IconNameType;
@@ -326,6 +330,10 @@ export const Icon = ({
         return <Transaction {...iconProps} />;
       case "announcement":
         return <Announcement {...iconProps} />;
+      case "calendarLeftArrow":
+        return <CalendarLeftArrow {...iconProps} />;
+      case "calendarRightArrow":
+        return <CalendarRightArrow {...iconProps} />;
       default:
         return null;
     }
