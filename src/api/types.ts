@@ -222,3 +222,16 @@ export const isBackendResponse = <T>(
     typeof (response as BackendResponse<T>).success === 'boolean'
   );
 };
+
+export interface GetTherapistExperienceResponseType {
+  organization: string;
+  location: string;
+  experiences: {
+    start_year: number;
+    start_month: number;
+    designation: string;
+    end_month?: number | null;
+    end_year?: number | null;
+    id: number;
+  }[];
+}
