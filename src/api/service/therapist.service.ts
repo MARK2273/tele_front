@@ -11,22 +11,18 @@ const THERAPIST_EXPERIENCE_PATH = `${BASE_PATH}/experience`;
 
 export const therapistService = {
   getBasicDetails: async (
-    id: string,
-    tenant_id: string
+    id: string
     // Improve
   ): Promise<{
     therapistData: GetTherapistBasicDetailsResponseType;
     tokens: AuthTokens;
   }> => {
-    const response = await axiosGet(`${BASE_PATH}/basic-details/${id}`, {
-      headers: { tenant_id },
-    });
+    const response = await axiosGet(`${BASE_PATH}/basic-details/${id}`);
     return response.data;
   },
   updateBasicDetails: async (
     id: string,
-    credentials: UpdateTherapistBasicDetailsCredentials,
-    tenant_id: string
+    credentials: UpdateTherapistBasicDetailsCredentials
     // Improve
   ): Promise<{
     therapistData: GetTherapistBasicDetailsResponseType;
@@ -34,7 +30,6 @@ export const therapistService = {
   }> => {
     const response = await axiosPut(`${BASE_PATH}/basic-details/${id}`, {
       data: credentials,
-      headers: { tenant_id },
     });
     return response.data;
   },
@@ -44,7 +39,6 @@ export const therapistService = {
     therapistData: GetTherapistExperienceResponseType;
     tokens: AuthTokens;
   }> => {
-    console.log(therapist_id);
     const response = await axiosGet(
       `${THERAPIST_EXPERIENCE_PATH}/${therapist_id}`
     );
