@@ -1,4 +1,3 @@
-import { TENANT_ID } from '@/constants/CommonConstant';
 import { axiosGet, axiosPut } from '../axios';
 import type {
   AuthTokens,
@@ -10,20 +9,22 @@ const BASE_PATH = '/therapist';
 
 export const therapistService = {
   getBasicDetails: async (
-    id: string
+    id: string,
+    tenant_id: string
     // Improve
   ): Promise<{
     therapistData: GetTherapistBasicDetailsResponseType;
     tokens: AuthTokens;
   }> => {
     const response = await axiosGet(`${BASE_PATH}/basic-details/${id}`, {
-      headers: { tenant_id: TENANT_ID },
+      headers: { tenant_id },
     });
     return response.data;
   },
   updateBasicDetails: async (
     id: string,
-    credentials: UpdateTherapistBasicDetailsCredentials
+    credentials: UpdateTherapistBasicDetailsCredentials,
+    tenant_id: string
     // Improve
   ): Promise<{
     therapistData: GetTherapistBasicDetailsResponseType;
@@ -31,7 +32,7 @@ export const therapistService = {
   }> => {
     const response = await axiosPut(`${BASE_PATH}/basic-details/${id}`, {
       data: credentials,
-      headers: { tenant_id: TENANT_ID },
+      headers: { tenant_id },
     });
     return response.data;
   },

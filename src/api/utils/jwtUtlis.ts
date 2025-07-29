@@ -1,4 +1,4 @@
-import type { User } from "../types";
+import type { User } from '../types';
 
 export const jwtUtils = {
   isTokenExpired: (token: string): boolean => {
@@ -23,15 +23,15 @@ export const jwtUtils = {
   getUserFromToken: (token: string): Partial<User> | null => {
     try {
       const payload = JSON.parse(atob(token.split('.')[1]));
+      const { user_id, email, name, role } = payload;
       return {
-        id: payload.user_id,
-        email: payload.email,
-        name: payload.name,
-        role: payload.role,
-        tenant_id: payload.tenant_id
+        id: user_id,
+        email: email,
+        name,
+        role,
       };
     } catch {
       return null;
     }
-  }
+  },
 };

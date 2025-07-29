@@ -128,6 +128,7 @@ const Verification = () => {
 
       if (response.success) {
         setTimeLeft(RESEND_COOL_DOWN);
+        setOtpValue('')
         showToast('OTP resent to your email. Please check and verify.');
       }
     } catch (error) {
@@ -172,6 +173,7 @@ const Verification = () => {
           length={OTP_LENGTH}
           isValid={true}
           setValue={setOtpValue}
+          value={otpValue}
         />
 
         <div className="flex flex-col gap-4">

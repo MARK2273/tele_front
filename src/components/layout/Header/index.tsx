@@ -2,12 +2,14 @@ import { Icon } from '@/stories/Common';
 import { Image } from '@/stories/Common';
 import { ROUTES } from '@/constants/routePath';
 import { currentUser } from '@/redux/ducks/user';
-import { useEffect, useRef, useState, } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { matchPath, useLocation, useNavigate } from 'react-router-dom';
 import Switch from '@/stories/Common/Switch';
 
-interface Header { logout: () => void }
+interface Header {
+  logout: () => void;
+}
 
 const Header: React.FC<Header> = ({ logout }: Header) => {
   const location = useLocation();
@@ -19,7 +21,6 @@ const Header: React.FC<Header> = ({ logout }: Header) => {
   const headerRef = useRef<HTMLInputElement>(null);
   const [isProfileVisible, setProfileVisible] = useState(false);
   const [isNotificationVisible, setNotificationVisible] = useState(false);
-
 
   const profileRef = useRef<HTMLDivElement>(null);
   const notificationRef = useRef<HTMLDivElement>(null);
@@ -47,8 +48,8 @@ const Header: React.FC<Header> = ({ logout }: Header) => {
   }, []);
 
   const handleLogout = () => {
-    logout()
-  }
+    logout();
+  };
 
   return (
     <header
@@ -61,7 +62,10 @@ const Header: React.FC<Header> = ({ logout }: Header) => {
           {routeData?.headerName || 'Dashboard'}
         </h4>
         <p className="text-base leading-22px font-medium text-primarygray">
-          Dashboard <span className="text-blackdark">/ {user.role == 'client' ? 'Client' : 'Therapist'}</span>
+          Dashboard{' '}
+          <span className="text-blackdark">
+            / {user.role == 'client' ? 'Client' : 'Therapist'}
+          </span>
         </p>
       </div>
       <div className="flex items-center gap-5">
@@ -133,7 +137,7 @@ const Header: React.FC<Header> = ({ logout }: Header) => {
                     <div className="relative before:absolute before:-left-5 before:top-2/4 before:-translate-y-2/4 before:bg-primary before:w-1.5 before:h-1.5 before:rounded-full">
                       <div className="w-10 h-10 rounded-full overflow-hidden">
                         <Image
-                          imgPath={user?.logo_path || ''}
+                          imgPath={user?.profile_image || ''}
                           firstName={user?.first_name}
                           lastName={user?.last_name}
                           alt="User Avatar"
@@ -182,7 +186,7 @@ const Header: React.FC<Header> = ({ logout }: Header) => {
           >
             <div className="w-9 h-9 rounded-full overflow-hidden">
               <Image
-                imgPath={user?.logo_path || ''}
+                imgPath={user?.profile_image || ''}
                 firstName={user?.first_name}
                 lastName={user?.last_name}
                 alt="User Avatar"
@@ -193,7 +197,13 @@ const Header: React.FC<Header> = ({ logout }: Header) => {
             </div>
             <div className="flex flex-col items-start text-white">
               <span className="text-base font-bold leading-5 text-blackdark">
-                {(user?.first_name || user?.last_name) ? <>{user?.first_name} {user?.last_name}</> : <>Full Name</>}
+                {user?.first_name || user?.last_name ? (
+                  <>
+                    {user?.first_name} {user?.last_name}
+                  </>
+                ) : (
+                  <>Full Name</>
+                )}
               </span>
               <span className="text-sm leading-4 font-normal text-primarygray">
                 {user?.email ? <>{user?.email}</> : <>Email</>}
