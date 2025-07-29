@@ -9,21 +9,21 @@ export const LeftContent = () => {
     return (
         <div className="h-full bg-greendarklight p-10 relative">
             <div className="absolute left-2/4 top-2/4 -translate-2/4">
-                <div className="relative w-[478px] h-[478px] rounded-full border border-primary/20 flex items-center justify-center">
+                <div className="relative w-478px h-478px rounded-full border border-primary/20 flex items-center justify-center">
                     <div className='absolute -top-1 left-24'>
                         <Image imgPath={LoginImage1} />
                     </div>
                     <div className='absolute right-8 top-9'>
                         <Image imgPath={LoginImage2} />
                     </div>
-                    <div className="relative w-[336px] h-[336px] rounded-full border border-primary/20 flex items-center justify-center">
+                    <div className="relative w-336px h-336px rounded-full border border-primary/20 flex items-center justify-center">
                         <div className='absolute -bottom-3 right-[75px]'>
                             <Image imgPath={LoginImage5} />
                         </div>
                         <div className='absolute bottom-16 -left-3.5'>
                             <Image imgPath={LoginImage4} />
                         </div>
-                        <div className="relative w-[196px] h-[196px] rounded-full border border-primary/20 flex items-center justify-center">
+                        <div className="relative w-196px h-196px rounded-full border border-primary/20 flex items-center justify-center">
                             <div className='absolute top-0 right-0'>
                                 <Image imgPath={LoginImage3} />
                             </div>

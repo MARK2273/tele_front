@@ -68,7 +68,7 @@ const SignIn = () => {
     await login({
       email: data.email,
       password: data.password,
-      role: 'therapist',
+      role: 'admin',
     });
   };
 

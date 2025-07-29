@@ -85,7 +85,10 @@ export default {
         '423px': '423px',
         '360px': '360px',
         '90px': '90px',
-        '50px': '50px'
+        '50px': '50px',
+        '478px': '478px',
+        '336px': '336px',
+        '196px': '196px'
       },
       height: {
         '617px': '617px',
@@ -94,7 +97,10 @@ export default {
         '18px': '18px',
         '30px': '30px',
         '90px': '90px',
-        '50px': '50px'
+        '50px': '50px',
+        '478px': '478px',
+        '336px': '336px',
+        '196px': '196px'
       },
       minHeight: {
         '50px': '50px'
