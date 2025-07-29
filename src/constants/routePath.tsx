@@ -35,39 +35,49 @@ const TherapistPasswordChanged = React.lazy(
 const TherapistVerification = React.lazy(
   () => import('@/pages/Therapist/Login')
 );
+const AdminLogin = React.lazy(() => import('@/pages/Admin/Login'))
+const AdminForgot = React.lazy(() => import('@/pages/Admin/Login'))
+const AdminResetPassword = React.lazy(() => import('@/pages/Admin/Login'))
+const AdminVerification = React.lazy(() => import('@/pages/Admin/Login'))
+const AdminPasswordChanged = React.lazy(() => import('@/pages/Admin/Login'))
 
 export type RoutesType = {
   [key in
-    | 'DEFAULT'
-    | 'DASHBOARD'
-    | 'PROFILE'
-    | 'APPOINTMENT'
-    | 'BOOK_APPOINTMENT'
-    | 'BOOK_SLOT'
-    | 'BOOK_APPOINTMENTS_DETAILS'
-    | 'APPOINTMENT_PAYMENT'
-    | 'CLIENT'
-    | 'MY_CLIENT'
-    | 'CALENDAR'
-    | 'CHAT'
-    | 'SETTINGS'
-    | 'TRANSACTION'
-    | 'USER_MANAGEMENT'
-    | 'THERAPIST_MANAGEMENT'
-    | 'MANAGEMENT'
-    | 'LOGIN'
-    | 'REGISTER'
-    | 'FORGOT'
-    | 'RESETPASSWORD'
-    | 'PASSWORD_CHANGED'
-    | 'VERIFICATION'
-    | 'THERAPIST_LOGIN'
-    | 'THERAPIST_REGISTER'
-    | 'THERAPIST_FORGOT'
-    | 'THERAPIST_RESET_PASSWORD'
-    | 'THERAPIST_PASSWORD_CHANGED'
-    | 'THERAPIST_VERIFICATION'
-    | 'NOT_FOUND']: {
+  | 'DEFAULT'
+  | 'DASHBOARD'
+  | 'PROFILE'
+  | 'APPOINTMENT'
+  | 'BOOK_APPOINTMENT'
+  | 'BOOK_SLOT'
+  | 'BOOK_APPOINTMENTS_DETAILS'
+  | 'APPOINTMENT_PAYMENT'
+  | 'CLIENT'
+  | 'MY_CLIENT'
+  | 'CALENDAR'
+  | 'CHAT'
+  | 'SETTINGS'
+  | 'TRANSACTION'
+  | 'USER_MANAGEMENT'
+  | 'THERAPIST_MANAGEMENT'
+  | 'MANAGEMENT'
+  | 'LOGIN'
+  | 'REGISTER'
+  | 'FORGOT'
+  | 'RESETPASSWORD'
+  | 'PASSWORD_CHANGED'
+  | 'VERIFICATION'
+  | 'THERAPIST_LOGIN'
+  | 'THERAPIST_REGISTER'
+  | 'THERAPIST_FORGOT'
+  | 'THERAPIST_RESET_PASSWORD'
+  | 'THERAPIST_PASSWORD_CHANGED'
+  | 'THERAPIST_VERIFICATION'
+  | 'ADMIN_LOGIN'
+  | 'ADMIN_FORGOT'
+  | 'ADMIN_RESET_PASSWORD'
+  | 'ADMIN_PASSWORD_CHANGED'
+  | 'ADMIN_VERIFICATION'
+  | 'NOT_FOUND']: {
     path: string;
     headerName?: string;
     routeType: 'public' | 'un-authenticate' | 'authenticate';
@@ -238,6 +248,31 @@ export const ROUTES: RoutesType = {
     routeType: 'authenticate',
     headerName: 'Management',
     element: <>Management</>,
+  },
+  ADMIN_LOGIN: {
+    path: '/admin/login',
+    routeType: 'public',
+    element: <AdminLogin />,
+  },
+  ADMIN_FORGOT: {
+    path: '/admin/forgot',
+    routeType: 'public',
+    element: <AdminForgot />,
+  },
+  ADMIN_RESET_PASSWORD: {
+    path: '/admin/reset-password',
+    routeType: 'public',
+    element: <AdminResetPassword />,
+  },
+  ADMIN_PASSWORD_CHANGED: {
+    path: '/admin/password-changed',
+    routeType: 'public',
+    element: <AdminVerification />,
+  },
+  ADMIN_VERIFICATION: {
+    path: '/admin/verification',
+    routeType: 'public',
+    element: <AdminPasswordChanged />,
   },
   NOT_FOUND: {
     path: '*',

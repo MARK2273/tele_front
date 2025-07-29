@@ -82,7 +82,7 @@ export const ProfileForm = () => {
   const currentUserData = useSelector(currentUser);
 
   // ** Vars **
-  const { therapist_id, tenant_id, first_name, last_name } = currentUserData;
+  const { therapist_id, first_name, last_name } = currentUserData;
   const user_id = currentUserData.id;
 
   // *** Hooks ***
@@ -232,7 +232,6 @@ export const ProfileForm = () => {
       const { data: details }: GetTherapistBasicDetailsResponseType =
         await getBasicDetailsMutation({
           id: therapist_id,
-          tenant_id,
         });
       if (!getBasicDetailsError) {
         const initialData = handleReset(details);
@@ -269,7 +268,6 @@ export const ProfileForm = () => {
       const { data: specializations }: GetFieldOptionByTypeResponseType =
         await getFieldOptionsByTypeMutation({
           type: FieldOptionEnum.AREA_OF_FOCUS,
-          tenant_id,
         });
 
       if (!getFieldOptionsError) {
@@ -402,11 +400,8 @@ export const ProfileForm = () => {
           session_type: sessionTypes,
           languages: langs,
           profile_image,
-          // REMOVE
-          user_id,
         },
         id: therapist_id,
-        tenant_id,
       });
 
       if (oldValuesRef.current?.email !== email) {

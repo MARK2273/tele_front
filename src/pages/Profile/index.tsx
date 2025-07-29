@@ -44,7 +44,7 @@ const Profile: React.FC = () => {
 
   return (
     <>
-      {topNavigation.length && (
+      {topNavigation.length ? (
         <div className="bg-gray-50 min-h-screen">
           <div className="mx-auto  px-4 py-6">
             {/* Tab Navigation */}
@@ -57,6 +57,8 @@ const Profile: React.FC = () => {
             {renderTab}
           </div>
         </div>
+      ) : (
+        <></>
       )}
     </>
   );
