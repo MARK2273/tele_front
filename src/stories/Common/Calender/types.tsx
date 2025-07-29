@@ -22,8 +22,9 @@ export interface SelectionState {
   dayIndex: number[];
   startIndex: number | null;
   endIndex: number | null;
-  startDateTime?: Date;
-  endDateTime?: Date;
+  startDateTime?: Moment | string;
+  endDateTime?: Moment | string;
+  action?: 'REMOVE' | 'CREATE';
 }
 
 export interface WeekDayData {
@@ -147,8 +148,8 @@ export interface SelecteSlotRangTimeInfoInterface {
 }
 
 export interface AvileablSlotBookingButtonInterface {
-  setSelection: React.Dispatch<React.SetStateAction<SelectionState>>;
   handleConfirmSelection: () => void;
+  handleSelectionCleaner?: () => void;
 }
 
 export interface MonthViewComponentInterface {
@@ -166,7 +167,11 @@ export interface DayColumnInterface {
   data: WeekDayData;
   dayIndex: number;
   timeLine: TimeSlot[];
+  removeSlot: SelectionState;
+  handleSelectionCleaner: () => void;
   selection: SelectionState;
+  setRemoveSlots: React.Dispatch<React.SetStateAction<SelectionState>>;
+  handleRemoveSlot: (slot: object) => void;
   view: ViewMode;
   timeZone: string;
   slotSize: number;
@@ -205,7 +210,10 @@ export interface TimeSlotCellInterface {
   slotIndex: number;
   dayIndex: number;
   time: TimeSlot;
+  handleSelectionCleaner: () => void;
+  setRemoveSlots: React.Dispatch<React.SetStateAction<SelectionState>>;
   data: WeekDayData;
+  removeSlot: SelectionState;
   appointstartTime?: Appointment | null; // UPDATED: Allow null
   isValidDateSync: boolean;
   result: number;
@@ -226,13 +234,20 @@ export interface TimeSlotCellInterface {
   onMouseDown: (
     dayIndex: number,
     slotIndex: number,
-    hasAppointment: boolean
+    hasAppointment: boolean,
+    startTime?: string,
+    endTime?: string
   ) => (e: React.MouseEvent) => void;
   onMouseEnter: (
     dayIndex: number,
-    slotIndex: number
+    slotIndex: number,
+    startTime?: string,
+    endTime?: string
   ) => (e: React.MouseEvent) => void;
-  onMouseOver: (dayIndex: number) => (e: React.MouseEvent) => void;
+  onMouseOver: (
+    dayIndex: number,
+    slotIndex?: number
+  ) => (e: React.MouseEvent) => void;
   onConfirmSelection: () => void;
   setSelection: React.Dispatch<React.SetStateAction<SelectionState>>;
 }

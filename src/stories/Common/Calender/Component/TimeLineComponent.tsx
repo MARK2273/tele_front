@@ -7,7 +7,10 @@ export const TimeLineComponent = React.memo<{
   displayHourOnly: boolean;
 }>(({ timeLine, slotSize, displayHourOnly }) => {
   return (
-    <div className="border-r border-gray-200 text-xs text-gray-500 w-[100px]">
+    <div
+      draggable={false}
+      className="border-r border-gray-200 text-xs text-gray-500 w-[100px]"
+    >
       {timeLine.map((time: TimeSlot, i: number) => (
         <TimeLineItem
           key={time.timeString || i} // Better key using unique identifier
@@ -28,7 +31,6 @@ const TimeLineItem = React.memo<{
   slotSize: number;
   displayHourOnly: boolean;
 }>(({ time, index, slotSize, displayHourOnly }) => {
-  console.log(displayHourOnly, 'displayHourOnly');
   return (
     <div
       style={{ height: slotSize }}

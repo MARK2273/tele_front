@@ -5,14 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit  && vite build",
+    "build": "tsc --declaration --emitDeclarationOnly && vite build",
     "preview": "vite preview",
     "preview:build": "npm run build && npm run preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "serve": "if [ -d dist ]; then npx serve dist; fi"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.1.1",

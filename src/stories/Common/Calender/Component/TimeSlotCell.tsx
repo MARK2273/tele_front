@@ -30,6 +30,9 @@ const TimeSlotCell = React.memo(
     setSelection,
     slotSize,
     timeInterval,
+    setRemoveSlots,
+    removeSlot,
+    handleSelectionCleaner,
     timeZone,
   }: TimeSlotCellInterface) => {
     const hasAppointment = appointstartTime && isValidDateSync;
@@ -77,7 +80,6 @@ const TimeSlotCell = React.memo(
         availableSlotMoment.isSameOrAfter(slotStart) &&
         availableSlotMoment.isBefore(slotEnd);
 
-
       return shouldRender;
     }, [
       isMarkedAvailableSlot,
@@ -88,15 +90,16 @@ const TimeSlotCell = React.memo(
       timeZone,
     ]);
 
-
-
     return (
       <div
         id={`${slotIndex}-${dayIndex}`}
         draggable={false}
         style={{ height: slotSize }}
-        className={`!p-0 !outline-none w-full cursor-pointer m-0 relative ${isSelected ? 'bg-white ' : 'bg-[#FAF0DC] border-b border-gray-200'
-          }`}
+        className={`!p-0 !outline-none w-full cursor-pointer m-0 relative ${
+          isSelected && !isMarkedAvailableSlot && !removeSlot.isSelecting
+            ? 'bg-white border-b border-gray-200 '
+            : 'bg-[#FAF0DC] border-b border-gray-200'
+        }`}
         onMouseOver={onMouseOver(dayIndex)}
         onMouseDown={onMouseDown(dayIndex, slotIndex, Boolean(hasAppointment))}
         onMouseEnter={onMouseEnter(dayIndex, slotIndex)}
@@ -122,9 +125,15 @@ const TimeSlotCell = React.memo(
           shouldRenderAvailableSlot &&
           availableSlotTime && (
             <AvailableSlotCard
+              isSelected={isSelected}
+              dayIndex={dayIndex}
+              removeSlot={removeSlot}
+              slotIndex={slotIndex}
+              setRemoveSlots={setRemoveSlots}
               slotTime={availableSlotTime}
               onSlotClick={onAvailableSlotClick}
               timeZone={timeZone}
+              handleSelectionCleaner={handleSelectionCleaner}
               timeInterval={timeInterval}
               slotSize={slotSize}
               currentSlotTime={time.timeString}
@@ -136,11 +145,22 @@ const TimeSlotCell = React.memo(
 
         {/* Selection UI elements */}
         {selection.endIndex === slotIndex &&
+          !removeSlot.isSelecting &&
           selection.dayIndex[selection.dayIndex?.length - 1] === dayIndex &&
           !isMarkedAvailableSlot && (
             <AvileablSlotBookingButton
+              isMarkedAvailableSlot={isMarkedAvailableSlot}
               handleConfirmSelection={onConfirmSelection}
-              setSelection={setSelection}
+              handleSelectionCleaner={handleSelectionCleaner}
+            />
+          )}
+        {selection.endIndex === slotIndex &&
+          selection.dayIndex[selection.dayIndex?.length - 1] === dayIndex &&
+          isMarkedAvailableSlot && (
+            <AvileablSlotBookingButton
+              isMarkedAvailableSlot={isMarkedAvailableSlot}
+              handleConfirmSelection={onConfirmSelection}
+              handleSelectionCleaner={handleSelectionCleaner}
             />
           )}
         {/*  selection info like time range selected or make it avilble */}

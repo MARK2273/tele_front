@@ -26,7 +26,6 @@ import moment from 'moment';
 import DayColumn from './Component/DayColumnComponent';
 import { AppointmentDetailsPopup } from './Component/AppointmentPopUp';
 
-
 const CustomCalendar = ({
   appointments = [],
   availableSlots = [],
@@ -41,6 +40,7 @@ const CustomCalendar = ({
   timeSlotSize = 30,
   timeZone = moment.tz.guess(),
   displayHourOnly = true,
+  userId = '',
 }: CalendarProps) => {
   const [currentCalenderConfig, setCurrentCalenderConfig] =
     useState<CalendarConfig>({
@@ -69,6 +69,14 @@ const CustomCalendar = ({
     dayIndex: [],
     startIndex: null,
     endIndex: null,
+  });
+  const [removeSlot, setRemoveSlots] = useState<SelectionState>({
+    isSelecting: false,
+    dayIndex: [],
+    startIndex: null,
+    endIndex: null,
+    startDateTime: undefined,
+    endDateTime: undefined,
   });
 
   // Memoize timeline generation to avoid recalculating on every render
@@ -111,16 +119,15 @@ const CustomCalendar = ({
     const lookup = new Map<string, moment.Moment[]>();
 
     availableSlots.forEach((slot) => {
-      const slotMoment = moment.tz(slot.slottime, timeZone);
+      const slotMoment = moment.tz(slot.start_time, timeZone);
       const dateKey = slotMoment.format('YYYY-MM-DD');
 
       if (!lookup.has(dateKey)) {
         lookup.set(dateKey, []);
       }
 
-      lookup.get(dateKey)!.push(slotMoment);
+      lookup.get(dateKey)!.push({ slotMoment, ...slot });
     });
-
     return lookup;
   }, [availableSlots, timeZone]);
 
@@ -157,9 +164,10 @@ const CustomCalendar = ({
 
       return dateSlots.some((availableSlot) => {
         // Check if available slot falls within this time slot
+
         return (
-          availableSlot.isSameOrAfter(slotStart) &&
-          availableSlot.isBefore(slotEnd)
+          availableSlot?.slotMoment?.isSameOrAfter(slotStart) &&
+          availableSlot?.slotMoment?.isBefore(slotEnd)
         );
       });
     },
@@ -178,12 +186,12 @@ const CustomCalendar = ({
       const foundSlot = dateSlots.find((availableSlot) => {
         // Find available slot that falls within this time slot
         return (
-          availableSlot.isSameOrAfter(slotStart) &&
-          availableSlot.isBefore(slotEnd)
+          availableSlot?.slotMoment?.isSameOrAfter(slotStart) &&
+          availableSlot?.slotMoment?.isBefore(slotEnd)
         );
       });
 
-      return foundSlot ? foundSlot.format() : undefined;
+      return foundSlot ? foundSlot.slotMoment.format() : undefined;
     },
     [availableSlotsLookup, timeInterval]
   );
@@ -282,15 +290,6 @@ const CustomCalendar = ({
 
     if (!selectedDate) return;
 
-    const startDateTime = createAppointmentDate(
-      selectedDate,
-      timeLine[minIndex]?.timeString || '00:00'
-    );
-    const endDateTime = createAppointmentDate(
-      endSelectedDate,
-      timeLine[maxIndex + 1]?.timeString || '23:59'
-    );
-
     const availableTimeSlotsPerDay: AvailableTimeSlotsPerDay[] = [];
 
     selection.dayIndex.forEach((dayIdx) => {
@@ -302,27 +301,24 @@ const CustomCalendar = ({
 
       for (let i = minIndex; i <= maxIndex; i++) {
         const slotTime = timeLine[i]?.timeString;
-        if (slotTime) {
-          slottime.push(slotTime);
-        }
-      }
+        const startTimeString = timeLine[i]?.timeString;
 
-      availableTimeSlotsPerDay.push({
-        date,
-        slottime,
-      });
+        availableTimeSlotsPerDay.push({
+          therapist_id: userId,
+          start_time: moment
+            .tz(moment(date).format('YYYY-MM-DD') + ' ' + slotTime, timeZone)
+            .format(),
+          end_time: moment
+            .tz(moment(date).format('YYYY-MM-DD') + ' ' + slotTime, timeZone)
+            .add(timeInterval, 'minutes')
+            .format(),
+          status: 'Available',
+        });
+      }
     });
 
     if (onSlotSelect) {
-      onSlotSelect({
-        start: startDateTime,
-        end: endDateTime,
-        date: selectedDate,
-        timeString:
-          `${timeLine[minIndex]?.timeString}-${timeLine[maxIndex + 1]?.timeString}` ||
-          '00:00',
-        availableTimeSlotsPerDay,
-      });
+      onSlotSelect(availableTimeSlotsPerDay);
     }
 
     setSelection({
@@ -389,6 +385,7 @@ const CustomCalendar = ({
   );
 
   const handleMouseOver = useCallback((dayIndex: number) => {
+    // console.log(selection);
     return (e: React.MouseEvent) => {
       if (e.buttons !== 1) return;
 
@@ -419,11 +416,38 @@ const CustomCalendar = ({
     [onAvailableSlotSet]
   );
 
-
+  const handleSelectionCleaner = useCallback(() => {
+    if (selection.isSelecting) {
+      setSelection({
+        isSelecting: false,
+        dayIndex: [],
+        startIndex: null,
+        endIndex: null,
+        startDateTime: undefined,
+        endDateTime: undefined,
+      });
+    }
+    if (removeSlot.isSelecting) {
+      setRemoveSlots({
+        isSelecting: false,
+        dayIndex: [],
+        startIndex: null,
+        endIndex: null,
+        startDateTime: undefined,
+        endDateTime: undefined,
+      });
+    }
+  }, [setRemoveSlots, removeSlot.isSelecting, selection.isSelecting]);
+  useEffect(() => {
+    console.log(removeSlot);
+  }, [removeSlot]);
   // useRenderInfoLog()
   return (
     <>
-      <div className="w-full  border border-gray-200 rounded-md">
+      <div
+        draggable={false}
+        className="w-full  border border-gray-200 rounded-md"
+      >
         <CalendarTopBar
           view={view}
           activeMonth={activeMonth}
@@ -434,15 +458,20 @@ const CustomCalendar = ({
           onNextClick={handleNextClick}
           onTabChange={handleTabChange}
         />
-        <div className="body flex flex-col overflow-y-scroll scrollbar-hide bg-scroll">
+        <div
+          draggable={false}
+          className="body flex flex-col overflow-y-scroll scrollbar-hide bg-scroll"
+        >
           <CalendarHeader view={view} weekday={weekday} />
           <div
-            className={`calendar-body grid ${view === MODECONSTANT.DAY
-              ? '[grid-template-columns:100px_93.5%]'
-              : view === MODECONSTANT.MONTH
-                ? 'grid-cols-7'
-                : '[grid-template-columns:100px_repeat(7,_1fr)]'
-              }  overflow-y-scroll scrollbar-hide [&&::-webkit-scrollbar]-none`}
+            draggable={false}
+            className={`calendar-body grid ${
+              view === MODECONSTANT.DAY
+                ? '[grid-template-columns:100px_93.5%]'
+                : view === MODECONSTANT.MONTH
+                  ? 'grid-cols-7'
+                  : '[grid-template-columns:100px_repeat(7,_1fr)]'
+            }  overflow-y-scroll scrollbar-hide [&&::-webkit-scrollbar]-none`}
           >
             {view !== MODECONSTANT.MONTH && (
               <TimeLineComponent
@@ -464,9 +493,13 @@ const CustomCalendar = ({
                   findAvailableSlotForTimeSlot={findAvailableSlotForTimeSlot}
                   isSlotAvailable={isSlotAvailable}
                   selection={selection}
+                  setRemoveSlots={setRemoveSlots}
+                  removeSlot={removeSlot}
                   view={view}
                   timeInterval={timeInterval}
+                  handleRemoveSlot={(d) => console.log(d)}
                   timeZone={timeZone}
+                  handleSelectionCleaner={handleSelectionCleaner}
                   onAppointmentClick={handleAppointmentClick}
                   onMouseDown={handleMouseDown}
                   onMouseEnter={handleMouseEnter}

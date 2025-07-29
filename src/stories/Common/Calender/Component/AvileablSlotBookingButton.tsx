@@ -5,7 +5,7 @@ import Button from '../../Button';
 
 const AvileablSlotBookingButtonComponent: React.FC<
   AvileablSlotBookingButtonInterface
-> = ({ handleConfirmSelection, setSelection }) => {
+> = ({ handleConfirmSelection, handleSelectionCleaner }) => {
   const stopEventPropagation = useCallback((e: React.SyntheticEvent) => {
     e.stopPropagation();
   }, []);
@@ -18,27 +18,16 @@ const AvileablSlotBookingButtonComponent: React.FC<
     [handleConfirmSelection]
   );
 
-  const handleCancelClick = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation();
-      setSelection({
-        isSelecting: false,
-        startIndex: null,
-        endIndex: null,
-        dayIndex: [],
-      });
-    },
-    [setSelection]
-  );
-
   return (
     <div
+      draggable={false}
       onMouseDown={stopEventPropagation}
       onMouseUp={stopEventPropagation}
       onClick={stopEventPropagation}
       className="absolute z-50 right-2  bottom-[0px] flex gap-1"
     >
       <Button
+        draggable={false}
         variant="none"
         icon={<CheckIcon size={16} />}
         onClick={handleConfirmClick}
@@ -46,8 +35,9 @@ const AvileablSlotBookingButtonComponent: React.FC<
       />
 
       <Button
+        draggable={false}
         variant="none"
-        onClick={handleCancelClick}
+        onClick={handleSelectionCleaner}
         icon={<X size={16} />}
         className="bg-red-500 text-white !p-1 rounded-full"
       />

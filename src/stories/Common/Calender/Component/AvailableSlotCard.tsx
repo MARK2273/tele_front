@@ -1,5 +1,6 @@
 import React, { memo, useMemo } from 'react';
 import moment from 'moment-timezone';
+import { AvileablSlotBookingButton } from './AvileablSlotBookingButton';
 
 interface AvailableSlotCardProps {
   slotTime: string; // The available slot time (ISO format)
@@ -11,10 +12,17 @@ interface AvailableSlotCardProps {
   isDayView?: boolean;
   customStyle?: React.CSSProperties;
   className?: string;
+  setRemoveSlots: any;
+  dayIndex: number;
+  slotIndex: number;
+  removeSlot: any;
+  isSelected: boolean;
+  handleSelectionCleaner: () => void;
 }
 
 const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
   ({
+    slotIndex,
     slotTime,
     onSlotClick,
     timeZone = moment.tz.guess(),
@@ -23,17 +31,15 @@ const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
     currentSlotTime,
     isDayView = false,
     customStyle = {},
+    setRemoveSlots,
     className = '',
+    removeSlot,
+    dayIndex,
+    isSelected,
+    handleSelectionCleaner,
   }) => {
     // Calculate precise positioning and height for available slot
     const positionAndSize = useMemo(() => {
-      console.log('Available Slot Card - Debug Info:', {
-        slotTime,
-        currentSlotTime,
-        timeInterval,
-        slotSize,
-      });
-
       // Parse the available slot time (should be ISO format from findAvailableSlotForTimeSlot)
       const availableSlotMoment = moment.tz(slotTime, timeZone);
 
@@ -54,12 +60,12 @@ const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
           'minutes'
         );
 
-        console.log('Position calculation:', {
-          slotDate,
-          slotStart: slotStart.format(),
-          availableSlot: availableSlotMoment.format(),
-          minutesFromSlotStart,
-        });
+        // console.log('Position calculation:', {
+        //   slotDate,
+        //   slotStart: slotStart.format(),
+        //   availableSlot: availableSlotMoment.format(),
+        //   minutesFromSlotStart,
+        // });
 
         // Convert to pixels
         const pixelsPerMinute = slotSize / timeInterval;
@@ -69,8 +75,6 @@ const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
       // Available slots typically span the duration of one timeInterval
       const pixelsPerMinute = slotSize / timeInterval;
       const height = timeInterval * pixelsPerMinute; // Full slot height by default
-
-      console.log('Final positioning:', { topOffset, height });
 
       return {
         topOffset,
@@ -89,7 +93,7 @@ const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
     };
 
     const containerClass = [
-      '!bg-white user-select:none',
+      '!bg-white user-select:none border-b border-gray-200',
       'text-sm cursor-pointer',
       'absolute w-full z-[400]',
       ' transition-colors',
@@ -109,13 +113,66 @@ const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
 
     return (
       <div
+        onMouseDown={(e) => {
+          if (isSelected) return;
+          console.log('first');
+          setRemoveSlots({
+            isSelecting: true,
+            dayIndex: [dayIndex],
+            startIndex: slotIndex,
+            startDateTime: slotTime,
+            endDateTime: slotTime,
+            endIndex: slotIndex,
+          });
+        }}
+        onMouseOver={(e) => {
+          if (isSelected) return;
+          if (e.buttons == 1) {
+            setRemoveSlots((prev: any) => ({
+              ...prev,
+              dayIndex: [...prev.dayIndex, dayIndex],
+              endIndex: slotIndex,
+              endDateTime: slotTime,
+            }));
+          }
+        }}
+        onMouseUp={(e) => {
+          if (isSelected) return;
+          setRemoveSlots((prev: any) => ({
+            ...prev,
+            endIndex: slotIndex,
+            endDateTime: slotTime,
+          }));
+        }}
         draggable={false}
         style={containerStyle}
         className={containerClass}
         onClick={handleClick}
         title={`Available slot at ${displayTime}`}
       >
-        {/* <div className="text-[10px] user-select:none text-center opacity-80">{displayTime}</div> */}
+        {removeSlot.dayIndex[0] <= dayIndex &&
+          removeSlot.startIndex <= slotIndex &&
+          removeSlot.endIndex >= slotIndex &&
+          moment(slotTime).isSameOrAfter(moment(removeSlot.startDateTime)) &&
+          moment(slotTime).isSameOrBefore(moment(removeSlot.endDateTime)) && (
+            <div className="text-[10px] w-full h-full bg-amber-200 relative select-none text-center opacity-80">
+              {removeSlot.endIndex === slotIndex &&
+                removeSlot.dayIndex[removeSlot.dayIndex.length - 1] ===
+                  dayIndex && (
+                  <AvileablSlotBookingButton
+                    handleConfirmSelection={() => console.log('first')}
+                    handleSelectionCleaner={handleSelectionCleaner}
+                  />
+                )}
+
+              {removeSlot.startIndex === slotIndex &&
+                removeSlot.dayIndex[0] === dayIndex && (
+                  <span className="text-[10px]">
+                    remove all the selected slots!
+                  </span>
+                )}
+            </div>
+          )}
       </div>
     );
   }

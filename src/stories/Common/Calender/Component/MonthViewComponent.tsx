@@ -1,9 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import Button from '../../Button';
-import type {
-  MonthCellInterface,
-  MonthViewComponentInterface,
-} from '../types';
+import type { MonthCellInterface, MonthViewComponentInterface } from '../types';
 import { AppointmentCard } from './AppointmentCard';
 import moment from 'moment-timezone';
 
@@ -13,7 +10,6 @@ const MonthView = ({
   handleAppointmentClick,
   timeZone = moment.tz.guess(),
 }: MonthViewComponentInterface) => {
-
   // Create a lookup map for appointments by date for O(1) access
   const appointmentsByDate = useMemo(() => {
     const lookup = new Map<string, any[]>();
@@ -69,11 +65,16 @@ const MonthCellComponent = ({
 
   return (
     <div
-      className={`p-2 border-gray-200 border min-h-[200px] ${cell?.isCurrentMonth ? 'bg-white' : 'bg-gray-100 text-gray-400'
-        }`}
+      draggable={false}
+      className={`p-2 border-gray-200 border min-h-[200px] ${
+        cell?.isCurrentMonth ? 'bg-white' : 'bg-gray-100 text-gray-400'
+      }`}
     >
       {cell.day}
-      <div className="flex flex-col gap-1 overflow-auto max-h-[180px] month-card-appoinment-cell">
+      <div
+        draggable={false}
+        className="flex flex-col gap-1 overflow-auto max-h-[180px] month-card-appoinment-cell"
+      >
         {visibleAppointments.map((appointment, index) => (
           <AppointmentCard
             key={`${appointment.id || appointment.startTime}-${index}`}
@@ -97,5 +98,3 @@ const MonthCellComponent = ({
 
 export const MonthViewComponent = React.memo(MonthView);
 const MonthCell = React.memo(MonthCellComponent);
-
-
