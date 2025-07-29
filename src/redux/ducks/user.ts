@@ -1,4 +1,5 @@
 import { tokenStorage } from '@/api/utils/tokenStorage';
+import { RolesEnum } from '@/enums';
 import { storageHelper } from '@/helper';
 import { type PayloadAction, createSlice } from '@reduxjs/toolkit';
 
@@ -6,7 +7,7 @@ export type UserState = {
   id: string;
   email: string;
   name: string;
-  role: string;
+  role: RolesEnum;
   accessToken?: string | null;
   refreshToken?: string | null;
   first_name?: string;
@@ -18,7 +19,7 @@ export type UserState = {
   tokenInfo?: {
     [key: string]: number | string | (string | number)[];
   };
-  profile_image: string | null;
+  profile_image?: string | null;
 };
 
 const getInitialUserState = (): UserState => {
@@ -35,6 +36,10 @@ const getInitialUserState = (): UserState => {
     };
   }
   return {
+    id: '',
+    email: '',
+    name: '',
+    role: RolesEnum.CLIENT,
     accessToken,
     refreshToken,
     tokenInfo: undefined,
