@@ -4,13 +4,24 @@ import { ROUTES } from '@/constants/routePath';
 import SectionLoader from '@/stories/Common/Loader/Spinner';
 import { useAuthState } from '@/hooks/useAuthState';
 import { useRoleBasedRouting } from '@/hooks/useRoleBasedRouting';
+import { useSelector } from 'react-redux';
+import { currentUser } from '@/redux/ducks/user';
+import { RolesEnum } from '@/enums';
 
 const AuthenticateRoute: React.FC<PropsWithChildren> = ({ children }) => {
   const { isAuthenticated } = useAuthState();
   const location = useLocation();
   const { isRouteAccessible, getDefaultRoute } = useRoleBasedRouting();
+  const { role } = useSelector(currentUser);
 
   if (!isAuthenticated) {
+    if (role === RolesEnum.CLIENT) {
+      return <Navigate to={ROUTES.LOGIN.path} replace />;
+    } else if (role === RolesEnum.THERAPIST) {
+      return <Navigate to={ROUTES.THERAPIST_LOGIN.path} replace />;
+    } else if (role === RolesEnum.ADMIN) {
+      return <Navigate to={ROUTES.ADMIN_LOGIN.path} replace />;
+    }
     return <Navigate to={ROUTES.LOGIN.path} replace />;
   }
 
