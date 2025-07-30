@@ -31,3 +31,10 @@
 .month-card-appoinment-cell::-webkit-scrollbar-button {
   display: none; /* Hides the scrollbar arrows */
 }
+
+.user-selection-none {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}

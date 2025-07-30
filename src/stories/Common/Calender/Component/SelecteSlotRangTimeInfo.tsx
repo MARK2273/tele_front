@@ -3,7 +3,6 @@ import type { SelecteSlotRangTimeInfoInterface } from '../types';
 
 export const SelecteSlotRangTimeInfo = React.memo(
   ({ timeLine, selection, slotIndex }: SelecteSlotRangTimeInfoInterface) => {
-
     // Memoize the selected area info calculation
     const selectedAreaInfo = useMemo(() => {
       const startTime = timeLine[slotIndex]?.timeString;
@@ -32,7 +31,7 @@ export const SelecteSlotRangTimeInfo = React.memo(
         onMouseDown={stopPropagation}
         onMouseUp={stopPropagation}
         onClick={stopPropagation}
-        className="z-50 flex justify-center gap-1 text-gray-500 select-none text-[10px] text-center items-center"
+        className="z-50 flex justify-center gap-1 text-gray-500 select-none text-[10px] text-center items-center "
       >
         Make it available?
         <br />
