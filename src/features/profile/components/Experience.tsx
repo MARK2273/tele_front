@@ -18,8 +18,24 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { experienceSchema } from './ProfileValidationSchema';
 import LongCard from '@/stories/Common/LongCard';
 import type { FormDataExperienc } from '../types';
+import { useSelector } from 'react-redux';
+import { currentUser } from '@/redux/ducks/user';
+import { useGetTherapistExperience } from '@/api/therapist';
+import { toast } from 'react-toastify';
 
 export const Experience: React.FC = () => {
+  // ** Redux **
+  const currentUserData = useSelector(currentUser);
+
+  // *** Hooks ***
+  const dispatch = useDispatch();
+
+  // ** Vars **
+  const { therapist_id } = currentUserData;
+  console.log({ therapist_id });
+
+  // *** States ***
+  const [experienceData, setExperienceData] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState<String>('');
   const formResolver: Resolver<FormDataExperienc> =
     yupResolver(experienceSchema);
@@ -38,7 +54,7 @@ export const Experience: React.FC = () => {
     mode: 'onChange',
     defaultValues: {
       designation: '',
-      hospitalName: '',
+      organization: '',
       location: '',
       currentlyWorking: false,
       startDate: {
@@ -51,6 +67,13 @@ export const Experience: React.FC = () => {
       },
     },
   });
+
+  // *** Services ***
+  const {
+    mutateAsync: getTherapistExperience,
+    isPending: isGetTherapistExperienceApiPending,
+    error: getTherapistExperienceError,
+  } = useGetTherapistExperience();
 
   const formData = watch();
   const currentlyWorking = useWatch({ control, name: 'currentlyWorking' }); // clean tracking
@@ -69,15 +92,30 @@ export const Experience: React.FC = () => {
     });
   };
 
-  useEffect(() => {
-    if (formData.currentlyWorking) {
-      reset({
-        ...formData,
-
-        endDate: { month: '', year: '' },
-      });
+  const fetchTherapistExperience = async () => {
+    try {
+      console.log('==========', therapist_id);
+      const { data: details }: GetTherapistBasicDetailsResponseType =
+        await getTherapistExperience({
+          therapist_id,
+        });
+      if (!getTherapistExperienceError) {
+        handleReset(details);
+      }
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      const message =
+        axiosError.response?.data?.message || 'Something went wrong';
+      toast.error(message);
     }
-  }, [formData.currentlyWorking]);
+  };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      await fetchTherapistExperience();
+    };
+    fetchData();
+  }, []);
 
   const handSubmitForm = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -150,18 +188,18 @@ export const Experience: React.FC = () => {
               register={register}
               type="text"
               label="Designation"
-              placeholder="Enter Designation "
+              placeholder="Enter Designation"
               error={errors.designation?.message}
             />
           </div>
           <div>
             <InputField
-              name="hospitalName"
+              name="organization"
               register={register}
               type="text"
               label="Hospital Name"
               placeholder="Enter Hospital name"
-              error={errors.hospitalName?.message}
+              error={errors.organization?.message}
             />
           </div>
           <div>
@@ -200,7 +238,7 @@ export const Experience: React.FC = () => {
             </label>
             <div className="grid grid-cols-2 gap-4 ">
               <FormSelect<FormDataExperienc>
-                name="startDate.month"
+                name="start_month"
                 control={control}
                 options={MONTHS}
                 placeholder="Select start month"
@@ -208,11 +246,10 @@ export const Experience: React.FC = () => {
                   (errors.startDate?.month?.message ||
                     '') as FieldErrors<FormDataExperienc>
                 }
-                isSearchable={true}
               />
 
               <FormSelect<FormDataExperienc>
-                name="startDate.year"
+                name="start_year"
                 control={control}
                 options={YEARS}
                 placeholder="Select start year"
@@ -220,7 +257,6 @@ export const Experience: React.FC = () => {
                   (errors.startDate?.year?.message ||
                     '') as FieldErrors<FormDataExperienc>
                 }
-                isSearchable={true}
               />
             </div>
           </div>
@@ -231,7 +267,7 @@ export const Experience: React.FC = () => {
             </label>
             <div className="grid grid-cols-2 gap-4">
               <FormSelect<FormDataExperienc>
-                name="endDate.month"
+                name="end_month"
                 control={control}
                 options={MONTHS}
                 placeholder="Select end month"
@@ -239,12 +275,11 @@ export const Experience: React.FC = () => {
                   (errors.endDate?.month?.message ||
                     '') as FieldErrors<FormDataExperienc>
                 }
-                isSearchable={true}
                 isDisabled={formData.currentlyWorking}
               />
 
               <FormSelect<FormDataExperienc>
-                name="endDate.year"
+                name="end_year"
                 control={control}
                 options={YEARS}
                 placeholder="Select end year"
@@ -252,7 +287,6 @@ export const Experience: React.FC = () => {
                   (errors.endDate?.year?.message ||
                     '') as FieldErrors<FormDataExperienc>
                 }
-                isSearchable={true}
                 isDisabled={formData.currentlyWorking}
               />
             </div>

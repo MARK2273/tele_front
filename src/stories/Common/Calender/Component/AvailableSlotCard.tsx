@@ -2,6 +2,15 @@ import React, { memo, useMemo } from 'react';
 import moment from 'moment-timezone';
 import { AvileablSlotBookingButton } from './AvileablSlotBookingButton';
 
+interface SelectionState {
+  isSelecting: boolean;
+  dayIndex: number[];
+  startIndex: number | null;
+  endIndex: number | null;
+  startDateTime?: string;
+  endDateTime?: string;
+}
+
 interface AvailableSlotCardProps {
   slotTime: string; // The available slot time (ISO format)
   onSlotClick?: (slotTime: string) => void;
@@ -12,12 +21,14 @@ interface AvailableSlotCardProps {
   isDayView?: boolean;
   customStyle?: React.CSSProperties;
   className?: string;
-  setRemoveSlots: any;
+  setRemoveSlots: React.Dispatch<React.SetStateAction<SelectionState>>;
   dayIndex: number;
   slotIndex: number;
-  removeSlot: any;
+  removeSlot: SelectionState;
   isSelected: boolean;
   handleSelectionCleaner: () => void;
+  handleRemoveSelectedSlot: () => void;
+  availableSlotData?: unknown; // Add this if it's used elsewhere
 }
 
 const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
@@ -37,6 +48,7 @@ const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
     dayIndex,
     isSelected,
     handleSelectionCleaner,
+    handleRemoveSelectedSlot,
   }) => {
     // Calculate precise positioning and height for available slot
     const positionAndSize = useMemo(() => {
@@ -113,9 +125,8 @@ const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
 
     return (
       <div
-        onMouseDown={(e) => {
+        onMouseDown={() => {
           if (isSelected) return;
-          console.log('first');
           setRemoveSlots({
             isSelecting: true,
             dayIndex: [dayIndex],
@@ -127,18 +138,25 @@ const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
         }}
         onMouseOver={(e) => {
           if (isSelected) return;
-          if (e.buttons == 1) {
-            setRemoveSlots((prev: any) => ({
-              ...prev,
-              dayIndex: [...prev.dayIndex, dayIndex],
-              endIndex: slotIndex,
-              endDateTime: slotTime,
-            }));
+          if (e.buttons === 1) {
+            setRemoveSlots((prev: SelectionState) => {
+              const start = prev.dayIndex[0];
+              const newList = Array.from(
+                new Set([...prev.dayIndex, dayIndex])
+              ).filter((m: number) => dayIndex >= m && start <= m);
+
+              return {
+                ...prev,
+                dayIndex: newList,
+                endIndex: slotIndex,
+                endDateTime: slotTime,
+              };
+            });
           }
         }}
-        onMouseUp={(e) => {
+        onMouseUp={() => {
           if (isSelected) return;
-          setRemoveSlots((prev: any) => ({
+          setRemoveSlots((prev: SelectionState) => ({
             ...prev,
             endIndex: slotIndex,
             endDateTime: slotTime,
@@ -151,23 +169,30 @@ const AvailableSlotCardComponent: React.FC<AvailableSlotCardProps> = memo(
         title={`Available slot at ${displayTime}`}
       >
         {removeSlot.dayIndex[0] <= dayIndex &&
+          removeSlot.startIndex !== null &&
+          removeSlot.endIndex !== null &&
           removeSlot.startIndex <= slotIndex &&
           removeSlot.endIndex >= slotIndex &&
+          removeSlot.startDateTime &&
+          removeSlot.endDateTime &&
           moment(slotTime).isSameOrAfter(moment(removeSlot.startDateTime)) &&
           moment(slotTime).isSameOrBefore(moment(removeSlot.endDateTime)) && (
-            <div className="text-[10px] w-full h-full bg-amber-200 relative select-none text-center opacity-80">
+            <div
+              draggable={false}
+              className="text-[10px] w-full h-full bg-amber-200 relative select-none text-center opacity-80"
+            >
               {removeSlot.endIndex === slotIndex &&
                 removeSlot.dayIndex[removeSlot.dayIndex.length - 1] ===
                   dayIndex && (
                   <AvileablSlotBookingButton
-                    handleConfirmSelection={() => console.log('first')}
+                    handleConfirmSelection={handleRemoveSelectedSlot}
                     handleSelectionCleaner={handleSelectionCleaner}
                   />
                 )}
 
               {removeSlot.startIndex === slotIndex &&
                 removeSlot.dayIndex[0] === dayIndex && (
-                  <span className="text-[10px]">
+                  <span draggable={false} className="text-[10px]">
                     remove all the selected slots!
                   </span>
                 )}

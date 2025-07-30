@@ -64,7 +64,12 @@ const Header: React.FC<Header> = ({ logout }: Header) => {
         <p className="text-base leading-22px font-medium text-primarygray">
           Dashboard{' '}
           <span className="text-blackdark">
-            / {user.role == 'client' ? 'Client' : 'Therapist'}
+            /{' '}
+            {user.role == 'client'
+              ? 'Client'
+              : user.role == 'therapist'
+                ? 'Therapist'
+                : 'Admin'}
           </span>
         </p>
       </div>

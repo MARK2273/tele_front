@@ -1,4 +1,5 @@
 import { tokenStorage } from '@/api/utils/tokenStorage';
+import { RolesEnum } from '@/enums';
 import { storageHelper } from '@/helper';
 import { type PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { jwtUtils } from '@/api/utils/jwtUtlis.ts';
@@ -7,7 +8,7 @@ export type UserState = {
   id: string;
   email: string;
   name: string;
-  role: string;
+  role: RolesEnum;
   accessToken?: string | null;
   refreshToken?: string | null;
   first_name?: string;
@@ -19,7 +20,7 @@ export type UserState = {
   tokenInfo?: {
     [key: string]: number | string | (string | number)[];
   };
-  profile_image: string | null;
+  profile_image?: string | null;
 };
 
 const getInitialUserState = (): UserState => {
@@ -41,10 +42,10 @@ const getInitialUserState = (): UserState => {
     email: decoded?.email?.toString() || '',
     name: decoded?.name?.toString() || '',
     role: decoded?.role?.toString() || '',
-    ...decoded,
     accessToken,
     refreshToken,
     tokenInfo: undefined,
+      ...decoded,
   };
 };
 

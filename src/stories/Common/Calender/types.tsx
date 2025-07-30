@@ -1,5 +1,5 @@
 import type { Moment } from 'moment';
-import type { ReactElement } from 'react';
+
 
 export type TimeSlotFormat = '12hr' | '24hr';
 
@@ -70,7 +70,6 @@ export interface Appointment {
   color: string;
   _startMoment?: Moment; // ADD this for enhanced lookup
   _endMoment?: Moment; // ADD this for enhanced lookup
-  [key: string]: any; // Allow additional properties
 }
 
 export interface AvailableSlot {
@@ -78,12 +77,12 @@ export interface AvailableSlot {
   slottime: string;
   date?: string; // Make optional since we group by date
   available?: boolean; // Make optional
-  [key: string]: any; // Allow additional properties
 }
 
 export type ViewMode = 'Day' | 'Week' | 'Month';
 
 export type AvailableTimeSlotsPerDay = {
+  therapist_id: string
   date: Moment;
   slottime: string[];
 };
@@ -91,14 +90,10 @@ export type AvailableTimeSlotsPerDay = {
 export interface CalendarProps {
   appointments?: Appointment[];
   availableSlots?: AvailableSlot[];
+  onSlotsRemove:()=>void;
+  userId?:string;
   onAppointmentClick?: (appointment: Appointment) => void;
-  onSlotSelect?: (slot: {
-    start: Date;
-    end: Date;
-    date: string;
-    timeString: string;
-    availableTimeSlotsPerDay?: AvailableTimeSlotsPerDay[];
-  }) => void;
+  onSlotSelect?: (slot: AvailableTimeSlotsPerDay[]) => void;
   onAvailableSlotSet?: (slotTime: string) => void; // UPDATED: should be string, not AvailableSlot
   initialView?: ViewMode;
   startFromMonday?: boolean;
@@ -167,6 +162,7 @@ export interface DayColumnInterface {
   data: WeekDayData;
   dayIndex: number;
   timeLine: TimeSlot[];
+  handleRemoveSelectedSlot:()=>void;
   removeSlot: SelectionState;
   handleSelectionCleaner: () => void;
   selection: SelectionState;
@@ -209,7 +205,9 @@ export interface DayColumnInterface {
 export interface TimeSlotCellInterface {
   slotIndex: number;
   dayIndex: number;
+  handleRemoveSelectedSlots:()=>void;
   time: TimeSlot;
+  availableSlotData:any;
   handleSelectionCleaner: () => void;
   setRemoveSlots: React.Dispatch<React.SetStateAction<SelectionState>>;
   data: WeekDayData;

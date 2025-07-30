@@ -24,10 +24,10 @@ const AvileablSlotBookingButtonComponent: React.FC<
       onMouseDown={stopEventPropagation}
       onMouseUp={stopEventPropagation}
       onClick={stopEventPropagation}
-      className="absolute z-50 right-2  bottom-[0px] flex gap-1"
+      className="absolute z-[500] right-2  bottom-[0px] flex gap-1 "
     >
       <Button
-        draggable={false}
+     
         variant="none"
         icon={<CheckIcon size={16} />}
         onClick={handleConfirmClick}
@@ -35,7 +35,7 @@ const AvileablSlotBookingButtonComponent: React.FC<
       />
 
       <Button
-        draggable={false}
+       
         variant="none"
         onClick={handleSelectionCleaner}
         icon={<X size={16} />}

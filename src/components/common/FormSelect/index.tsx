@@ -1,4 +1,4 @@
-import CustomSelect, { type SelectOption } from '@/stories/Common/CustomSelect';
+import { Select, type SelectOption } from '@/stories/Common';
 import {
   Controller,
   type Control,
@@ -42,16 +42,20 @@ const FormSelect = <T extends FieldValues>({
           : options.find((option) => option.value === field.value) || null;
 
         return (
-          <CustomSelect
+          <Select
             isMulti={isMulti}
             isDisabled={isDisabled}
             isSearchable={isSearchable}
             options={options}
             value={selectedOptions}
-            onChange={(selected: SelectOption | SelectOption[] | null) => {
+            
+            onChange={(
+              selected: SelectOption | readonly SelectOption[] | null,
+              _actionMeta: any
+            ) => {
               if (isMulti) {
-                const selectedArray = (selected as SelectOption[]) || [];
-                field.onChange(selectedArray.map((opt) => opt.value));
+                const selectedArray = (selected as readonly SelectOption[]) || [];
+                field.onChange(Array.from(selectedArray).map((opt) => opt.value));
               } else {
                 field.onChange((selected as SelectOption)?.value || '');
               }

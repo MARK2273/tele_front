@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import type { DayColumnInterface } from '../types';
 import TimeSlotCell from './TimeSlotCell';
 import moment from 'moment-timezone';
@@ -27,6 +27,7 @@ const DayColumn = React.memo(
     findAppointmentForSlot,
     isSlotAvailable,
     handleSelectionCleaner,
+    handleRemoveSelectedSlot,
     removeSlot,
   }: DayColumnInterface) => {
     return (
@@ -43,11 +44,18 @@ const DayColumn = React.memo(
             data.date,
             slotMoment
           );
+          // const availableSlotData = findAvailableSlotForTimeSlot(
+          //   data.date,
+          //   slotMoment
+          // );
+
           const isMarkedAvailableSlot = isSlotAvailable(data.date, slotMoment);
           const availableSlotTime = isMarkedAvailableSlot
-            ? findAvailableSlotForTimeSlot(data.date, slotMoment)
+            ? findAvailableSlotForTimeSlot(
+                data.date,
+                slotMoment
+              )?.slotMoment?.format()
             : undefined;
-
           let result = 0;
           let isValidDateSync = false;
 
@@ -82,6 +90,7 @@ const DayColumn = React.memo(
               dayIndex={dayIndex}
               time={time}
               data={data}
+              handleRemoveSelectedSlots={handleRemoveSelectedSlot}
               handleSelectionCleaner={handleSelectionCleaner}
               availableSlotTime={availableSlotTime}
               appointstartTime={appointstartTime}
