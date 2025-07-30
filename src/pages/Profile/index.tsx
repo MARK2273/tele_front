@@ -5,8 +5,24 @@ import { useSelector } from 'react-redux';
 import { currentUser } from '@/redux/ducks/user';
 import { RolesEnum } from '@/enums';
 
+const TAB_NAME = {
+  BASIC_DETAILS = 'Basic Details',
+  EXPERIENCE = 'Experience',
+  LICENSE = 'License',
+  AWARDS = 'Awards',
+};
+
 const NAVIGATION_TAB: Partial<Record<RolesEnum, string[]>> = {
-  [RolesEnum.THERAPIST]: ['Basic Details', 'Experience', 'License', 'Awards'],
+  [RolesEnum.THERAPIST]: [
+    TAB_NAME.BASIC_DETAILS,
+    TAB_NAME.EXPERIENCE,
+    TAB_NAME.LICENSE,
+    TAB_NAME.AWARDS,
+  ],
+};
+
+const ROLE_WISE_ACTIVE_TAB = {
+  [RolesEnum.THERAPIST]: TAB_NAME.BASIS_DETAILS,
 };
 
 // Main Profile component
@@ -16,7 +32,9 @@ const Profile: React.FC = () => {
   const { role } = currentUserData;
 
   // ** States **
-  const [activeTab, setActiveTab] = useState<string>('Basic Details');
+  const [activeTab, setActiveTab] = useState<string>(
+    ROLE_WISE_ACTIVE_TAB[role]
+  );
 
   // ** Vars **
   const topNavigation = NAVIGATION_TAB[role] || [];

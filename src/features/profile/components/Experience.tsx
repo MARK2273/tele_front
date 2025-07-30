@@ -36,7 +36,7 @@ export const Experience: React.FC = () => {
 
   // *** States ***
   const [experienceData, setExperienceData] = useState([]);
-  const [isModalOpen, setIsModalOpen] = useState<String>('');
+  const [isModalOpen, setIsModalOpen] = useState<string>('');
   const formResolver: Resolver<FormDataExperienc> =
     yupResolver(experienceSchema);
   const {
