@@ -30,7 +30,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'calendar',
     label: 'Calendar',
     path: ROUTES.CALENDAR.path,
-    roles: ['client', 'therapist', 'admin'],
+    roles: ['client', 'therapist'],
   },
   
   // Client - Only for admin
@@ -73,20 +73,12 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     roles: ['admin'],
   },
   
-  // Management - Only for admin
-  {
-    icon: 'settings',
-    label: 'Management',
-    path: ROUTES.MANAGEMENT.path,
-    roles: ['admin'],
-  },
-  
   // Chat - Available for all roles
   {
     icon: 'chat',
     label: 'Chat',
     path: ROUTES.CHAT.path,
-    roles: ['client', 'therapist', 'admin'],
+    roles: ['client', 'therapist'],
   },
   
   // Settings - Available for all roles
