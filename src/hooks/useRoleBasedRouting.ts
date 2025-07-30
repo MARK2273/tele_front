@@ -59,8 +59,6 @@ export const useRoleBasedRouting = () => {
         ROUTES.TRANSACTION.path,
         ROUTES.USER_MANAGEMENT.path,
         ROUTES.THERAPIST_MANAGEMENT.path,
-        ROUTES.MANAGEMENT.path,
-        ROUTES.CHAT.path,
         ROUTES.SETTINGS.path,
         ROUTES.PROFILE.path,
         ROUTES.ADMIN_LOGIN.path
