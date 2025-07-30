@@ -59,7 +59,6 @@ export type RoutesType = {
   | 'TRANSACTION'
   | 'USER_MANAGEMENT'
   | 'THERAPIST_MANAGEMENT'
-  | 'MANAGEMENT'
   | 'LOGIN'
   | 'REGISTER'
   | 'FORGOT'
@@ -242,12 +241,6 @@ export const ROUTES: RoutesType = {
     routeType: 'authenticate',
     headerName: 'Therapist Management',
     element: <>Therapist Management</>,
-  },
-  MANAGEMENT: {
-    path: '/management',
-    routeType: 'authenticate',
-    headerName: 'Management',
-    element: <>Management</>,
   },
   ADMIN_LOGIN: {
     path: '/admin/login',
