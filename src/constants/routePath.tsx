@@ -14,8 +14,8 @@ const BookSlot = React.lazy(() => import('@/pages/Appointment/BookSlot'));
 const BookAppointmentDetails = React.lazy(
   () => import('@/pages/Appointment/BookAppointmentDetails')
 );
-const Appointmentpayment = React.lazy(
-  () => import('@/pages/Appointment/AppointmentPayment')
+const AppointmentPayment = React.lazy(
+  () => import('@/pages/Appointment/Payment/AppointmentPayment')
 );
 const Login = React.lazy(() => import('@/pages/Login'));
 const Register = React.lazy(() => import('@/pages/Login'));
@@ -76,6 +76,8 @@ export type RoutesType = {
   | 'ADMIN_RESET_PASSWORD'
   | 'ADMIN_PASSWORD_CHANGED'
   | 'ADMIN_VERIFICATION'
+  | 'ADMIN_STAFF'
+  | 'MANAGEMENT'
   | 'NOT_FOUND']: {
     path: string;
     headerName?: string;
@@ -192,7 +194,7 @@ export const ROUTES: RoutesType = {
     path: '/appointment-payment',
     routeType: 'authenticate',
     headerName: 'Book Appointment',
-    element: <Appointmentpayment />,
+    element: <AppointmentPayment />,
   },
   CLIENT: {
     path: '/client',
@@ -266,6 +268,18 @@ export const ROUTES: RoutesType = {
     path: '/admin/verification',
     routeType: 'public',
     element: <AdminPasswordChanged />,
+  },
+  MANAGEMENT :{
+    path: '/management',
+    routeType: 'authenticate',
+    headerName: 'Management',
+    element: <>Management</>,
+  },
+  ADMIN_STAFF: {
+    path: '/staff',
+    routeType: 'authenticate',
+    headerName: 'Admin Staff',
+    element: <>Admin Staff</>,
   },
   NOT_FOUND: {
     path: '*',
