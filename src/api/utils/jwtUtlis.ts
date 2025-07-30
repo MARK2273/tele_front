@@ -29,6 +29,7 @@ export const jwtUtils = {
         email: email,
         name,
         role,
+        tenant_id: payload.tenant_id
       };
     } catch {
       return null;

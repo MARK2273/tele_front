@@ -12,7 +12,6 @@ import {
   type WeekDayData,
 } from './types';
 import {
-  createAppointmentDate,
   generateTimeSlots,
   getCalendarMonthGrid,
   getCurrentWeekDates,
@@ -26,12 +25,12 @@ import moment from 'moment';
 import DayColumn from './Component/DayColumnComponent';
 import { AppointmentDetailsPopup } from './Component/AppointmentPopUp';
 
-
 const CustomCalendar = ({
   appointments = [],
   availableSlots = [],
   onAppointmentClick,
   onSlotSelect,
+  onSlotsRemove,
   onAvailableSlotSet,
   initialView = 'Week',
   startFromMonday = false,
@@ -41,7 +40,9 @@ const CustomCalendar = ({
   timeSlotSize = 30,
   timeZone = moment.tz.guess(),
   displayHourOnly = true,
+  userId = '',
 }: CalendarProps) => {
+  const calenderConfigFromLocalStorage =JSON.parse(localStorage.getItem('calendar_config') );
   const [currentCalenderConfig, setCurrentCalenderConfig] =
     useState<CalendarConfig>({
       activeDate: '',
@@ -49,10 +50,12 @@ const CustomCalendar = ({
       activeYear: '',
       activeDay: '',
       activeWeekDay: '',
-      Offset: 0,
+      Offset: +calenderConfigFromLocalStorage?.Offset || 0,
     });
 
-  const [view, setView] = useState<ViewMode>(initialView);
+  const [view, setView] = useState<ViewMode>(
+    calenderConfigFromLocalStorage?.view || initialView
+  );
   const [popupPos, setPopupPos] = useState<{
     top: number;
     left: number;
@@ -70,6 +73,14 @@ const CustomCalendar = ({
     startIndex: null,
     endIndex: null,
   });
+  const [removeSlot, setRemoveSlots] = useState<SelectionState>({
+    isSelecting: false,
+    dayIndex: [],
+    startIndex: null,
+    endIndex: null,
+    startDateTime: undefined,
+    endDateTime: undefined,
+  });
 
   // Memoize timeline generation to avoid recalculating on every render
   const timeLine = useMemo(() => {
@@ -81,7 +92,7 @@ const CustomCalendar = ({
       timeInterval,
       timeZone
     );
-  }, [workHours.start, workHours.end, timeFormat, timeZone]);
+  }, [workHours.start, workHours.end, timeFormat, timeInterval, timeZone]);
 
   // Memoize appointment lookup for better performance
   const appointmentLookup = useMemo(() => {
@@ -108,19 +119,18 @@ const CustomCalendar = ({
 
   // Memoize available slots lookup
   const availableSlotsLookup = useMemo(() => {
-    const lookup = new Map<string, moment.Moment[]>();
+    const lookup = new Map<string, AvailableTimeSlotsPerDay[]>();
 
     availableSlots.forEach((slot) => {
-      const slotMoment = moment.tz(slot.slottime, timeZone);
+      const slotMoment = moment.tz(slot.start_time, timeZone);
       const dateKey = slotMoment.format('YYYY-MM-DD');
 
       if (!lookup.has(dateKey)) {
         lookup.set(dateKey, []);
       }
 
-      lookup.get(dateKey)!.push(slotMoment);
+      lookup.get(dateKey)!.push({ slotMoment, ...slot });
     });
-
     return lookup;
   }, [availableSlots, timeZone]);
 
@@ -157,9 +167,10 @@ const CustomCalendar = ({
 
       return dateSlots.some((availableSlot) => {
         // Check if available slot falls within this time slot
+
         return (
-          availableSlot.isSameOrAfter(slotStart) &&
-          availableSlot.isBefore(slotEnd)
+          availableSlot?.slotMoment?.isSameOrAfter(slotStart) &&
+          availableSlot?.slotMoment?.isBefore(slotEnd)
         );
       });
     },
@@ -178,12 +189,11 @@ const CustomCalendar = ({
       const foundSlot = dateSlots.find((availableSlot) => {
         // Find available slot that falls within this time slot
         return (
-          availableSlot.isSameOrAfter(slotStart) &&
-          availableSlot.isBefore(slotEnd)
+          availableSlot?.slotMoment?.isSameOrAfter(slotStart) &&
+          availableSlot?.slotMoment?.isBefore(slotEnd)
         );
       });
-
-      return foundSlot ? foundSlot.format() : undefined;
+      return foundSlot;
     },
     [availableSlotsLookup, timeInterval]
   );
@@ -218,13 +228,11 @@ const CustomCalendar = ({
     if (view === MODECONSTANT.MONTH) {
       setMonth(getCalendarMonthGrid(targetYear, targetMonth, timeZone));
     }
-
-    setSelection({
-      isSelecting: false,
-      dayIndex: [],
-      startIndex: null,
-      endIndex: null,
-    });
+    localStorage.setItem('calendar_config', JSON.stringify({
+      Offset: currentCalenderConfig.Offset,
+      view,
+    }));
+    handleSelectionCleaner();
   }, [view, currentCalenderConfig.Offset, timeZone]);
 
   const start: WeekDayData | undefined = weekday[0];
@@ -243,7 +251,11 @@ const CustomCalendar = ({
   }, []);
 
   const handleAppointmentClick = useCallback(
-    (e: any, appointment: Appointment) => {
+    (
+      e: React.MouseEvent
+
+      // appointment: Appointment
+    ) => {
       const rect = e.currentTarget.getBoundingClientRect();
 
       const popupWidth = 260; // or whatever your popup width is
@@ -277,19 +289,10 @@ const CustomCalendar = ({
     const minIndex = Math.min(selection.startIndex, selection.endIndex);
     const maxIndex = Math.max(selection.startIndex, selection.endIndex);
     const selectedDate = weekday[selection.dayIndex[0]]?.date;
-    const endSelectedDate =
-      weekday[selection.dayIndex[selection.dayIndex.length - 1]].date;
+    // const endSelectedDate =
+    //   weekday[selection.dayIndex[selection.dayIndex.length - 1]]?.date;
 
     if (!selectedDate) return;
-
-    const startDateTime = createAppointmentDate(
-      selectedDate,
-      timeLine[minIndex]?.timeString || '00:00'
-    );
-    const endDateTime = createAppointmentDate(
-      endSelectedDate,
-      timeLine[maxIndex + 1]?.timeString || '23:59'
-    );
 
     const availableTimeSlotsPerDay: AvailableTimeSlotsPerDay[] = [];
 
@@ -298,31 +301,28 @@ const CustomCalendar = ({
       if (!dateStr) return;
 
       const date = moment.tz(dateStr, timeZone);
-      const slottime: string[] = [];
+      // const slottime: string[] = [];
 
       for (let i = minIndex; i <= maxIndex; i++) {
         const slotTime = timeLine[i]?.timeString;
-        if (slotTime) {
-          slottime.push(slotTime);
-        }
-      }
+        // const startTimeString = timeLine[i]?.timeString;
 
-      availableTimeSlotsPerDay.push({
-        date,
-        slottime,
-      });
+        availableTimeSlotsPerDay.push({
+          therapist_id: userId,
+          start_time: moment
+            .tz(moment(date).format('YYYY-MM-DD') + ' ' + slotTime, timeZone)
+            .format(),
+          end_time: moment
+            .tz(moment(date).format('YYYY-MM-DD') + ' ' + slotTime, timeZone)
+            .add(timeInterval, 'minutes')
+            .format(),
+          status: 'Available',
+        });
+      }
     });
 
     if (onSlotSelect) {
-      onSlotSelect({
-        start: startDateTime,
-        end: endDateTime,
-        date: selectedDate,
-        timeString:
-          `${timeLine[minIndex]?.timeString}-${timeLine[maxIndex + 1]?.timeString}` ||
-          '00:00',
-        availableTimeSlotsPerDay,
-      });
+      onSlotSelect(availableTimeSlotsPerDay as AvailableTimeSlotsPerDay[]);
     }
 
     setSelection({
@@ -331,8 +331,158 @@ const CustomCalendar = ({
       startIndex: null,
       endIndex: null,
     });
-  }, [selection, weekday, timeLine, timeZone, onSlotSelect]);
+  }, [
+    selection,
+    weekday,
+    timeLine,
+    timeZone,
+    onSlotSelect,
+    userId,
+    timeInterval,
+  ]);
 
+  const handleRemoveAvilibleSlots = () => {
+    // Ensure all required properties are present and valid
+    if (
+      removeSlot.startIndex === null ||
+      removeSlot.endIndex === null ||
+      !Array.isArray(removeSlot.dayIndex) ||
+      removeSlot.dayIndex.length === 0
+    ) {
+      return;
+    }
+
+    const slotsToRemove: AvailableTimeSlotsPerDay[] = [];
+    const processedSlots = new Set<string>(); // Track processed slots to prevent duplicates
+    const minIndex = Math.min(removeSlot.startIndex, removeSlot.endIndex);
+    const maxIndex = Math.max(removeSlot.startIndex, removeSlot.endIndex);
+
+    // Process each selected day for slot removal
+    removeSlot.dayIndex.forEach((dayIdx: number) => {
+      // Validate day index is within valid range
+      if (dayIdx < 0 || dayIdx >= weekday.length) {
+        return;
+      }
+
+      const dayData = weekday[dayIdx];
+      console.log(!dayData, !dayData?.date);
+      if (!dayData || !dayData.date) {
+        return;
+      }
+      const dateStr = dayData.date;
+
+      // Validate date format using moment
+      if (!moment(dateStr, 'YYYY-MM-DD', true).isValid()) {
+        return;
+      }
+
+      // Iterate through each time slot in the selected range
+      for (let slotIdx = minIndex; slotIdx <= maxIndex; slotIdx++) {
+        // Validate slot index is within timeline bounds
+        if (slotIdx < 0 || slotIdx >= timeLine.length) {
+          continue;
+        }
+
+        const timeSlot = timeLine[slotIdx];
+        if (!timeSlot || !timeSlot.timeString) {
+          continue;
+        }
+
+        // Create unique identifier to prevent duplicate processing
+        const slotIdentifier = `${dateStr}-${timeSlot.timeString}`;
+        if (processedSlots.has(slotIdentifier)) {
+          continue;
+        }
+
+        processedSlots.add(slotIdentifier);
+
+        // Validate time format
+        if (!moment(timeSlot.timeString, 'HH:mm', true).isValid()) {
+          continue;
+        }
+
+        // Create moment object for this specific time slot
+        const slotMoment = moment.tz(
+          `${dateStr} ${timeSlot.timeString}`,
+          'YYYY-MM-DD HH:mm',
+          timeZone
+        );
+
+        // Ensure the created moment object is valid
+        if (!slotMoment.isValid()) {
+          continue;
+        }
+
+        // Check if there's an available slot at this time and process removal
+        try {
+          const hasAvailableSlot = isSlotAvailable(dateStr, slotMoment);
+
+          if (hasAvailableSlot) {
+            // Get the actual available slot time for removal
+            const availableSlotTime = findAvailableSlotForTimeSlot(
+              dateStr,
+              slotMoment
+            );
+            if (availableSlotTime?.id) {
+              // Validate the retrieved available slot time
+
+              const availableSlotMoment = moment.tz(
+                availableSlotTime.slotMoment,
+                timeZone
+              );
+
+              if (!availableSlotMoment.isValid()) {
+                continue;
+              }
+
+              // Check if slot falls within the specified datetime range (if provided)
+
+              let isWithinRange = true;
+              if (removeSlot.startDateTime && removeSlot.endDateTime) {
+                const startDateTime = moment.tz(
+                  removeSlot.startDateTime,
+                  timeZone
+                );
+
+                const endDateTime = moment.tz(removeSlot.endDateTime, timeZone);
+
+                // Validate datetime range and check if slot falls within it
+                if (startDateTime.isValid() && endDateTime.isValid()) {
+                  isWithinRange =
+                    availableSlotMoment.isSameOrAfter(startDateTime) &&
+                    availableSlotMoment.isSameOrBefore(endDateTime);
+                }
+                console.log(availableSlotMoment);
+              }
+
+              // Add slot to removal list if it passes all validations
+              if (isWithinRange) {
+                slotsToRemove.push(availableSlotTime);
+              }
+            }
+          }
+        } catch (error) {
+          // Silently continue if error occurs during slot processing
+          continue;
+        }
+      }
+    });
+
+    // Execute removal if slots were found
+    if (slotsToRemove.length > 0) {
+      // Remove any potential duplicates from the final list
+      const uniqueSlotsToRemove = [...new Set(slotsToRemove)];
+
+      // Execute the removal callback if provided
+      if (onSlotsRemove) {
+        console.log(uniqueSlotsToRemove);
+        onSlotsRemove(uniqueSlotsToRemove);
+      }
+    }
+
+    // Clear the current selection state
+    handleSelectionCleaner();
+  };
   // Optimized navigation handlers
   const handleTodayClick = useCallback(() => {
     setCurrentCalenderConfig((prev) => ({
@@ -356,10 +506,48 @@ const CustomCalendar = ({
     }));
   }, []);
 
+  const handleSelectionCleaner = () => {
+    if (selection.isSelecting) {
+      setSelection({
+        isSelecting: false,
+        dayIndex: [],
+        startIndex: null,
+        endIndex: null,
+        startDateTime: undefined,
+        endDateTime: undefined,
+      });
+    }
+    if (removeSlot.isSelecting) {
+      setRemoveSlots({
+        isSelecting: false,
+        dayIndex: [],
+        startIndex: null,
+        endIndex: null,
+        startDateTime: undefined,
+        endDateTime: undefined,
+      });
+    }
+  };
+
   // Optimized mouse event handlers
   const handleMouseDown = useCallback(
-    (dayIndex: number, slotIndex: number, hasAppointment: boolean) => {
+    (
+      dayIndex: number,
+      slotIndex: number,
+      hasAppointment: boolean,
+      isMarkedAvailableSlot?: boolean
+    ) => {
       return (e: React.MouseEvent) => {
+        if (!isMarkedAvailableSlot) {
+          setRemoveSlots({
+            isSelecting: false,
+            dayIndex: [],
+            startIndex: null,
+            endIndex: null,
+            startDateTime: undefined,
+            endDateTime: undefined,
+          });
+        }
         if (e.buttons !== 1 || hasAppointment) return;
 
         setSelection({
@@ -389,6 +577,7 @@ const CustomCalendar = ({
   );
 
   const handleMouseOver = useCallback((dayIndex: number) => {
+    // console.log(selection);
     return (e: React.MouseEvent) => {
       if (e.buttons !== 1) return;
 
@@ -409,9 +598,6 @@ const CustomCalendar = ({
   // Handler for available slot clicks
   const handleAvailableSlotClick = useCallback(
     (slotTime: string) => {
-      console.log('Available slot clicked:', slotTime);
-      // You can add your custom logic here
-      // For example, trigger a booking flow or show a booking modal
       if (onAvailableSlotSet) {
         onAvailableSlotSet(slotTime);
       }
@@ -419,11 +605,14 @@ const CustomCalendar = ({
     [onAvailableSlotSet]
   );
 
+  useEffect(() => {}, [currentCalenderConfig]);
 
-  // useRenderInfoLog()
   return (
     <>
-      <div className="w-full  border border-gray-200 rounded-md">
+      <div
+        draggable={false}
+        className="w-full  border border-gray-200 rounded-md"
+      >
         <CalendarTopBar
           view={view}
           activeMonth={activeMonth}
@@ -434,15 +623,20 @@ const CustomCalendar = ({
           onNextClick={handleNextClick}
           onTabChange={handleTabChange}
         />
-        <div className="body flex flex-col overflow-y-scroll scrollbar-hide bg-scroll">
+        <div
+          draggable={false}
+          className="body flex flex-col overflow-y-scroll scrollbar-hide bg-scroll"
+        >
           <CalendarHeader view={view} weekday={weekday} />
           <div
-            className={`calendar-body grid ${view === MODECONSTANT.DAY
-              ? '[grid-template-columns:100px_93.5%]'
-              : view === MODECONSTANT.MONTH
-                ? 'grid-cols-7'
-                : '[grid-template-columns:100px_repeat(7,_1fr)]'
-              }  overflow-y-scroll scrollbar-hide [&&::-webkit-scrollbar]-none`}
+            draggable={false}
+            className={`calendar-body grid ${
+              view === MODECONSTANT.DAY
+                ? '[grid-template-columns:100px_93.5%]'
+                : view === MODECONSTANT.MONTH
+                  ? 'grid-cols-7'
+                  : '[grid-template-columns:100px_repeat(7,_1fr)]'
+            }  overflow-y-scroll scrollbar-hide [&&::-webkit-scrollbar]-none`}
           >
             {view !== MODECONSTANT.MONTH && (
               <TimeLineComponent
@@ -464,9 +658,17 @@ const CustomCalendar = ({
                   findAvailableSlotForTimeSlot={findAvailableSlotForTimeSlot}
                   isSlotAvailable={isSlotAvailable}
                   selection={selection}
+                  setRemoveSlots={setRemoveSlots}
+                  removeSlot={removeSlot}
                   view={view}
                   timeInterval={timeInterval}
+                  handleRemoveSlot={(d) => console.log(d)}
                   timeZone={timeZone}
+                  handleSelectionCleaner={handleSelectionCleaner}
+                  handleRemoveSelectedSlot={() => {
+                    console.log('3');
+                    handleRemoveAvilibleSlots();
+                  }}
                   onAppointmentClick={handleAppointmentClick}
                   onMouseDown={handleMouseDown}
                   onMouseEnter={handleMouseEnter}
