@@ -19,9 +19,9 @@ export interface FormData {
   profile_image: string | null;
 }
 
-export interface FormDataExperienc {
+export interface FormDataExperience {
   designation: string;
-  hospitalName: string;
+  organization: string;
   location: string;
 
   currentlyWorking: boolean;

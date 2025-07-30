@@ -6,10 +6,10 @@ import { currentUser } from '@/redux/ducks/user';
 import { RolesEnum } from '@/enums';
 
 const TAB_NAME = {
-  BASIC_DETAILS = 'Basic Details',
-  EXPERIENCE = 'Experience',
-  LICENSE = 'License',
-  AWARDS = 'Awards',
+  BASIC_DETAILS: 'Basic Details',
+  EXPERIENCE: 'Experience',
+  LICENSE: 'License',
+  AWARDS: 'Awards',
 };
 
 const NAVIGATION_TAB: Partial<Record<RolesEnum, string[]>> = {
@@ -22,11 +22,11 @@ const NAVIGATION_TAB: Partial<Record<RolesEnum, string[]>> = {
 };
 
 const ROLE_WISE_ACTIVE_TAB = {
-  [RolesEnum.THERAPIST]: TAB_NAME.BASIS_DETAILS,
+  [RolesEnum.THERAPIST]: TAB_NAME.EXPERIENCE,
 };
 
 // Main Profile component
-const Profile: React.FC = () => {
+const Profile = () => {
   // ** Redux **
   const currentUserData = useSelector(currentUser);
   const { role } = currentUserData;
