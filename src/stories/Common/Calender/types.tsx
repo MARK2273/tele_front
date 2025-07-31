@@ -159,6 +159,7 @@ export interface MonthViewComponentInterface {
 
 // UPDATED DayColumnInterface
 export interface DayColumnInterface {
+  isPast: boolean;
   data: WeekDayData;
   dayIndex: number;
   timeLine: TimeSlot[];
@@ -203,6 +204,7 @@ export interface DayColumnInterface {
 
 // UPDATED TimeSlotCellInterface
 export interface TimeSlotCellInterface {
+  isPast:boolean;
   slotIndex: number;
   dayIndex: number;
   handleRemoveSelectedSlots:()=>void;

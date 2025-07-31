@@ -28,6 +28,7 @@ const DayColumn = React.memo(
     isSlotAvailable,
     handleSelectionCleaner,
     handleRemoveSelectedSlot,
+    isPast,
     removeSlot,
   }: DayColumnInterface) => {
     return (
@@ -90,6 +91,7 @@ const DayColumn = React.memo(
               dayIndex={dayIndex}
               time={time}
               data={data}
+              isPast={isPast}
               handleRemoveSelectedSlots={handleRemoveSelectedSlot}
               handleSelectionCleaner={handleSelectionCleaner}
               availableSlotTime={availableSlotTime}

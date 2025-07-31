@@ -1,14 +1,12 @@
-import React, { memo, useEffect } from 'react';
+import React, { memo } from 'react';
 import { isSameDay } from '../commanFunction';
 import { MODECONSTANT, type CalendarHeaderProps } from '../types';
 import moment from 'moment';
-
 
 const CalendarHeaderComponent: React.FC<CalendarHeaderProps> = ({
   view,
   weekday,
 }) => {
-
   const gridClass = (() => {
     if (view === MODECONSTANT.DAY) return '[grid-template-columns:100px_85%]';
     if (view === MODECONSTANT.MONTH) return 'grid-cols-7';
@@ -26,12 +24,14 @@ const CalendarHeaderComponent: React.FC<CalendarHeaderProps> = ({
       {weekday.map((data, index) => (
         <div
           key={index}
-          className={`day-header text-center py-2 border-gray-200 font-medium ${index < weekday.length - 1 ? 'border-r' : ''
-            }`}
+          className={`day-header text-center py-2 border-gray-200 font-medium ${
+            index < weekday.length - 1 ? 'border-r' : ''
+          }`}
         >
-          {`${data.day} ${view !== MODECONSTANT.MONTH ? data.date.split('-').slice(-1)[0] : ''
-            }`}
-          {isSameDay(data.date, moment()) && (
+          {`${data.day} ${
+            view !== MODECONSTANT.MONTH ? data.date.split('-').slice(-1)[0] : ''
+          }`}
+          {view !== MODECONSTANT.MONTH && isSameDay(data.date, moment()) && (
             <label className="mx-3 bg-primary opacity-[0.9] px-2 py-[2px] rounded-2xl text-white">
               Today
             </label>

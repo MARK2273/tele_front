@@ -5,11 +5,10 @@ import { currentUser } from '@/redux/ducks/user';
 import { getMenuItemsByRole } from '@/config/sidebarConfig';
 import clsx from 'clsx';
 
-
 interface SidebarProps {
   toggleSidebar: () => void;
   isSidebarOpen: boolean;
-  logout: () => void
+  logout: () => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -29,8 +28,8 @@ const Sidebar: React.FC<SidebarProps> = ({
   const justifyIfClosed = !isSidebarOpen ? 'justify-center' : '';
 
   const handleLogout = () => {
-    logout()
-  }
+    logout();
+  };
 
   return (
     <div

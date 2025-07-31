@@ -167,7 +167,7 @@ const Register = () => {
     const credentials: RegisterCredentials = {
       first_name: data.firstName,
       last_name: data.lastName,
-      phone: data.phone,
+         phone: data.phone?.replace(/[\s-]/g, ''),
       clinic_name: data.clinicName,
       token: tokenFromUrl,
       new_password: data.password,
