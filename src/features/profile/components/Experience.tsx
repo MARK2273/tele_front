@@ -79,8 +79,10 @@ export const Experience = () => {
     }));
   };
 
-  const onCloseAddEditModal = async () => {
+  const onCloseAddEditModal = async (isSubmit:boolean = true) => {
+    if(isSubmit){
     await fetchAllTherapistExperience();
+    }
     openCloseModal('addUpdate', false);
   };
 

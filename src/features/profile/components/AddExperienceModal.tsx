@@ -33,7 +33,7 @@ import Spinner from '@/stories/Common/Loader/Spinner.tsx';
 const AddExperienceModal = (props: {
   experience_id?: string;
   isOpenModal: boolean;
-  onClose: () => void;
+  onClose: (isSubmit?:boolean) => void;
 }) => {
   // ** Props **
   const { experience_id, isOpenModal, onClose } = props;
@@ -208,7 +208,7 @@ const AddExperienceModal = (props: {
           className="rounded-[20px]"
           size="lg"
           isOpen={Boolean(isOpenModal)}
-          onClose={onClose}
+          onClose={()=>onClose(false)}
           closeButton
         >
           <form
