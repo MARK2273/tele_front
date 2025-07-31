@@ -42,7 +42,10 @@ const CustomCalendar = ({
   displayHourOnly = true,
   userId = '',
 }: CalendarProps) => {
-  const calenderConfigFromLocalStorage =JSON.parse(localStorage.getItem('calendar_config') );
+  const calenderConfigFromLocalStorage = JSON.parse(
+    localStorage.getItem('calendar_config')
+  );
+
   const [currentCalenderConfig, setCurrentCalenderConfig] =
     useState<CalendarConfig>({
       activeDate: '',
@@ -228,10 +231,13 @@ const CustomCalendar = ({
     if (view === MODECONSTANT.MONTH) {
       setMonth(getCalendarMonthGrid(targetYear, targetMonth, timeZone));
     }
-    localStorage.setItem('calendar_config', JSON.stringify({
-      Offset: currentCalenderConfig.Offset,
-      view,
-    }));
+    localStorage.setItem(
+      'calendar_config',
+      JSON.stringify({
+        Offset: currentCalenderConfig.Offset,
+        view,
+      })
+    );
     handleSelectionCleaner();
   }, [view, currentCalenderConfig.Offset, timeZone]);
 
@@ -251,29 +257,40 @@ const CustomCalendar = ({
   }, []);
 
   const handleAppointmentClick = useCallback(
-    (
-      e: React.MouseEvent
-
-      // appointment: Appointment
-    ) => {
+    (e: React.MouseEvent) => {
       const rect = e.currentTarget.getBoundingClientRect();
-
-      const popupWidth = 260; // or whatever your popup width is
-      const popupHeight = 180; // approximate popup height
-      const margin = 10; // space from screen edge
-
-      let top = rect.bottom + window.scrollY;
-      let left = rect.left + window.scrollX;
-
+      const zoomLevel = window.devicePixelRatio || 1;
+      const popupWidth = 420;
+      const popupHeight = 280;
+      const margin = 10;
+      let top = rect.bottom;
+      let left = rect.left - 70;
       if (left + popupWidth + margin > window.innerWidth) {
-        left = window.innerWidth - popupWidth - margin;
+        left = window.innerWidth - 2 * popupWidth - margin - 10;
+      }
+      if (zoomLevel > 1) {
+        left = left - 40 * zoomLevel;
       }
 
-      if (top + popupHeight + margin > window.innerHeight + window.scrollY) {
-        top = rect.top + window.scrollY - popupHeight - margin;
+      if (left < margin) {
+        left = margin;
       }
 
-      setPopupPos({ top, left });
+      if (top + popupHeight + margin > window.innerHeight) {
+        top = rect.top - popupHeight - margin;
+      }
+
+      if (top < margin) {
+        top = margin;
+      }
+
+      const zoomAdjustedTop = top / zoomLevel;
+      const zoomAdjustedLeft = left / zoomLevel;
+
+      setPopupPos({
+        top: Math.round(zoomAdjustedTop * zoomLevel),
+        left: Math.round(zoomAdjustedLeft * zoomLevel),
+      });
     },
     [onAppointmentClick]
   );
@@ -308,7 +325,6 @@ const CustomCalendar = ({
         // const startTimeString = timeLine[i]?.timeString;
 
         availableTimeSlotsPerDay.push({
-          therapist_id: userId,
           start_time: moment
             .tz(moment(date).format('YYYY-MM-DD') + ' ' + slotTime, timeZone)
             .format(),
@@ -605,8 +621,6 @@ const CustomCalendar = ({
     [onAvailableSlotSet]
   );
 
-  useEffect(() => {}, [currentCalenderConfig]);
-
   return (
     <>
       <div
@@ -645,39 +659,53 @@ const CustomCalendar = ({
                 timeLine={timeLine}
               />
             )}
-
             {view !== MODECONSTANT.MONTH &&
-              weekday.map((data, dayIndex) => (
-                <DayColumn
-                  key={`${dayIndex}-${data.date}`}
-                  data={data}
-                  slotSize={timeSlotSize}
-                  dayIndex={dayIndex}
-                  timeLine={timeLine}
-                  findAppointmentForSlot={findAppointmentForSlot}
-                  findAvailableSlotForTimeSlot={findAvailableSlotForTimeSlot}
-                  isSlotAvailable={isSlotAvailable}
-                  selection={selection}
-                  setRemoveSlots={setRemoveSlots}
-                  removeSlot={removeSlot}
-                  view={view}
-                  timeInterval={timeInterval}
-                  handleRemoveSlot={(d) => console.log(d)}
-                  timeZone={timeZone}
-                  handleSelectionCleaner={handleSelectionCleaner}
-                  handleRemoveSelectedSlot={() => {
-                    console.log('3');
-                    handleRemoveAvilibleSlots();
-                  }}
-                  onAppointmentClick={handleAppointmentClick}
-                  onMouseDown={handleMouseDown}
-                  onMouseEnter={handleMouseEnter}
-                  onMouseOver={handleMouseOver}
-                  onConfirmSelection={handleConfirmSelection}
-                  setSelection={setSelection}
-                  onAvailableSlotClick={handleAvailableSlotClick}
-                />
-              ))}
+              weekday.map((data, dayIndex) => {
+                const isPast = moment(data.date).isBefore(
+                  moment().add(1, 'day'),
+                  'day'
+                ); 
+
+                return (
+                  <div
+                    key={`${dayIndex}-${data.date}`}
+                  >
+                
+                    <DayColumn
+                    isPast={isPast}
+                      data={data}
+                      slotSize={timeSlotSize}
+                      dayIndex={dayIndex}
+                      timeLine={timeLine}
+                      findAppointmentForSlot={findAppointmentForSlot}
+                      findAvailableSlotForTimeSlot={
+                        findAvailableSlotForTimeSlot
+                      }
+                      isSlotAvailable={isSlotAvailable}
+                      selection={selection}
+                      setRemoveSlots={setRemoveSlots}
+                      removeSlot={removeSlot}
+                      view={view}
+                      timeInterval={timeInterval}
+                      timeZone={timeZone}
+                      handleRemoveSlot={(d) => console.log(d)}
+                      handleSelectionCleaner={handleSelectionCleaner}
+                      handleRemoveSelectedSlot={() => {
+                        console.log('3');
+                        handleRemoveAvilibleSlots();
+                      }}
+                      onAppointmentClick={handleAppointmentClick}
+                      onMouseDown={handleMouseDown}
+                      onMouseEnter={handleMouseEnter}
+                      onMouseOver={handleMouseOver}
+                      onConfirmSelection={handleConfirmSelection}
+                      setSelection={setSelection}
+                      onAvailableSlotClick={handleAvailableSlotClick}
+                      isDisabled={isPast}
+                    />
+                  </div>
+                );
+              })}
 
             {view === MODECONSTANT.MONTH && (
               <MonthViewComponent
@@ -691,21 +719,23 @@ const CustomCalendar = ({
         </div>
       </div>
       {popupPos?.left && (
-        <AppointmentDetailsPopup
-          appointment={{
-            id: 'appt-1',
-            title: 'Team Standup',
-            client: 'Engineering Team',
-            type: 'group',
-            startTime: '2025-07-15T09:00:00Z',
-            endTime: '2025-07-15T09:30:00Z',
-            color: 'bg-blue-500',
-            description: 'Daily standup meeting',
-            location: 'Conference Room A',
-          }}
-          position={popupPos}
-          onClose={() => setPopupPos(null)}
-        />
+        <div className="">
+          <AppointmentDetailsPopup
+            appointment={{
+              id: 'appt-1',
+              title: 'Team Standup',
+              client: 'Engineering Team',
+              type: 'group',
+              startTime: '2025-07-15T09:00:00Z',
+              endTime: '2025-07-15T09:30:00Z',
+              color: 'bg-blue-500',
+              description: 'Daily standup meeting',
+              location: 'Conference Room A',
+            }}
+            position={popupPos}
+            onClose={() => setPopupPos(null)}
+          />
+        </div>
       )}
     </>
   );

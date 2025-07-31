@@ -9,13 +9,14 @@ import {
 import { currentUser } from '@/redux/ducks/user.ts';
 import { showToast } from '@/helper';
 import Spinner from '@/stories/Common/Loader/Spinner.tsx';
-import type {  User,
+import type {
+  User,
   CalendarSlotData,
   Appointment,
   AvailabilitySlot,
   HandleCreateAvailabilitySlots,
-  HandleRemoveAvailabilitySlots } from '@/features/calendar/types';
-
+  HandleRemoveAvailabilitySlots,
+} from '@/features/calendar/types';
 
 export const CalendarMain = () => {
   const user: User = useSelector(currentUser);
@@ -24,10 +25,9 @@ export const CalendarMain = () => {
     data: aviliblityData,
     refetch,
   } = useGetAvilibilitySlots({
-    tenant_id: user?.tenant_id,
     page: 0,
     limit: 312,
-    therapist_id: user?.therapist_id || 'bde3acf9-212d-48cd-a251-4b18f6260c4c',
+    therapist_id: user?.therapist_id,
   });
 
   const {
@@ -40,11 +40,13 @@ export const CalendarMain = () => {
     isPending: isRemoveingAvilibleSlot,
   } = useRemoveAvilibilitySlots();
 
-  const userTherapistId: string =
-    user?.therapist_id || 'bde3acf9-212d-48cd-a251-4b18f6260c4c';
+  const userTherapistId: string = user?.therapist_id;
 
-  const handelCreateAviliblitySlots: HandleCreateAvailabilitySlots = async (slotsData: CalendarSlotData[]) => {
-    const currentAviliblitySlots: AvailabilitySlot[] = aviliblityData?.data?.data || [];
+  const handelCreateAviliblitySlots: HandleCreateAvailabilitySlots = async (
+    slotsData: CalendarSlotData[]
+  ) => {
+    const currentAviliblitySlots: AvailabilitySlot[] =
+      aviliblityData?.data?.data || [];
 
     const newData: CalendarSlotData[] = slotsData.filter(
       (slot: CalendarSlotData) =>
@@ -61,7 +63,6 @@ export const CalendarMain = () => {
     try {
       const response = await createAvilibleSlots({
         data: newData,
-        tenant_id: user?.tenant_id,
       });
 
       const { success, data } = response;
@@ -76,14 +77,13 @@ export const CalendarMain = () => {
     }
   };
 
-  const handelRemoveAvilibleSlots: HandleRemoveAvailabilitySlots = async (slots: AvailabilitySlot[]) => {
+  const handelRemoveAvilibleSlots: HandleRemoveAvailabilitySlots = async (
+    slots: AvailabilitySlot[]
+  ) => {
     try {
-      console.log(slots);
-      const slot: AvailabilitySlot = slots[0];
-      console.log(slots);
+    
       const response = await removeAvilibleSlot({
-        id: slot.id,
-        tenant_id: user?.tenant_id,
+        id: slots.map((d)=>d.id),
       });
 
       const { success } = response;
@@ -106,7 +106,9 @@ export const CalendarMain = () => {
       userId={userTherapistId}
       appointments={[]}
       availableSlots={aviliblityData?.data?.data}
-      onAppointmentClick={(appt: Appointment) => console.log('Appointment clicked:', appt)}
+      onAppointmentClick={(appt: Appointment) =>
+        console.log('Appointment clicked:', appt)
+      }
       onSlotSelect={handelCreateAviliblitySlots}
       onSlotsRemove={handelRemoveAvilibleSlots}
       initialView="Week"

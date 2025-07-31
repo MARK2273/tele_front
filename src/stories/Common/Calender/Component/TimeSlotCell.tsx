@@ -30,7 +30,7 @@ const TimeSlotCell = React.memo(
     slotSize,
     timeInterval,
     setRemoveSlots,
-
+    isPast,
     removeSlot,
     handleSelectionCleaner,
     handleRemoveSelectedSlots,
@@ -101,14 +101,14 @@ const TimeSlotCell = React.memo(
             ? 'bg-white border-b border-gray-200 '
             : 'bg-[#FAF0DC] border-b border-gray-200'
         }`}
-        onMouseOver={onMouseOver(dayIndex)}
-        onMouseDown={onMouseDown(
+        onMouseOver={isPast ? undefined :onMouseOver(dayIndex)}
+        onMouseDown={isPast ? undefined :onMouseDown(
           dayIndex,
           slotIndex,
           Boolean(hasAppointment),
           isMarkedAvailableSlot
         )}
-        onMouseEnter={onMouseEnter(dayIndex, slotIndex)}
+        onMouseEnter={isPast ? undefined :onMouseEnter(dayIndex, slotIndex)}
       >
         {/* Render appointment card if needed */}
         {hasAppointment && shouldRenderAppointment && appointstartTime && (
@@ -127,7 +127,7 @@ const TimeSlotCell = React.memo(
         )}
 
         {/* Render available slot card if needed */}
-        {isMarkedAvailableSlot &&
+        {isMarkedAvailableSlot && !isPast &&
           shouldRenderAvailableSlot &&
           availableSlotTime && (
             <AvailableSlotCard

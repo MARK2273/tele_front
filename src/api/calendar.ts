@@ -17,9 +17,6 @@ export const useGetAvilibilitySlots = (data: GetAvilibleSlotParams, options?: Us
     queryKey: calendarQueryKey.getAvailabilitySlots(data?.therapist_id),
     queryFn: async (): Promise<GetAvailabilityResponse> => {
       const response = await axiosGet(`/therapist-availability`, {
-        headers: {
-          tenant_id: data.tenant_id
-        },
         params: {
           page: data.page,
           limit: data.limit,
@@ -39,11 +36,9 @@ export const useCreateAvilibilitySlots = (
   options?: UseMutationOptions<AvailabilitySlot, AxiosError, CreateAvilibleSlotParams>
 ) => {
   return useMutation({
-    mutationFn: async ({ data, tenant_id }: CreateAvilibleSlotParams): Promise<AvailabilitySlot> => {
+    mutationFn: async ({ data}: CreateAvilibleSlotParams): Promise<AvailabilitySlot> => {
       const response = await axiosPost(`/therapist-availability`, {
-        headers: {
-          tenant_id
-        },
+
         data
       });
       return response.data;
@@ -54,16 +49,26 @@ export const useCreateAvilibilitySlots = (
 };
 
 export const useRemoveAvilibilitySlots = (
-  options?: UseMutationOptions<void, AxiosError, { id: string; tenant_id: string }>
+  options?: UseMutationOptions<void, AxiosError>
 ) => {
   return useMutation({
-    mutationFn: async ({ id, tenant_id }: { id: string; tenant_id: string }): Promise<void> => {
-      const response = await axiosDelete(`/therapist-availability/${id}`, {
-        headers: {
-          tenant_id
-        },
-
+    mutationFn: async ({ id }: { id: string[]}): Promise<void> => {
+      const response = await axiosDelete(`/therapist-availability`,{
+        data:{ids:id}
       });
+      return response.data;
+    },
+
+    ...options
+  });
+};
+
+export const useGetAppointments = (
+  options?: UseMutationOptions<void, AxiosError, { id: string;  }>
+) => {
+  return useMutation({
+    mutationFn: async (): Promise<void> => {
+      const response = await axiosGet(`/appointments`);
       return response.data;
     },
 
