@@ -1,5 +1,5 @@
 import { Dot } from 'lucide-react';
-import { FC, memo } from 'react';
+import React, { FC, memo } from 'react';
 import DeleteIcon from '../../../assets/svg/Close.svg';
 import EditIcon from '../../../assets/svg/EditIcon.svg';
 import { Button, Image } from '@/stories/Common';
@@ -40,7 +40,7 @@ const LongCard: FC<CardProps> = memo(
               } = item;
 
               return (
-                <>
+                <React.Fragment key ={index}>
                   <div className="absolute right-3 flex gap-10">
                     <Button
                       onClick={() => onEdit(item.id)}
@@ -104,7 +104,7 @@ const LongCard: FC<CardProps> = memo(
                       </p>
                     </div>
                   </div>
-                </>
+                </React.Fragment>
               );
             })}
           </div>

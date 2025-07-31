@@ -22,7 +22,7 @@ const NAVIGATION_TAB: Partial<Record<RolesEnum, string[]>> = {
 };
 
 const ROLE_WISE_ACTIVE_TAB = {
-  [RolesEnum.THERAPIST]: TAB_NAME.EXPERIENCE,
+  [RolesEnum.THERAPIST]: TAB_NAME.BASIC_DETAILS,
 };
 
 // Main Profile component
