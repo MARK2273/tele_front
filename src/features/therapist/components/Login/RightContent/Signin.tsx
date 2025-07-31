@@ -39,7 +39,7 @@ const SignIn = () => {
           showToast(
             'A verification OTP has been sent to your registered email address.'
           );
-          navigate(ROUTES.VERIFICATION.path, {
+          navigate(ROUTES.THERAPIST_VERIFICATION.path, {
             state: { email: credentials.email, token },
           });
         }
@@ -73,7 +73,7 @@ const SignIn = () => {
   };
 
   const handleForgotPassword = (): void => {
-    navigate(ROUTES?.FORGOT?.path);
+    navigate(ROUTES.THERAPIST_FORGOT.path);
   };
 
   const rememberMe = watch('rememberMe');
@@ -147,15 +147,6 @@ const SignIn = () => {
           />
         </div>
       </form>
-      <p className="text-center mt-6 text-blackdark text-sm font-normal">
-        Don't have an Account?{' '}
-        <span
-          className="font-bold cursor-pointer"
-          onClick={() => navigate(ROUTES.THERAPIST_REGISTER.path)}
-        >
-          Sign Up
-        </span>
-      </p>
     </>
   );
 };

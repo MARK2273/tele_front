@@ -294,15 +294,52 @@ export const isBackendResponse = <T>(
   );
 };
 
-export interface GetTherapistExperienceResponseType {
+export interface ExperienceType {
+  start_year: number;
+  start_month: number;
+  designation: string;
+  end_month?: number | null;
+  end_year?: number | null;
+  id: number;
+}
+
+export interface GetTherapistExperienceResponseType extends ExperienceType {
   organization: string;
   location: string;
-  experiences: {
-    start_year: number;
-    start_month: number;
-    designation: string;
-    end_month?: number | null;
-    end_year?: number | null;
-    id: number;
-  }[];
+}
+
+export interface GetAllTherapistExperienceResponseType {
+  organization: string;
+  location: string;
+  experiences: ExperienceType[];
+}
+
+export interface UpdateTherapistExperiencePayloadType {
+  designation: string;
+  organization: string;
+  location: string;
+  start_year: string;
+  start_month: string;
+  end_year?: string;
+  end_month?: string;
+}
+export interface CreateOrUpdateTherapistExperienceReturnType {
+  id: string;
+  designation: string;
+  organization: string;
+  location: string;
+  start_year: string;
+  start_month: string;
+  end_year?: string;
+  end_month?: string;
+}
+
+export interface CreateTherapistExperiencePayloadType {
+  designation: string;
+  organization: string;
+  location: string;
+  start_year: string;
+  start_month: string;
+  end_year?: string;
+  end_month?: string;
 }

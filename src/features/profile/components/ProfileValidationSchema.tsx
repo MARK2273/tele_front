@@ -74,25 +74,68 @@ export const schema = yup.object().shape({
   profile_image: yup.string().label('Profile Image').nullable(),
 });
 
-export const experienceSchema = yup.object({
-  designation: yup.string().required('Designation is required'),
-  hospitalName: yup
-    .string()
-    .required('Hospital Name is required')
-    .nonNullable()
-    .defined(),
-  location: yup
-    .string()
-    .required('location is required')
-    .nonNullable()
-    .defined(),
+export const experienceSchema = yup
+  .object({
+    designation: yup.string().required().nonNullable().label('Designation'),
+    organization: yup
+      .string()
+      .required('Organization is required')
+      .nonNullable()
+      .label('Organization'),
+    location: yup.string().required().nonNullable().label('Location'),
+    currentlyWorking: yup.boolean(),
+    start_month: yup
+      .number()
+      .required()
+      .min(1, 'Start month must be between 1 and 12')
+      .max(12, 'Start month must be between 1 and 12')
+      .label('Start month'),
+    start_year: yup.number().required().label('Start year'),
+    end_month: yup
+      .number()
+      .nullable()
+      .when('currentlyWorking', {
+        is: false,
+        then: (schema) =>
+          schema
+            .label('End month')
+            .required()
+            .min(1, 'End month must be between 1 and 12')
+            .max(12, 'End month must be between 1 and 12'),
+        otherwise: (schema) => schema.nullable().notRequired(),
+      }),
+    end_year: yup
+      .number()
+      .nullable()
+      .when('currentlyWorking', {
+        is: false,
+        then: (schema) =>
+          schema.label('End year').required().min(1900, 'End year is invalid'),
+        otherwise: (schema) => schema.nullable().notRequired(),
+      }),
+  })
+  .test(
+    'end-date-validation',
+    'End date cannot be before start date',
+    function (value) {
+      const { start_month, start_year, end_month, end_year, currentlyWorking } =
+        value;
 
-  currentlyWorking: yup.boolean().required(),
-  startDate: yup.object({
-    month: yup.string().required('Start month is required').defined(),
-    year: yup.string().required('Start year is required').defined(),
-  }),
-});
+      if (currentlyWorking || !end_month || !end_year) return true;
+
+      const start = new Date(start_year, start_month - 1);
+      const end = new Date(end_year, end_month - 1);
+
+      if (end < start) {
+        return this.createError({
+          path: 'end_year',
+          message: 'End date cannot be before start date',
+        });
+      }
+
+      return true;
+    }
+  );
 
 export const awardSchema = yup.object({
   awardName: yup.string().required('Award name is required'),

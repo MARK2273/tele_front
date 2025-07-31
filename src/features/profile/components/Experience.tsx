@@ -1,106 +1,101 @@
+import {
+  useDeleteTherapistExperience,
+  useGetAllTherapistExperience,
+} from '@/api/therapist';
+import { currentUser } from '@/redux/ducks/user';
 import { Button } from '@/stories/Common';
 import { Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import Modal from '@/stories/Common/Modal/Modal';
-import { InputField } from '@/stories/Common/Input';
-import {
-  Controller,
-  useForm,
-  useWatch,
-  type FieldErrors,
-  type Resolver,
-} from 'react-hook-form';
-import { dummyData } from './dummyData';
-import { MONTHS, YEARS } from '@/constants/CommanConstant';
-import FormSelect from '@/components/common/FormSelect';
-import CheckboxField from '@/stories/Common/CheckBox';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { experienceSchema } from './ProfileValidationSchema';
-import LongCard from '@/stories/Common/LongCard';
-import type { FormDataExperienc } from '../types';
 import { useSelector } from 'react-redux';
-import { currentUser } from '@/redux/ducks/user';
-import { useGetTherapistExperience } from '@/api/therapist';
 import { toast } from 'react-toastify';
+import AddExperienceModal from './AddExperienceModal';
+import type { AxiosError } from 'axios';
+import Spinner from '@/stories/Common/Loader/Spinner.tsx';
+import LongCard from '@/stories/Common/LongCard';
+import type { GetAllTherapistExperienceResponseType } from '@/api/types.ts';
+import DeleteModal from '@/stories/Common/DeleteModal';
 
-export const Experience: React.FC = () => {
+interface ModalType {
+  addUpdate: boolean;
+  delete: boolean;
+  experience_id?: string;
+}
+
+export const Experience = () => {
   // ** Redux **
   const currentUserData = useSelector(currentUser);
 
-  // *** Hooks ***
-  const dispatch = useDispatch();
-
   // ** Vars **
   const { therapist_id } = currentUserData;
-  console.log({ therapist_id });
 
   // *** States ***
-  const [experienceData, setExperienceData] = useState([]);
-  const [isModalOpen, setIsModalOpen] = useState<String>('');
-  const formResolver: Resolver<FormDataExperienc> =
-    yupResolver(experienceSchema);
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-    control,
-    watch,
-    trigger,
-    setError,
-    clearErrors,
-  } = useForm<FormDataExperienc>({
-    resolver: formResolver,
-    mode: 'onChange',
-    defaultValues: {
-      designation: '',
-      organization: '',
-      location: '',
-      currentlyWorking: false,
-      startDate: {
-        month: '',
-        year: '',
-      },
-      endDate: {
-        month: '',
-        year: '',
-      },
-    },
+  const [experienceData, setExperienceData] = useState<
+    GetAllTherapistExperienceResponseType[]
+  >([]);
+  const [openModal, setOpenModal] = useState<ModalType>({
+    addUpdate: false,
+    delete: false,
   });
 
-  // *** Services ***
   const {
-    mutateAsync: getTherapistExperience,
-    isPending: isGetTherapistExperienceApiPending,
-    error: getTherapistExperienceError,
-  } = useGetTherapistExperience();
+    mutateAsync: getAllTherapistExperienceApi,
+    isPending: isGetAllTherapistExperienceApiPending,
+    error: getAllTherapistExperienceError,
+  } = useGetAllTherapistExperience();
 
-  const formData = watch();
-  const currentlyWorking = useWatch({ control, name: 'currentlyWorking' }); // clean tracking
+  const {
+    mutateAsync: deleteTherapistExperienceApi,
+    isPending: isDeleteTherapistExperienceApiPending,
+    error: deleteTherapistExperienceError,
+  } = useDeleteTherapistExperience();
 
-  const onSubmit = (data: FormDataExperienc) => {
-    // Handle form submission (e.g., API call to save experience)
-    console.log(data);
-    setIsModalOpen('');
-    reset();
-  };
-
-  const onClose = () => {
-    setIsModalOpen('');
-    reset({
-      currentlyWorking: false,
-    });
-  };
-
-  const fetchTherapistExperience = async () => {
+  const fetchAllTherapistExperience = async () => {
     try {
-      console.log('==========', therapist_id);
-      const { data: details }: GetTherapistBasicDetailsResponseType =
-        await getTherapistExperience({
+      if (therapist_id) {
+        const { data } = await getAllTherapistExperienceApi({
           therapist_id,
         });
-      if (!getTherapistExperienceError) {
-        handleReset(details);
+        if (!getAllTherapistExperienceError) {
+          setExperienceData(data);
+        }
+      }
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      const message =
+        axiosError.response?.data?.message || 'Something went wrong';
+      toast.error(message);
+    }
+  };
+
+  const openCloseModal = (
+    modalName: keyof typeof ModalType,
+    actionBool: boolean,
+    experience_id?: string
+  ) => {
+    setOpenModal((prev) => ({
+      ...prev,
+      [modalName]: actionBool,
+      experience_id: experience_id ?? undefined,
+    }));
+  };
+
+  const onCloseAddEditModal = async (isSubmit:boolean = true) => {
+    if(isSubmit){
+    await fetchAllTherapistExperience();
+    }
+    openCloseModal('addUpdate', false);
+  };
+
+  const onDeleteExperience = async () => {
+    try {
+      if (openModal.experience_id) {
+        await deleteTherapistExperienceApi({
+          experience_id: openModal.experience_id,
+        });
+      }
+      if (!deleteTherapistExperienceError) {
+        await fetchAllTherapistExperience();
+        openCloseModal('delete', false);
       }
     } catch (error) {
       const axiosError = error as AxiosError;
@@ -112,39 +107,10 @@ export const Experience: React.FC = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      await fetchTherapistExperience();
+      await fetchAllTherapistExperience();
     };
     fetchData();
   }, []);
-
-  const handSubmitForm = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const isValid = await trigger();
-    if (
-      !currentlyWorking &&
-      (!formData.endDate?.month || !formData.endDate?.year)
-    ) {
-      if (!formData.endDate?.month) {
-        setError('endDate.month', {
-          type: 'manual',
-          message: 'End month is required',
-        });
-      }
-      if (!formData.endDate?.year) {
-        setError('endDate.year', {
-          type: 'manual',
-          message: 'End year is required',
-        });
-      }
-      return;
-    } else {
-      clearErrors(['endDate.month', 'endDate.year']);
-    }
-
-    if (isValid) {
-      handleSubmit(onSubmit)(e);
-    }
-  };
 
   return (
     <div className="bg-white w-full rounded-xl p-4">
@@ -153,155 +119,54 @@ export const Experience: React.FC = () => {
         <Button
           variant="filled"
           title="Add New Experience"
-          icon={<Plus size={20} />}
+          icon={(<Plus size={20} />) as ReactNode}
           isIconFirst
           className="px-3 py-1.5 rounded-xl"
-          onClick={() => setIsModalOpen('ADD')}
+          onClick={() => openCloseModal('addUpdate', true)}
           type="button"
         />
       </div>
 
-      <div>
-        {dummyData.map((data, index) => (
-          <LongCard
-            key={`${data.title}-${index}`}
-            data={data}
-            isEnd={index === dummyData.length - 1}
-            isEditable
-            onEdit={() => setIsModalOpen('EDIT')}
-          />
-        ))}
-      </div>
-
-      <Modal
-        title={`${isModalOpen == 'ADD' ? 'Add' : 'Edit'} Experience`}
-        className="rounded-[20px]"
-        size="lg"
-        isOpen={Boolean(isModalOpen)}
-        onClose={onClose}
-        closeButton
-      >
-        <form onSubmit={handSubmitForm} className="grid gap-4">
-          <div>
-            <InputField
-              name="designation"
-              register={register}
-              type="text"
-              label="Designation"
-              placeholder="Enter Designation"
-              error={errors.designation?.message}
+      {isGetAllTherapistExperienceApiPending ? (
+        <Spinner />
+      ) : (
+        experienceData.map(
+          (
+            experience: GetAllTherapistExperienceResponseType,
+            index: number
+          ) => (
+            <LongCard
+              key={index}
+              data={experience}
+              isEnd={index === experienceData.length - 1}
+              onEdit={(experience_id) =>
+                openCloseModal('addUpdate', true, experience_id)
+              }
+              onDelete={(experience_id) =>
+                openCloseModal('delete', true, experience_id)
+              }
             />
-          </div>
-          <div>
-            <InputField
-              name="organization"
-              register={register}
-              type="text"
-              label="Hospital Name"
-              placeholder="Enter Hospital name"
-              error={errors.organization?.message}
-            />
-          </div>
-          <div>
-            <InputField
-              name="location"
-              register={register}
-              type="text"
-              label="Location"
-              placeholder="Enter location"
-              error={errors.location?.message}
-            />
-          </div>
-          <div>
-            <Controller
-              name="currentlyWorking"
-              control={control}
-              render={({ field }) => {
-                return (
-                  <CheckboxField
-                    id="profile-checkbox-currentlyWorking"
-                    label={'I Currently Work Here'}
-                    labelClass="w-full"
-                    labelPlacement={'end'}
-                    name={'currentlyWorking'}
-                    isChecked={field.value}
-                    onChange={field.onChange}
-                  />
-                );
-              }}
-            />
-          </div>
+          )
+        )
+      )}
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Start Date
-            </label>
-            <div className="grid grid-cols-2 gap-4 ">
-              <FormSelect<FormDataExperienc>
-                name="start_month"
-                control={control}
-                options={MONTHS}
-                placeholder="Select start month"
-                error={
-                  (errors.startDate?.month?.message ||
-                    '') as FieldErrors<FormDataExperienc>
-                }
-              />
+      {openModal.addUpdate && (
+        <AddExperienceModal
+          experience_id={openModal.experience_id}
+          isOpenModal={openModal.addUpdate}
+          onClose={onCloseAddEditModal}
+        />
+      )}
 
-              <FormSelect<FormDataExperienc>
-                name="start_year"
-                control={control}
-                options={YEARS}
-                placeholder="Select start year"
-                error={
-                  (errors.startDate?.year?.message ||
-                    '') as FieldErrors<FormDataExperienc>
-                }
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              End Date
-            </label>
-            <div className="grid grid-cols-2 gap-4">
-              <FormSelect<FormDataExperienc>
-                name="end_month"
-                control={control}
-                options={MONTHS}
-                placeholder="Select end month"
-                error={
-                  (errors.endDate?.month?.message ||
-                    '') as FieldErrors<FormDataExperienc>
-                }
-                isDisabled={formData.currentlyWorking}
-              />
-
-              <FormSelect<FormDataExperienc>
-                name="end_year"
-                control={control}
-                options={YEARS}
-                placeholder="Select end year"
-                error={
-                  (errors.endDate?.year?.message ||
-                    '') as FieldErrors<FormDataExperienc>
-                }
-                isDisabled={formData.currentlyWorking}
-              />
-            </div>
-          </div>
-
-          <div className="flex justify-end border-t border-gray-300 pt-4 mt-4">
-            <Button
-              variant="filled"
-              title="Save"
-              className="rounded-10px w-30"
-              type="submit"
-            />
-          </div>
-        </form>
-      </Modal>
+      {openModal.delete && (
+        <DeleteModal
+          isOpen={openModal.delete}
+          onClose={() => openCloseModal('delete', false)}
+          onSubmit={onDeleteExperience}
+          isSubmitLoading={isDeleteTherapistExperienceApiPending}
+          moduleName="experience"
+        />
+      )}
     </div>
   );
 };

@@ -21,6 +21,8 @@ export type UserState = {
     [key: string]: number | string | (string | number)[];
   };
   profile_image?: string | null;
+  therapist_id?: string;
+  client_id?: string;
 };
 
 const getInitialUserState = (): UserState => {

@@ -1,9 +1,14 @@
 import { type UseMutationOptions } from '@tanstack/react-query';
 import type { AxiosError } from 'axios';
 import { useMutation } from '.';
-import { therapistService } from './service/therapist.service';
-import type { UpdateTherapistBasicDetailsCredentials } from './types';
 import { axiosGet } from './axios';
+import { therapistService } from './service/therapist.service';
+import type {
+  CreateOrUpdateTherapistExperienceReturnType,
+  CreateTherapistExperiencePayloadType,
+  UpdateTherapistBasicDetailsCredentials,
+  UpdateTherapistExperiencePayloadType,
+} from './types';
 
 type TherapistBasicDetailsParams = {
   id: string;
@@ -36,8 +41,8 @@ export const useUpdateTherapistBasicDetails = (
   >
 ): Promise<Response> => {
   return useMutation({
-    mutationFn: async ({ id, credentials, tenant_id }) =>
-      therapistService.updateBasicDetails(id, credentials, tenant_id),
+    mutationFn: async ({ id, credentials }) =>
+      therapistService.updateBasicDetails(id, credentials),
     ...options,
   });
 };
@@ -61,13 +66,75 @@ export const useGetTherapistByToken = (
 };
 
 export const useGetTherapistExperience = (
+  options?: UseMutationOptions<Response, AxiosError, { experience_id: string }>
+) => {
+  return useMutation({
+    mutationFn: async ({ experience_id }): Promise<Response> =>
+      therapistService.getTherapistExperience(experience_id),
+    onError: (error) => {
+      console.error('Therapist Experience Fetching Failed', error);
+    },
+    ...options,
+  });
+};
+export const useGetAllTherapistExperience = (
   options?: UseMutationOptions<Response, AxiosError, { therapist_id: string }>
 ) => {
   return useMutation({
     mutationFn: async ({ therapist_id }): Promise<Response> =>
-      therapistService.getTherapistExperience(therapist_id),
+      therapistService.getAllTherapistExperience(therapist_id),
     onError: (error) => {
-      console.error('Therapist eXPERIENCE Fetching Failed', error);
+      console.error('Therapist Experience Fetching Failed', error);
+    },
+    ...options,
+  });
+};
+
+export const useCreateTherapistExperience = (
+  options?: UseMutationOptions<
+    Response,
+    AxiosError,
+    { therapist_id: string; data: CreateTherapistExperiencePayloadType }
+  >
+) => {
+  return useMutation({
+    mutationFn: async ({ therapist_id, data }): Promise<Response> =>
+      therapistService.createTherapistExperience(therapist_id, data),
+    onError: (error) => {
+      console.error('Therapist Experience creation Failed', error);
+    },
+    ...options,
+  });
+};
+
+export const useUpdateTherapistExperience = (
+  options?: UseMutationOptions<
+    Response,
+    AxiosError,
+    { experience_id: string; data: UpdateTherapistExperiencePayloadType }
+  >
+) => {
+  return useMutation({
+    mutationFn: async ({
+      experience_id,
+      data,
+    }): Promise<CreateOrUpdateTherapistExperienceReturnType> =>
+      therapistService.updateTherapistExperience(experience_id, data),
+    onError: (error) => {
+      console.error('Therapist Experience update Failed', error);
+    },
+    ...options,
+  });
+};
+
+export const useDeleteTherapistExperience = (
+  options?: UseMutationOptions<Response, AxiosError, { experience_id: string }>
+) => {
+  return useMutation({
+    mutationFn: async ({ experience_id }): Promise<Response> =>
+      therapistService.deleteTherapistExperience(experience_id),
+    onError: (error) => {
+      console.error('Therapist Experience delete Failed', error);
     },
     ...options,
   });

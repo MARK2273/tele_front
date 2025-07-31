@@ -19,20 +19,15 @@ export interface FormData {
   profile_image: string | null;
 }
 
-export interface FormDataExperienc {
+export interface FormDataExperience {
   designation: string;
-  hospitalName: string;
+  organization: string;
   location: string;
-
   currentlyWorking: boolean;
-  startDate: {
-    month: string;
-    year: string;
-  };
-  endDate?: {
-    month: string;
-    year: string;
-  };
+  start_month: number | null;
+  start_year: number | null;
+  end_month: number | null;
+  end_year: number | null;
 }
 export interface FormDataAwards {
   awardName: string;

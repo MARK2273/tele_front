@@ -1,14 +1,14 @@
 import clsx from 'clsx';
-import { type ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 
 export interface ButtonProps {
   isLink?: boolean;
   href?:
-  | string
-  | {
-    pathname: string;
-    query: object;
-  };
+    | string
+    | {
+        pathname: string;
+        query: object;
+      };
   className?: string;
   title?: string;
   icon?: ReactNode;
