@@ -108,7 +108,6 @@ const AppointmentCardComponent: React.FC<AppointmentCardProps> = memo(
         draggable={false}
         key={'appointment-card' + timeRange}
         id="appointment-card"
-        draggable={false}
         style={containerStyle}
         className={containerClass}
         onClick={(e) => onClick(e, appointment)}

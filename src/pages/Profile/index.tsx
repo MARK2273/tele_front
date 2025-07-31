@@ -1,7 +1,6 @@
 import { useSelector } from 'react-redux';
 import { currentUser } from '@/redux/ducks/user';
 import ClientProfile from './ClientProfile';
-import TherapistProfile from './TherapistProfile';
 import AdminProfile from './AdminProfile';
 import { RolesEnum } from '@/enums';
 import { useMemo, useState } from 'react';
@@ -61,20 +60,12 @@ const Profile = () => {
         }
       case RolesEnum.CLIENT:
         switch (activeTab) {
-          // case value:
-
-          //   break;
-
           default:
             return <ClientProfile />;
         }
 
       case RolesEnum.ADMIN:
         switch (activeTab) {
-          // case value:
-
-          //   break;
-
           default:
             return <AdminProfile />;
         }
