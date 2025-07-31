@@ -12,6 +12,9 @@ const TAB_NAME = {
   EXPERIENCE: 'Experience',
   LICENSE: 'License',
   AWARDS: 'Awards',
+  CLIENT_PROFILE: 'Client Profile',
+  DEPENDENT_FORM: 'Dependent Form',
+  ADMIN_PROFILE: 'Admin Profile',
 };
 
 const NAVIGATION_TAB: Partial<Record<RolesEnum, string[]>> = {
@@ -21,12 +24,14 @@ const NAVIGATION_TAB: Partial<Record<RolesEnum, string[]>> = {
     TAB_NAME.LICENSE,
     TAB_NAME.AWARDS,
   ],
+  [RolesEnum.CLIENT]: [TAB_NAME.CLIENT_PROFILE],
+  [RolesEnum.ADMIN]: [TAB_NAME.ADMIN_PROFILE],
 };
 
 const ROLE_WISE_ACTIVE_TAB = {
   [RolesEnum.THERAPIST]: TAB_NAME.BASIC_DETAILS,
-  [RolesEnum.CLIENT]: TAB_NAME.BASIC_DETAILS,
-  [RolesEnum.ADMIN]: TAB_NAME.BASIC_DETAILS,
+  [RolesEnum.CLIENT]: TAB_NAME.CLIENT_PROFILE,
+  [RolesEnum.ADMIN]: TAB_NAME.ADMIN_PROFILE,
 };
 
 // Main Profile component
