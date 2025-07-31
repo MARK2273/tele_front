@@ -1,9 +1,12 @@
-import { useMemo, useState } from 'react';
-import TabNavigation from '@/stories/Common/TabNavigation/TabNavigation';
-import { ProfileForm, Awards, License, Experience } from '@/features/profile';
 import { useSelector } from 'react-redux';
 import { currentUser } from '@/redux/ducks/user';
+import ClientProfile from './ClientProfile';
+import TherapistProfile from './TherapistProfile';
+import AdminProfile from './AdminProfile';
 import { RolesEnum } from '@/enums';
+import { useMemo, useState } from 'react';
+import { Awards, Experience, License, ProfileForm } from '@/features/profile';
+import TabNavigation from '@/stories/Common/TabNavigation/TabNavigation';
 
 const TAB_NAME = {
   BASIC_DETAILS: 'Basic Details',
@@ -23,6 +26,8 @@ const NAVIGATION_TAB: Partial<Record<RolesEnum, string[]>> = {
 
 const ROLE_WISE_ACTIVE_TAB = {
   [RolesEnum.THERAPIST]: TAB_NAME.BASIC_DETAILS,
+  [RolesEnum.CLIENT]: TAB_NAME.BASIC_DETAILS,
+  [RolesEnum.ADMIN]: TAB_NAME.BASIC_DETAILS,
 };
 
 // Main Profile component
@@ -53,6 +58,25 @@ const Profile = () => {
             return <Awards />;
           default:
             return <ProfileForm />;
+        }
+      case RolesEnum.CLIENT:
+        switch (activeTab) {
+          // case value:
+
+          //   break;
+
+          default:
+            return <ClientProfile />;
+        }
+
+      case RolesEnum.ADMIN:
+        switch (activeTab) {
+          // case value:
+
+          //   break;
+
+          default:
+            return <AdminProfile />;
         }
 
       default:

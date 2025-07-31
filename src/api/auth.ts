@@ -130,8 +130,8 @@ export const useForgotPassword = (
   options?: UseMutationOptions<MessageResponse, AxiosError, { email: string }>
 ) => {
   return useMutation({
-    mutationFn: async (data: { email: string }): Promise<MessageResponse> => {
-      const response = await axiosPost('/auth/forgot-password', { data: { email: data.email } });
+    mutationFn: async (data: { email: string , role: string }): Promise<MessageResponse> => {
+      const response = await axiosPost('/auth/forgot-password', { data: { email: data.email , role : data.role } });
       return response.data;
     },
     ...options,

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import type { DayColumnInterface } from '../types';
 import TimeSlotCell from './TimeSlotCell';
 import moment from 'moment-timezone';
@@ -22,13 +22,16 @@ const DayColumn = React.memo(
     slotSize,
     timeInterval,
     appointmentLookup,
+    setRemoveSlots,
     findAvailableSlotForTimeSlot,
     findAppointmentForSlot,
     isSlotAvailable,
+    handleSelectionCleaner,
+    handleRemoveSelectedSlot,
+    removeSlot,
   }: DayColumnInterface) => {
-
     return (
-      <div className="border-r flex flex-col border-gray-200">
+      <div draggable={false} className="border-r flex flex-col border-gray-200">
         {timeLine.map((time, slotIndex) => {
           // Use the flexible lookup function to find any appointment that overlaps with this slot
           const slotMoment = moment.tz(
@@ -41,11 +44,18 @@ const DayColumn = React.memo(
             data.date,
             slotMoment
           );
+          // const availableSlotData = findAvailableSlotForTimeSlot(
+          //   data.date,
+          //   slotMoment
+          // );
+
           const isMarkedAvailableSlot = isSlotAvailable(data.date, slotMoment);
           const availableSlotTime = isMarkedAvailableSlot
-            ? findAvailableSlotForTimeSlot(data.date, slotMoment)
+            ? findAvailableSlotForTimeSlot(
+                data.date,
+                slotMoment
+              )?.slotMoment?.format()
             : undefined;
-
           let result = 0;
           let isValidDateSync = false;
 
@@ -74,11 +84,14 @@ const DayColumn = React.memo(
 
           return (
             <TimeSlotCell
+              removeSlot={removeSlot}
               key={`${slotIndex}-${dayIndex}`}
               slotIndex={slotIndex}
               dayIndex={dayIndex}
               time={time}
               data={data}
+              handleRemoveSelectedSlots={handleRemoveSelectedSlot}
+              handleSelectionCleaner={handleSelectionCleaner}
               availableSlotTime={availableSlotTime}
               appointstartTime={appointstartTime}
               isValidDateSync={isValidDateSync}
@@ -87,6 +100,7 @@ const DayColumn = React.memo(
               isMarkedAvailableSlot={!appointstartTime && isMarkedAvailableSlot}
               selection={selection}
               view={view}
+              setRemoveSlots={setRemoveSlots}
               timeLine={timeLine}
               onAppointmentClick={onAppointmentClick}
               onAvailableSlotClick={onAvailableSlotClick}

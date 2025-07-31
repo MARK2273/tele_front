@@ -7,17 +7,25 @@ import type { AxiosError } from 'axios';
 import { ROUTES } from '@/constants/routePath';
 import { showToast } from '@/helper';
 import { useForgotPassword } from '@/api/auth';
-import type { ErrorResponse, ForgotPasswordCredentials, ForgotPasswordResponse } from '../../types';
+import type {
+  ErrorResponse,
+  ForgotPasswordCredentials,
+  ForgotPasswordResponse,
+} from '../../types';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { emailValidationSchema } from '../../validationSchema';
+import { useRoleFromUrl } from '@/hooks/useRoleFromUrl';
 
 interface ForgotPasswordFormData {
   email: string;
+  role?: 'therapist' | 'admin' | 'client';
 }
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
-  const { mutateAsync: forgotPasswordMutation, isPending: isLoading } = useForgotPassword();
+  const { mutateAsync: forgotPasswordMutation, isPending: isLoading } =
+    useForgotPassword();
+  const role = useRoleFromUrl();
 
   const {
     register,
@@ -33,7 +41,9 @@ const ForgotPassword = () => {
 
   const isProcessing = isLoading || isSubmitting;
 
-  const sendForgotPasswordOtp = async (credentials: ForgotPasswordCredentials): Promise<void> => {
+  const sendForgotPasswordOtp = async (
+    credentials: ForgotPasswordCredentials
+  ): Promise<void> => {
     try {
       const response = await forgotPasswordMutation(credentials);
       const { success, data } = response as ForgotPasswordResponse;
@@ -44,8 +54,8 @@ const ForgotPassword = () => {
           state: {
             email: credentials.email,
             token: data.token,
-            key: 'FORGOT_PASSWORD'
-          }
+            key: 'FORGOT_PASSWORD',
+          },
         });
       }
     } catch (error) {
@@ -53,8 +63,10 @@ const ForgotPassword = () => {
     }
   };
 
-  const handleFormSubmit: SubmitHandler<ForgotPasswordFormData> = async (data) => {
-    await sendForgotPasswordOtp({ email: data.email });
+  const handleFormSubmit: SubmitHandler<ForgotPasswordFormData> = async (
+    data
+  ) => {
+    await sendForgotPasswordOtp({ email: data.email, role });
   };
 
   const handleBackToLogin = (): void => {
@@ -94,7 +106,7 @@ const ForgotPassword = () => {
             placeholder="Email"
             error={errors.email?.message}
             autoComplete="email"
-            inputClass='!border-primarylight'
+            inputClass="!border-primarylight"
           />
 
           <Button

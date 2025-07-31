@@ -2,6 +2,7 @@ import { tokenStorage } from '@/api/utils/tokenStorage';
 import { RolesEnum } from '@/enums';
 import { storageHelper } from '@/helper';
 import { type PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { jwtUtils } from '@/api/utils/jwtUtlis.ts';
 
 export type UserState = {
   id: string;
@@ -28,6 +29,7 @@ const getInitialUserState = (): UserState => {
   const accessToken = tokenStorage.getAccessToken();
   const refreshToken = tokenStorage.getRefreshToken();
   const userData = localStorage.getItem('user');
+  const decoded = jwtUtils.getUserFromToken(accessToken || '');
   if (userData) {
     const parsedData = JSON.parse(userData);
     return {
@@ -38,13 +40,14 @@ const getInitialUserState = (): UserState => {
     };
   }
   return {
-    id: '',
-    email: '',
-    name: '',
-    role: RolesEnum.CLIENT,
+    id: decoded?.id?.toString() || '',
+    email: decoded?.email?.toString() || '',
+    name: decoded?.name?.toString() || '',
+    role: decoded?.role?.toString() || '',
     accessToken,
     refreshToken,
     tokenInfo: undefined,
+      ...decoded,
   };
 };
 

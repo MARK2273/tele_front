@@ -2,10 +2,10 @@ import { useLocation } from 'react-router-dom';
 import Signin from './Signin';
 import { ROUTES } from '@/constants/routePath';
 import Register from './Register';
-import ForgotPassword from './ForgotPassword';
-import ResetPassword from './ResetPassword';
-import PasswordChanged from './PasswordChanged';
-import Verification from './Verification';
+import ForgotPassword from '@/features/login/components/RightContent/ForgotPassword';
+import ResetPassword from '@/features/login/components/RightContent/ResetPassword';
+import PasswordChanged from '@/features/login/components/RightContent/PasswordChanged';
+import Verification from '@/features/login/components/RightContent/Verification';
 
 export const RightContent = () => {
   const location = useLocation();

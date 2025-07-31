@@ -46,8 +46,8 @@ export const useRoleBasedRouting = () => {
       therapist: [
         ROUTES.DASHBOARD.path,
         ROUTES.APPOINTMENT.path,
-        ROUTES.CALENDAR.path,
         ROUTES.MY_CLIENT.path,
+        ROUTES.CALENDAR.path,
         ROUTES.CHAT.path,
         ROUTES.SETTINGS.path,
         ROUTES.PROFILE.path,
@@ -60,8 +60,10 @@ export const useRoleBasedRouting = () => {
         ROUTES.USER_MANAGEMENT.path,
         ROUTES.THERAPIST_MANAGEMENT.path,
         ROUTES.SETTINGS.path,
+        ROUTES.MANAGEMENT.path,
         ROUTES.PROFILE.path,
-        ROUTES.ADMIN_LOGIN.path
+        ROUTES.ADMIN_LOGIN.path,
+        ROUTES.ADMIN_STAFF.path,
       ],
     };
 
