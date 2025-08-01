@@ -11,11 +11,4 @@ export enum MaritalStatusEnum {
   WIDOWED = 'Widowed',
 }
 
-export enum RolesEnum {
-  CLIENT = 'client',
-  THERAPIST = 'therapist',
-  ADMIN = 'admin',
-  SUPER_ADMIN = 'super_admin',
-  BACK_OFFICE = 'back_office',
-  ASSOCIATED = 'associated',
-}
+

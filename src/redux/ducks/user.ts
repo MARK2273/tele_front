@@ -1,5 +1,4 @@
 import { tokenStorage } from '@/api/utils/tokenStorage';
-import { RolesEnum } from '@/enums';
 import { storageHelper } from '@/helper';
 import { type PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { jwtUtils } from '@/api/utils/jwtUtlis.ts';

@@ -2,10 +2,10 @@ import { useSelector } from 'react-redux';
 import { currentUser } from '@/redux/ducks/user';
 import ClientProfile from './ClientProfile';
 import AdminProfile from './AdminProfile';
-import { RolesEnum } from '@/enums';
 import { useMemo, useState } from 'react';
 import { Awards, Experience, License, ProfileForm } from '@/features/profile';
 import TabNavigation from '@/stories/Common/TabNavigation/TabNavigation';
+import { UserRole, UserRoleToSlug } from '@/api/types';
 
 const TAB_NAME = {
   BASIC_DETAILS: 'Basic Details',
@@ -17,21 +17,21 @@ const TAB_NAME = {
   ADMIN_PROFILE: 'Admin Profile',
 };
 
-const NAVIGATION_TAB: Partial<Record<RolesEnum, string[]>> = {
-  [RolesEnum.THERAPIST]: [
+const NAVIGATION_TAB: Partial<Record<UserRole, string[]>> = {
+  [UserRoleToSlug[UserRole.THERAPIST]]: [
     TAB_NAME.BASIC_DETAILS,
     TAB_NAME.EXPERIENCE,
     TAB_NAME.LICENSE,
     TAB_NAME.AWARDS,
   ],
-  [RolesEnum.CLIENT]: [TAB_NAME.CLIENT_PROFILE],
-  [RolesEnum.ADMIN]: [TAB_NAME.ADMIN_PROFILE],
+  [UserRoleToSlug[UserRole.CLIENT]]: [TAB_NAME.CLIENT_PROFILE],
+  [UserRoleToSlug[UserRole.ADMIN]]: [TAB_NAME.ADMIN_PROFILE],
 };
 
 const ROLE_WISE_ACTIVE_TAB = {
-  [RolesEnum.THERAPIST]: TAB_NAME.BASIC_DETAILS,
-  [RolesEnum.CLIENT]: TAB_NAME.CLIENT_PROFILE,
-  [RolesEnum.ADMIN]: TAB_NAME.ADMIN_PROFILE,
+  [UserRoleToSlug[UserRole.THERAPIST]]: TAB_NAME.BASIC_DETAILS,
+  [UserRoleToSlug[UserRole.CLIENT]]: TAB_NAME.CLIENT_PROFILE,
+  [UserRoleToSlug[UserRole.ADMIN]]: TAB_NAME.ADMIN_PROFILE,
 };
 
 // Main Profile component
@@ -42,15 +42,19 @@ const Profile = () => {
 
   // ** States **
   const [activeTab, setActiveTab] = useState<string>(
-    ROLE_WISE_ACTIVE_TAB[role]
+    ROLE_WISE_ACTIVE_TAB[UserRoleToSlug[role]]
   );
+
+  console.log({activeTab});
 
   // ** Vars **
   const topNavigation = NAVIGATION_TAB[role] || [];
 
+  console.log(role);
+  console.log(UserRoleToSlug[UserRole.THERAPIST]);
   const renderTab = useMemo(() => {
     switch (role) {
-      case RolesEnum.THERAPIST:
+      case UserRoleToSlug[UserRole.THERAPIST]:
         switch (activeTab) {
           case 'Basic Details':
             return <ProfileForm />;
@@ -63,13 +67,13 @@ const Profile = () => {
           default:
             return <ProfileForm />;
         }
-      case RolesEnum.CLIENT:
+      case UserRoleToSlug[UserRole.CLIENT]:
         switch (activeTab) {
           default:
             return <ClientProfile />;
         }
 
-      case RolesEnum.ADMIN:
+      case UserRoleToSlug[UserRole.ADMIN]:
         switch (activeTab) {
           default:
             return <AdminProfile />;

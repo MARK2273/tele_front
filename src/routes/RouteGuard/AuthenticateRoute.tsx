@@ -6,7 +6,7 @@ import { useAuthState } from '@/hooks/useAuthState';
 import { useRoleBasedRouting } from '@/hooks/useRoleBasedRouting';
 import { useSelector } from 'react-redux';
 import { currentUser } from '@/redux/ducks/user';
-import { RolesEnum } from '@/enums';
+import { UserRole, UserRoleToSlug } from '@/api/types';
 
 const AuthenticateRoute: React.FC<PropsWithChildren> = ({ children }) => {
   const { isAuthenticated } = useAuthState();
@@ -15,11 +15,11 @@ const AuthenticateRoute: React.FC<PropsWithChildren> = ({ children }) => {
   const { role } = useSelector(currentUser);
 
   if (!isAuthenticated) {
-    if (role === RolesEnum.CLIENT) {
+    if (role === UserRoleToSlug[UserRole.CLIENT]) {
       return <Navigate to={ROUTES.LOGIN.path} replace />;
-    } else if (role === RolesEnum.THERAPIST) {
+    } else if (role === UserRoleToSlug[UserRole.THERAPIST]) {
       return <Navigate to={ROUTES.THERAPIST_LOGIN.path} replace />;
-    } else if (role === RolesEnum.ADMIN) {
+    } else if (role === UserRoleToSlug[UserRole.ADMIN]) {
       return <Navigate to={ROUTES.ADMIN_LOGIN.path} replace />;
     }
     return <Navigate to={ROUTES.LOGIN.path} replace />;

@@ -15,10 +15,11 @@ import type {
 import { yupResolver } from '@hookform/resolvers/yup';
 import { emailValidationSchema } from '../../validationSchema';
 import { useRoleFromUrl } from '@/hooks/useRoleFromUrl';
+import type { UserRoleSlugs ,UserRole} from '@/api/types';
 
 interface ForgotPasswordFormData {
   email: string;
-  role?: 'therapist' | 'admin' | 'client';
+  role? :UserRoleSlugs[UserRole]
 }
 
 const ForgotPassword = () => {

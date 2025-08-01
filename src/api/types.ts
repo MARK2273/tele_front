@@ -5,7 +5,23 @@ import type { FormData } from '@/pages/Profile/types';
 // User and Role Types
 // ==========================================
 
-export type UserRole = 'client' | 'therapist';
+// export type UserRole = 'client' | 'therapist' | 'admin';
+
+export enum UserRole {
+  CLIENT = 'client',
+  THERAPIST = 'therapist',
+  ADMIN = 'admin',
+}
+
+export type UserRoleSlugs = 'CT' | 'TP' | 'AD';
+
+// Mapping from UserRole keys to UserRoleSlugs
+export const UserRoleToSlug: Record<UserRole, UserRoleSlugs> = {
+  [UserRole.CLIENT]: 'CT',
+  [UserRole.THERAPIST]: 'TP',
+  [UserRole.ADMIN]: 'AD',
+} as const;
+
 
 export interface User {
   id: string;
@@ -38,7 +54,7 @@ export interface AuthTokens {
 export interface LoginCredentials {
   email: string;
   password: string;
-  role: string;
+  role: UserRoleSlugs;
 }
 
 export interface RegisterCredentials {

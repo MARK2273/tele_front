@@ -11,7 +11,7 @@ import type { AxiosError } from 'axios';
 
 import { registrationSchema } from '../../validationSchema';
 import type { ErrorResponse, RegistrationFormInterface } from '../../types';
-import type { RegisterCredentials } from '@/api/types';
+import { UserRole, UserRoleToSlug, type RegisterCredentials } from '@/api/types';
 import { useRegister } from '@/api/auth';
 import { showToast } from '@/helper';
 
@@ -72,7 +72,7 @@ const Register = () => {
       last_name: data.lastName,
       email: data.email,
       password: data.createPassword,
-      role: 'client',
+      role: UserRoleToSlug[UserRole.CLIENT],
     });
   };
 

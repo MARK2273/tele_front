@@ -82,7 +82,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
   // My Client - Only for therapist
   {
     icon: 'client',
-    label: 'My Client',
+    label: 'My Clients',
     path: ROUTES.MY_CLIENT.path,
     roles: ['therapist'],
   },
@@ -98,7 +98,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
   // Transaction - Only for client and admin
   {
     icon: 'transaction',
-    label: 'Transaction',
+    label: 'Transactions',
     path: ROUTES.TRANSACTION.path,
     roles: ['client'],
   },
