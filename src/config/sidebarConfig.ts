@@ -1,5 +1,6 @@
 import { ROUTES } from '@/constants/routePath';
 import type { IconNameType } from '@/stories/Common';
+import { UserRole } from '@/api/types';
 
 export interface SidebarMenuItem {
   icon: IconNameType;
@@ -14,7 +15,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'dashboard',
     label: 'Dashboard',
     path: ROUTES.DASHBOARD.path,
-    roles: ['client', 'therapist', 'admin'],
+    roles: [UserRole.CLIENT, UserRole.THERAPIST, UserRole.ADMIN],
   },
 
   // admin transaction - Only for admin
@@ -22,7 +23,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'transaction',
     label: 'Transaction',
     path: ROUTES.TRANSACTION.path,
-    roles: ['admin'],
+    roles: [UserRole.ADMIN],
   },
 
   // User Management - Only for admin
@@ -30,7 +31,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'client',
     label: 'User Management',
     path: ROUTES.USER_MANAGEMENT.path,
-    roles: ['admin'],
+    roles: [UserRole.ADMIN],
   },
 
   // Therapist Management - Only for admin
@@ -38,7 +39,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'therapist',
     label: 'Therapist Management',
     path: ROUTES.THERAPIST_MANAGEMENT.path,
-    roles: ['admin'],
+    roles: [UserRole.ADMIN],
   },
 
   // Admin Staff  - Only for admin
@@ -46,20 +47,20 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'adminStaff',
     label: 'Admin Staff',
     path: ROUTES.ADMIN_STAFF.path,
-    roles: ['admin'],
+    roles: [UserRole.ADMIN],
   },
   // Appointment - Available for all roles
   {
     icon: 'appointment',
     label: 'All Appointments',
     path: ROUTES.APPOINTMENT.path,
-    roles: ['therapist'],
+    roles: [UserRole.THERAPIST],
   },
   {
     icon: 'appointment',
     label: 'My Appointments',
     path: ROUTES.APPOINTMENT.path,
-    roles: ['client'],
+    roles: [UserRole.CLIENT],
   },
 
 
@@ -68,7 +69,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'appointment',
     label: 'Management',
     path: ROUTES.MANAGEMENT.path,
-    roles: ['admin'],
+    roles: [UserRole.ADMIN],
   },
 
   // Appointment - Available for admin
@@ -76,7 +77,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'list',
     label: 'Appointment List',
     path: ROUTES.APPOINTMENT.path,
-    roles: ['admin'],
+    roles: [UserRole.ADMIN],
   },
 
   // My Client - Only for therapist
@@ -84,7 +85,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'client',
     label: 'My Clients',
     path: ROUTES.MY_CLIENT.path,
-    roles: ['therapist'],
+    roles: [UserRole.THERAPIST],
   },
 
   // Calendar - Available for all roles
@@ -92,7 +93,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'calendar',
     label: 'Calendar',
     path: ROUTES.CALENDAR.path,
-    roles: ['therapist'],
+    roles: [UserRole.THERAPIST],
   },
 
   // Transaction - Only for client and admin
@@ -100,7 +101,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'transaction',
     label: 'Transactions',
     path: ROUTES.TRANSACTION.path,
-    roles: ['client'],
+    roles: [UserRole.CLIENT],
   },
 
   // Chat - Available for all roles
@@ -108,7 +109,7 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'chat',
     label: 'Chat',
     path: ROUTES.CHAT.path,
-    roles: ['client', 'therapist'],
+    roles: [UserRole.CLIENT, UserRole.THERAPIST],
   },
 
   // Settings - Available for all roles
@@ -116,13 +117,13 @@ export const sidebarMenuItems: SidebarMenuItem[] = [
     icon: 'settings',
     label: 'Settings',
     path: ROUTES.SETTINGS.path,
-    roles: ['client', 'therapist', 'admin'],
+    roles: [UserRole.CLIENT, UserRole.THERAPIST, UserRole.ADMIN],
   },
 ];
 
 export const getMenuItemsByRole = (userRole: string): SidebarMenuItem[] => {
   return sidebarMenuItems.filter((item) =>
-    item.roles.includes(userRole.toLowerCase())
+    item.roles.includes(userRole)
   );
 };
 

@@ -5,7 +5,7 @@ import AdminProfile from './AdminProfile';
 import { useMemo, useState } from 'react';
 import { Awards, Experience, License, ProfileForm } from '@/features/profile';
 import TabNavigation from '@/stories/Common/TabNavigation/TabNavigation';
-import { UserRole, UserRoleToSlug } from '@/api/types';
+import { UserRole } from '@/api/types';
 
 const TAB_NAME = {
   BASIC_DETAILS: 'Basic Details',
@@ -18,20 +18,20 @@ const TAB_NAME = {
 };
 
 const NAVIGATION_TAB: Partial<Record<UserRole, string[]>> = {
-  [UserRoleToSlug[UserRole.THERAPIST]]: [
+  [UserRole.THERAPIST]: [
     TAB_NAME.BASIC_DETAILS,
     TAB_NAME.EXPERIENCE,
     TAB_NAME.LICENSE,
     TAB_NAME.AWARDS,
   ],
-  [UserRoleToSlug[UserRole.CLIENT]]: [TAB_NAME.CLIENT_PROFILE],
-  [UserRoleToSlug[UserRole.ADMIN]]: [TAB_NAME.ADMIN_PROFILE],
+  [UserRole.CLIENT]: [TAB_NAME.CLIENT_PROFILE],
+  [UserRole.ADMIN]: [TAB_NAME.ADMIN_PROFILE],
 };
 
 const ROLE_WISE_ACTIVE_TAB = {
-  [UserRoleToSlug[UserRole.THERAPIST]]: TAB_NAME.BASIC_DETAILS,
-  [UserRoleToSlug[UserRole.CLIENT]]: TAB_NAME.CLIENT_PROFILE,
-  [UserRoleToSlug[UserRole.ADMIN]]: TAB_NAME.ADMIN_PROFILE,
+  [UserRole.THERAPIST]: TAB_NAME.BASIC_DETAILS,
+  [UserRole.CLIENT]: TAB_NAME.CLIENT_PROFILE,
+  [UserRole.ADMIN]: TAB_NAME.ADMIN_PROFILE,
 };
 
 // Main Profile component
@@ -42,7 +42,7 @@ const Profile = () => {
 
   // ** States **
   const [activeTab, setActiveTab] = useState<string>(
-    ROLE_WISE_ACTIVE_TAB[UserRoleToSlug[role]]
+    ROLE_WISE_ACTIVE_TAB[role]
   );
 
   console.log({activeTab});
@@ -51,10 +51,10 @@ const Profile = () => {
   const topNavigation = NAVIGATION_TAB[role] || [];
 
   console.log(role);
-  console.log(UserRoleToSlug[UserRole.THERAPIST]);
+  console.log(UserRole.THERAPIST);
   const renderTab = useMemo(() => {
     switch (role) {
-      case UserRoleToSlug[UserRole.THERAPIST]:
+      case UserRole.THERAPIST:
         switch (activeTab) {
           case 'Basic Details':
             return <ProfileForm />;
@@ -67,13 +67,13 @@ const Profile = () => {
           default:
             return <ProfileForm />;
         }
-      case UserRoleToSlug[UserRole.CLIENT]:
+      case UserRole.CLIENT:
         switch (activeTab) {
           default:
             return <ClientProfile />;
         }
 
-      case UserRoleToSlug[UserRole.ADMIN]:
+      case UserRole.ADMIN:
         switch (activeTab) {
           default:
             return <AdminProfile />;

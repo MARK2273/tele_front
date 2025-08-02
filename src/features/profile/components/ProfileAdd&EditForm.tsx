@@ -82,7 +82,7 @@ export const ProfileForm = () => {
   const currentUserData = useSelector(currentUser);
 
   // ** Vars **
-  const { therapist_id, first_name, last_name } = currentUserData;
+  const { first_name, last_name } = currentUserData;
   const user_id = currentUserData.id;
 
   // *** Hooks ***
@@ -231,7 +231,7 @@ export const ProfileForm = () => {
     try {
       const { data: details }: GetTherapistBasicDetailsResponseType =
         await getBasicDetailsMutation({
-          id: therapist_id,
+          id: user_id,
         });
       if (!getBasicDetailsError) {
         const initialData = handleReset(details);
@@ -401,7 +401,7 @@ export const ProfileForm = () => {
           languages: langs,
           profile_image,
         },
-        id: therapist_id,
+          id: user_id,
       });
 
       if (oldValuesRef.current?.email !== email) {

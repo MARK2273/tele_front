@@ -11,7 +11,7 @@ import type { AxiosError } from 'axios';
 
 import type { ErrorResponse, SignInFormData, SignInProps } from '../../types';
 import { signInSchema } from '../../validationSchema';
-import { UserRole, UserRoleToSlug, type LoginCredentials } from '@/api/types';
+import { UserRole, type LoginCredentials } from '@/api/types';
 import { tokenStorage } from '@/api/utils/tokenStorage';
 import { setUser } from '@/redux/ducks/user';
 import { showToast } from '@/helper';
@@ -71,7 +71,7 @@ const Signin: React.FC<SignInProps> = () => {
     await login({
       email: data.email,
       password: data.password,
-      role: UserRoleToSlug[UserRole.CLIENT],
+      role: UserRole.CLIENT,
     });
   };
 

@@ -4,17 +4,18 @@ import { currentUser } from '@/redux/ducks/user';
 import ClientAppointment from './ClientAppointment';
 import TherapistAppointment from './TherapistAppointment';
 import AdminAppointment from './AdminAppointment';
+import { UserRole } from '@/api/types';
 
 const Appointment = () => {
   const user = useSelector(currentUser);
-  const userRole = user.role?.toLowerCase() || 'client';
+  const userRole = user.role || UserRole.CLIENT;
 
   switch (userRole) {
-    case 'therapist':
+    case UserRole.THERAPIST:
       return <TherapistAppointment />;
-    case 'admin':
+    case UserRole.ADMIN:
       return <AdminAppointment />;
-    case 'client':
+    case UserRole.CLIENT:
     default:
       return <ClientAppointment />;
   }

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { matchPath, useLocation, useNavigate } from 'react-router-dom';
 import Switch from '@/stories/Common/Switch';
-import { UserRole, UserRoleToSlug } from '@/api/types';
+import { UserRole } from '@/api/types';
 
 interface Header {
   logout: () => void;
@@ -66,9 +66,9 @@ const Header: React.FC<Header> = ({ logout }: Header) => {
           Dashboard{' '}
           <span className="text-blackdark">
             /{' '}
-            {user.role == UserRoleToSlug[UserRole.CLIENT]
+            {user.role == UserRole.CLIENT
               ? 'Client'
-              : user.role == UserRoleToSlug[UserRole.THERAPIST]
+              : user.role == UserRole.THERAPIST
                 ? 'Therapist'
                 : 'Admin'}
           </span>

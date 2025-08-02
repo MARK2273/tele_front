@@ -4,13 +4,14 @@ import { useSelector } from 'react-redux';
 import { currentUser } from '@/redux/ducks/user';
 import { getDefaultRouteByRole } from '@/config/sidebarConfig';
 import { ROUTES } from '@/constants/routePath';
+import { UserRole } from '@/api/types';
 
 export const useRoleBasedRouting = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const user = useSelector(currentUser);
   
-  const userRole = user.role?.toLowerCase() || 'client';
+  const userRole = user.role || UserRole.CLIENT;
   const isAuthenticated = !!user.accessToken && !!user.id;
 
   // Redirect to role-appropriate default route if user is on a generic route
@@ -30,7 +31,7 @@ export const useRoleBasedRouting = () => {
   const isRouteAccessible = (path: string): boolean => {
     // Define role-based route access
     const roleRoutes = {
-      client: [
+      [UserRole.CLIENT]: [
         ROUTES.DASHBOARD.path,
         ROUTES.APPOINTMENT.path,
         ROUTES.CALENDAR.path,
@@ -43,7 +44,7 @@ export const useRoleBasedRouting = () => {
         ROUTES.BOOK_APPOINTMENTS_DETAILS.path,
         ROUTES.APPOINTMENT_PAYMENT.path,
       ],
-      therapist: [
+      [UserRole.THERAPIST]: [
         ROUTES.DASHBOARD.path,
         ROUTES.APPOINTMENT.path,
         ROUTES.MY_CLIENT.path,
@@ -52,7 +53,7 @@ export const useRoleBasedRouting = () => {
         ROUTES.SETTINGS.path,
         ROUTES.PROFILE.path,
       ],
-      admin: [
+      [UserRole.ADMIN]: [
         ROUTES.DASHBOARD.path,
         ROUTES.APPOINTMENT.path,
         ROUTES.CLIENT.path,
@@ -67,7 +68,7 @@ export const useRoleBasedRouting = () => {
       ],
     };
 
-    const allowedRoutes = roleRoutes[userRole as keyof typeof roleRoutes] || roleRoutes.client;
+    const allowedRoutes = roleRoutes[userRole as keyof typeof roleRoutes] || roleRoutes[UserRole.CLIENT];
     return allowedRoutes.includes(path);
   };
 

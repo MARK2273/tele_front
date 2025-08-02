@@ -1,5 +1,5 @@
 import { useLogin } from '@/api/auth';
-import { UserRole, UserRoleToSlug, type LoginCredentials } from '@/api/types';
+import { UserRole, type LoginCredentials } from '@/api/types';
 import { tokenStorage } from '@/api/utils/tokenStorage';
 import { ROUTES } from '@/constants/routePath';
 import type { ErrorResponse, SignInFormData } from '@/features/login';
@@ -68,7 +68,7 @@ const SignIn = () => {
     await login({
       email: data.email,
       password: data.password,
-      role: UserRoleToSlug[UserRole.ADMIN],
+      role: UserRole.ADMIN,
     });
   };
 

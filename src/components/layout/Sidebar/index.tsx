@@ -4,6 +4,7 @@ import { Icon } from '@/stories/Common';
 import { currentUser } from '@/redux/ducks/user';
 import { getMenuItemsByRole } from '@/config/sidebarConfig';
 import clsx from 'clsx';
+import { UserRole } from '@/api/types';
 
 interface SidebarProps {
   toggleSidebar: () => void;
@@ -18,7 +19,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const location = useLocation();
   const user = useSelector(currentUser);
-  const userRole = user.role?.toLowerCase() || 'client';
+  const userRole = user.role || UserRole.CLIENT;
   const menuItems = getMenuItemsByRole(userRole);
 
   const containerWidthClass = isSidebarOpen ? 'w-270px' : 'w-16';
